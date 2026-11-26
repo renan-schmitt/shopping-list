@@ -404,6 +404,8 @@ shopping-list/
 
 **Ícones próprios dos aproximados de Mercearia, Padaria, Açougue e Frios (2026-11-26, #137):** 9 ícones em `catalog/own-icons/`, no mesmo estilo e sem marca, a primeira leva da revisão dos aproximados: pãezinhos franceses, pacote de espaguete, pacote de bolacha salgada, caixinha de leite condensado, pacote de feijão preto (o pacote carioca com o grão preto), frango assado inteiro, peito de frango na bandeja, salsichas e queijo minas. Cobrem 22 produtos, 9 como aproximado: macarrão parafuso, penne e para sopa usam o pacote de espaguete; biscoito maisena, recheado, wafer e integral, o pacote de bolacha salgada; peru, o frango inteiro; filé de frango, o peito na bandeja. A fila fica com **140 desenhos** (8, 77 e 55 por prioridade).
 
+**Ícones próprios dos aproximados de Hortifrúti, Bebidas, Limpeza e Farmácia (2026-11-26, #138):** 8 ícones em `catalog/own-icons/`, no mesmo estilo e sem marca: pé de alface, batata-doce crua, abobrinha, garrafa de água, galão de 20 L, garrafa PET de refrigerante (líquido escuro e rótulo neutro), rolo de saco de lixo e frasco de colírio. Cobrem 11 produtos, todos como exato: água e água com gás usam a garrafa de água; refrigerante, guaraná e chá gelado, a garrafa PET. Com esta leva termina a prioridade 1, e a fila fica com **132 desenhos** (0, 77 e 55 por prioridade).
+
 **Descartados:** Noto Emoji (mesmas lacunas, estilo mais simples), OpenMoji (CC BY-SA obriga adaptações na mesma licença; estilo menos atraente), conjunto 100% próprio (custo e prazo).
 
 ### 4.5 Privacidade, métricas e coleta de dados

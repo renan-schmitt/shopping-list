@@ -61,7 +61,7 @@ pinhao,Pinhão,produce,565,fluent:Chestnut,approx,active,,Castanha no lugar do p
 tomato,Tomate,produce,570,fluent:Tomato,exact,active,,
 cherry_tomato,Tomate-cereja,produce,580,fluent:Tomato,approx,active,,Tomate grande no lugar do pequeno
 potato,Batata,produce,590,fluent:Potato,exact,active,,
-sweet_potato,Batata-doce,produce,600,fluent:Roasted sweet potato,approx,active,,"Batata-doce assada, não crua"
+sweet_potato,Batata-doce,produce,600,own:sweet_potato,exact,active,,
 cassava,Mandioca,produce,610,own:cassava,exact,active,,
 arracacha,Mandioquinha,produce,620,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 taro,Inhame,produce,630,,,active,,Sem ícone Fluent; candidata ao complemento próprio; no Nordeste inhame é o cará do Sudeste
@@ -79,7 +79,7 @@ bell_pepper,Pimentão,produce,740,fluent:Bell pepper,exact,active,,
 hot_pepper,Pimenta,produce,750,fluent:Hot pepper,exact,active,,Pimenta fresca; a moída fica em Mercearia
 aji_dulce,Pimenta-de-cheiro,produce,760,fluent:Hot pepper,approx,active,,Pimenta comprida no lugar da redonda
 cucumber,Pepino,produce,770,fluent:Cucumber,exact,active,,
-zucchini,Abobrinha,produce,780,fluent:Cucumber,approx,active,,Pepino no lugar da abobrinha
+zucchini,Abobrinha,produce,780,own:zucchini,exact,active,,
 pumpkin,Abóbora,produce,790,own:pumpkin,exact,active,,
 chayote,Chuchu,produce,800,own:chayote,exact,active,,
 okra,Quiabo,produce,810,own:okra,exact,active,,
@@ -100,7 +100,7 @@ fennel,Erva-doce,produce,950,,,active,,Sem ícone Fluent; candidata ao complemen
 asparagus,Aspargo,produce,960,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 artichoke,Alcachofra,produce,970,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 mushroom,Cogumelo,produce,980,fluent:Brown mushroom,exact,active,,
-lettuce,Alface,produce,990,fluent:Leafy green,approx,active,,Folha genérica no lugar do pé de alface
+lettuce,Alface,produce,990,own:lettuce_head,exact,active,,
 collard_greens,Couve,produce,1000,fluent:Leafy green,approx,active,,Folha genérica
 arugula,Rúcula,produce,1010,fluent:Leafy green,approx,active,,Folha genérica
 watercress,Agrião,produce,1020,fluent:Leafy green,approx,active,,Folha genérica
@@ -341,7 +341,7 @@ dustpan,Pá de lixo,cleaning,380,,,active,,Sem ícone Fluent; candidata ao compl
 bucket,Balde,cleaning,390,fluent:Bucket,exact,active,,
 cleaning_gloves,Luva de limpeza,cleaning,400,fluent:Gloves,approx,active,,Luva de frio no lugar da de borracha
 plunger,Desentupidor,cleaning,410,fluent:Plunger,exact,active,,
-trash_bag,Saco de lixo,cleaning,420,fluent:Wastebasket,approx,active,,Lixeira no lugar do saco
+trash_bag,Saco de lixo,cleaning,420,own:trash_bag_roll,exact,active,,
 trash_can,Lixeira,cleaning,430,fluent:Wastebasket,exact,active,,
 clothespin,Prendedor de roupa,cleaning,440,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 clothesline,Varal,cleaning,450,,,active,,Sem ícone Fluent; candidata ao complemento próprio
@@ -399,7 +399,7 @@ saline,Soro fisiológico,personal_care,450,own:medicine_bottle,approx,active,,Fr
 rehydration_salts,Soro de reidratação,personal_care,460,own:medicine_bottle,approx,active,,Frasco de remédio genérico
 thermometer,Termômetro,personal_care,470,fluent:Thermometer,exact,active,,
 face_mask,Máscara descartável,personal_care,480,fluent:Face with medical mask,approx,active,,Rosto com máscara no lugar da máscara
-eye_drops,Colírio,personal_care,490,fluent:Droplet,approx,active,,Gota no lugar do frasco
+eye_drops,Colírio,personal_care,490,own:eye_drops,exact,active,,
 medicine,Remédio,personal_care,500,fluent:Pill,exact,active,,
 vitamin,Vitamina,personal_care,510,fluent:Pill,approx,active,,Comprimido genérico; não confundir com a bebida
 dipyrone,Dipirona,personal_care,520,fluent:Pill,approx,active,,Comprimido genérico
@@ -615,18 +615,18 @@ almond,Amêndoa,pantry,1430,fluent:Chestnut,approx,active,,Castanha genérica
 raisins,Uva-passa,pantry,1440,fluent:Grapes,approx,active,,Uva fresca no lugar da passa
 prunes,Ameixa seca,pantry,1450,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 instant_soup,Sopa pronta,pantry,1460,fluent:Steaming bowl,approx,active,,Tigela no lugar do pacote
-water,Água,beverages,10,fluent:Potable water,approx,active,,"Torneira e copo, não a garrafa"
-water_jug,Galão de água,beverages,20,fluent:Potable water,approx,active,,"Torneira e copo, não o galão"
-sparkling_water,Água com gás,beverages,30,fluent:Potable water,approx,active,,"Torneira e copo, não a garrafa"
+water,Água,beverages,10,own:water_bottle,exact,active,,
+water_jug,Galão de água,beverages,20,own:water_jug,exact,active,,
+sparkling_water,Água com gás,beverages,30,own:water_bottle,exact,active,,
 tonic_water,Água tônica,beverages,40,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 coconut_water,Água de coco,beverages,50,fluent:Coconut,approx,active,,Coco no lugar da caixinha
-soda,Refrigerante,beverages,60,fluent:Cup with straw,approx,active,,"Copo genérico, não a garrafa"
-guarana,Guaraná,beverages,70,fluent:Cup with straw,approx,active,,"Copo genérico, não a garrafa"
+soda,Refrigerante,beverages,60,own:soda_bottle,exact,active,,
+guarana,Guaraná,beverages,70,own:soda_bottle,exact,active,,
 cajuina,Cajuína,beverages,75,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Nordeste
 juice,Suco,beverages,80,fluent:Beverage box,exact,active,,Suco de caixinha
 juice_concentrate,Suco concentrado,beverages,90,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 powdered_drink,Suco em pó,beverages,100,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-iced_tea,Chá gelado,beverages,110,fluent:Cup with straw,approx,active,,"Copo genérico, não a garrafa"
+iced_tea,Chá gelado,beverages,110,own:soda_bottle,exact,active,,
 chocolate_milk,Achocolatado de caixinha,beverages,120,fluent:Beverage box,approx,active,,Caixinha de suco no lugar da de leite
 soy_drink,Bebida de soja,beverages,130,fluent:Glass of milk,approx,active,,Copo de leite
 plant_milk,Bebida vegetal,beverages,140,fluent:Glass of milk,approx,active,,Copo de leite

@@ -1,0 +1,17 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.4 16H22.4V28.8C22.4 29.4 22 29.8 21.4 29.8H7.4C6.8 29.8 6.4 29.4 6.4 28.8V16Z" fill="url(#tb_sheet)"/>
+<path d="M6.4 23.4H22.4" stroke="#8A94A2" stroke-width="0.6" stroke-dasharray="1 0.7"/>
+<path d="M8.2 18V22M8.2 25V28.4" stroke="#7C8796" stroke-opacity="0.6" stroke-width="0.8" stroke-linecap="round"/>
+<rect x="3" y="4.4" width="21" height="13.2" rx="3" fill="url(#tb_roll)"/>
+<path d="M7.6 4.8V17.2M12.4 4.4V17.6M17.2 4.4V17.6" stroke="#0E1116" stroke-opacity="0.35" stroke-width="0.6"/>
+<ellipse cx="24" cy="11" rx="4.4" ry="6.6" fill="url(#tb_end)"/>
+<ellipse cx="24" cy="11" rx="3.2" ry="4.8" stroke="#0E1116" stroke-opacity="0.5" stroke-width="0.4"/>
+<ellipse cx="24" cy="11" rx="1.9" ry="2.9" fill="#C9B48E"/>
+<ellipse cx="24" cy="11" rx="1" ry="1.5" fill="#7A6444"/>
+<path d="M5 7.6H20.4" stroke="#A7B0BD" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round"/>
+<defs>
+<linearGradient id="tb_roll" x1="13.5" y1="4.4" x2="13.5" y2="17.6" gradientUnits="userSpaceOnUse"><stop stop-color="#5E6876"/><stop offset="0.45" stop-color="#323943"/><stop offset="1" stop-color="#171A20"/></linearGradient>
+<radialGradient id="tb_end" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(24 11) scale(4.4 6.6)"><stop stop-color="#454D59"/><stop offset="1" stop-color="#1C2026"/></radialGradient>
+<linearGradient id="tb_sheet" x1="6.4" y1="22" x2="22.4" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#4A535F"/><stop offset="0.5" stop-color="#363D47"/><stop offset="1" stop-color="#22272E"/></linearGradient>
+</defs>
+</svg>

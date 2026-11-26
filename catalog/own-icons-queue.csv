@@ -1,12 +1,4 @@
 icon_id,name,priority,products,notes
-lettuce_head,Pé de alface,1,lettuce,
-sweet_potato,Batata-doce crua,1,sweet_potato,
-zucchini,Abobrinha,1,zucchini,
-water_bottle,Garrafa de água,1,water;sparkling_water,
-water_jug,Galão de água,1,water_jug,Galão de 20 L
-soda_bottle,Garrafa PET de refrigerante,1,soda;guarana;iced_tea,
-trash_bag_roll,Rolo de saco de lixo,1,trash_bag,
-eye_drops,Frasco de colírio,1,eye_drops,
 mouthwash,Enxaguante bucal,2,mouthwash,
 cotton,Algodão,2,cotton;cotton_swab,
 bandage,Gaze e esparadrapo,2,gauze;medical_tape;elastic_bandage,

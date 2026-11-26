@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.6 2.4C15.2 1.8 16.8 1.8 17.4 2.4L19.4 8.8H12.6L14.6 2.4Z" fill="url(#ed_tip)"/>
+<rect x="11.6" y="8.4" width="8.8" height="5" rx="1" fill="url(#ed_cap)"/>
+<path d="M13.2 9.2V12.6M14.8 9.2V12.6M16.4 9.2V12.6M18 9.2V12.6" stroke="#2D74C9" stroke-width="0.4"/>
+<path d="M9.8 16.8C9.8 14.6 11.4 13.2 13.4 13.2H18.6C20.6 13.2 22.2 14.6 22.2 16.8V28C22.2 29.1 21.3 30 20.2 30H11.8C10.7 30 9.8 29.1 9.8 28V16.8Z" fill="url(#ed_body)"/>
+<rect x="9.8" y="18" width="12.4" height="8.4" fill="url(#ed_label)"/>
+<path d="M16 19.2C16 19.2 13.8 21.8 13.8 23.2C13.8 24.4 14.8 25.4 16 25.4C17.2 25.4 18.2 24.4 18.2 23.2C18.2 21.8 16 19.2 16 19.2Z" fill="#FFFFFF"/>
+<path d="M11.4 15.6V17M11.4 27.2V28.4" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M15.2 3.4L14.2 7.4" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.6" stroke-linecap="round"/>
+<defs>
+<linearGradient id="ed_tip" x1="12.6" y1="5.6" x2="19.4" y2="5.6" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#E8EEF5"/><stop offset="1" stop-color="#B8C4D2"/></linearGradient>
+<linearGradient id="ed_cap" x1="11.6" y1="10.9" x2="20.4" y2="10.9" gradientUnits="userSpaceOnUse"><stop stop-color="#6FB0FA"/><stop offset="1" stop-color="#2F72CC"/></linearGradient>
+<linearGradient id="ed_body" x1="9.8" y1="21.6" x2="22.2" y2="21.6" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#EEF2F7"/><stop offset="1" stop-color="#BFCAD8"/></linearGradient>
+<linearGradient id="ed_label" x1="9.8" y1="22.2" x2="22.2" y2="22.2" gradientUnits="userSpaceOnUse"><stop stop-color="#4C9BF2"/><stop offset="1" stop-color="#1F5BC0"/></linearGradient>
+</defs>
+</svg>

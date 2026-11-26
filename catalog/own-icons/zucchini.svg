@@ -1,0 +1,12 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.6 6.8L26.2 4.2C26.8 3.6 27.8 3.6 28.4 4.2C29 4.8 29 5.8 28.4 6.4L25.8 9" fill="url(#zc_stem)"/>
+<path d="M3.6 28.4C1.6 26.4 2 23 4.6 20.6L19.6 6.8C21.4 5.2 23.6 5 25 6.4C26.4 7.8 26.2 10 24.6 11.8L10.8 26.8C8.4 29.4 5.6 30.4 3.6 28.4Z" fill="url(#zc_skin)"/>
+<path d="M5.2 21.8L20.2 8M7.8 26.8L23.6 10.4M4.2 25.4L22 7.2" stroke="#D7EDA0" stroke-opacity="0.55" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M9 19.6L10.4 18.4M14.4 15L15.6 14M12.8 21.6L14 20.4M18 17.4L19.2 16.2M7.6 24.4L8.8 23.2" stroke="#E8F5C4" stroke-opacity="0.6" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M5.8 20.2L19.8 7.6C20.8 6.8 22 6.4 23 6.6" stroke="#F2FBD8" stroke-opacity="0.75" stroke-width="1" stroke-linecap="round"/>
+<ellipse cx="4.1" cy="27.9" rx="1.2" ry="1.6" transform="rotate(-45 4.1 27.9)" fill="#B8A85E"/>
+<defs>
+<linearGradient id="zc_skin" x1="11" y1="14" x2="17" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#6FA83A"/><stop offset="0.5" stop-color="#3F7E22"/><stop offset="1" stop-color="#245A14"/></linearGradient>
+<linearGradient id="zc_stem" x1="24.6" y1="5.2" x2="27.6" y2="8.2" gradientUnits="userSpaceOnUse"><stop stop-color="#C9D68C"/><stop offset="1" stop-color="#8A9A4C"/></linearGradient>
+</defs>
+</svg>
