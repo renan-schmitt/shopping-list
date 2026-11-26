@@ -126,7 +126,7 @@ thyme,Tomilho,produce,1210,fluent:Herb,approx,active,,Raminho genérico
 sage,Sálvia,produce,1220,fluent:Herb,approx,active,,Raminho genérico
 dill,Endro,produce,1230,fluent:Herb,approx,active,,Raminho genérico
 lemongrass,Capim-santo,produce,1240,fluent:Herb,approx,active,,Raminho genérico
-french_bread,Pão francês,bakery,10,fluent:Baguette bread,approx,active,,Baguete no lugar do pãozinho
+french_bread,Pão francês,bakery,10,own:french_bread,exact,active,,
 sliced_bread,Pão de forma,bakery,20,fluent:Bread,exact,active,,
 whole_wheat_bread,Pão integral,bakery,30,fluent:Bread,approx,active,,Pão de forma genérico
 italian_bread,Pão italiano,bakery,40,fluent:Bread,approx,active,,Pão de forma no lugar do pão redondo
@@ -207,10 +207,10 @@ salsichao,Salsichão,meat,385,own:sausage,approx,active,,Linguiça comum; o sals
 calabrese_sausage,Linguiça calabresa,meat,390,own:sausage,approx,active,,Linguiça fresca no lugar da calabresa curva
 chicken_sausage,Linguiça de frango,meat,400,own:sausage,exact,active,,
 paio,Paio,meat,410,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-whole_chicken,Frango,meat,420,fluent:Poultry leg,approx,active,,Coxa no lugar do frango inteiro
-free_range_chicken,Frango caipira,meat,430,fluent:Poultry leg,approx,active,,Coxa no lugar do frango inteiro
-chicken_breast,Peito de frango,meat,440,fluent:Poultry leg,approx,active,,Coxa no lugar do peito
-chicken_fillet,Filé de frango,meat,450,fluent:Poultry leg,approx,active,,Coxa no lugar do filé
+whole_chicken,Frango,meat,420,own:whole_chicken,exact,active,,
+free_range_chicken,Frango caipira,meat,430,own:whole_chicken,exact,active,,
+chicken_breast,Peito de frango,meat,440,own:chicken_breast_tray,exact,active,,
+chicken_fillet,Filé de frango,meat,450,own:chicken_breast_tray,approx,active,,Peito na bandeja no lugar do filé
 chicken_drumstick,Coxa de frango,meat,460,fluent:Poultry leg,exact,active,,
 chicken_thigh,Sobrecoxa,meat,470,fluent:Poultry leg,approx,active,,Coxa no lugar da sobrecoxa
 chicken_wing,Asa de frango,meat,480,fluent:Poultry leg,approx,active,,Coxa no lugar da asa
@@ -218,7 +218,7 @@ chicken_drumette,Coxinha da asa,meat,490,fluent:Poultry leg,exact,active,,
 chicken_heart,Coração de frango,meat,500,own:chicken_giblets,exact,active,,
 chicken_liver,Fígado de frango,meat,510,own:liver,approx,active,,Fígado de boi no lugar do de frango
 chicken_gizzard,Moela,meat,520,own:chicken_giblets,exact,active,,
-turkey,Peru,meat,530,fluent:Poultry leg,approx,active,,Coxa no lugar do peru inteiro
+turkey,Peru,meat,530,own:whole_chicken,approx,active,,Frango inteiro no lugar do peru
 garlic_bread,Pão de alho,meat,540,,,active,,"Sem ícone Fluent; candidata ao complemento próprio; fica junto do açougue, para o churrasco"
 fish,Peixe,meat,550,fluent:Fish,exact,active,,
 fish_fillet,Filé de peixe,meat,560,fluent:Fish,approx,active,,Peixe inteiro no lugar do filé
@@ -265,7 +265,7 @@ cream_cheese,Cream cheese,deli_dairy,170,own:cream_cheese_cup,approx,active,,Cop
 cheese,Queijo,deli_dairy,180,fluent:Cheese wedge,exact,active,,
 mozzarella,Muçarela,deli_dairy,190,fluent:Cheese wedge,approx,active,,Queijo amarelo genérico
 prato_cheese,Queijo prato,deli_dairy,200,fluent:Cheese wedge,exact,active,,
-minas_cheese,Queijo minas,deli_dairy,210,fluent:Cheese wedge,approx,active,,Queijo amarelo no lugar do branco
+minas_cheese,Queijo minas,deli_dairy,210,own:minas_cheese,exact,active,,
 cured_minas_cheese,Queijo minas padrão,deli_dairy,220,fluent:Cheese wedge,exact,active,,
 coalho_cheese,Queijo coalho,deli_dairy,230,own:coalho_cheese,exact,active,,Espeto de queijo coalho tostado
 colonial_cheese,Queijo colonial,deli_dairy,235,fluent:Cheese wedge,exact,active,,Regional do Sul
@@ -289,7 +289,7 @@ mortadella,Mortadela,deli_dairy,400,own:mortadella,exact,active,,
 salami,Salame,deli_dairy,410,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 colonial_salami,Salame colonial,deli_dairy,415,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Sul
 turkey_breast,Peito de peru,deli_dairy,420,own:ham,approx,active,,Presunto no lugar do peito de peru
-hot_dog_sausage,Salsicha,deli_dairy,430,fluent:Hot dog,approx,active,,Cachorro-quente no lugar da salsicha
+hot_dog_sausage,Salsicha,deli_dairy,430,own:hot_dog_sausages,exact,active,,
 bacon,Bacon,deli_dairy,440,fluent:Bacon,exact,active,,
 coppa,Copa,deli_dairy,450,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 canadian_bacon,Lombo canadense,deli_dairy,460,,,active,,Sem ícone Fluent; candidata ao complemento próprio
@@ -474,7 +474,7 @@ brown_rice,Arroz integral,pantry,20,own:rice_package,exact,active,,
 parboiled_rice,Arroz parboilizado,pantry,30,own:rice_package,exact,active,,
 beans,Feijão,pantry,40,own:beans_package,exact,active,,
 carioca_beans,Feijão carioca,pantry,50,own:beans_package,exact,active,,
-black_beans,Feijão preto,pantry,60,own:beans_package,approx,active,,Pacote com grão carioca
+black_beans,Feijão preto,pantry,60,own:black_beans_package,exact,active,,
 blackeyed_peas,Feijão-fradinho,pantry,70,own:beans_package,approx,active,,Pacote com grão carioca
 cowpea,Feijão-de-corda,pantry,80,own:beans_package,approx,active,,"Pacote com grão carioca; o fresco é o feijão-verde, no Hortifrúti"
 red_beans,Feijão vermelho,pantry,90,own:beans_package,approx,active,,Pacote com grão carioca
@@ -510,11 +510,11 @@ cake_mix,Mistura para bolo,pantry,390,,,active,,Sem ícone Fluent; candidata ao 
 gelatin,Gelatina,pantry,400,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 pudding_mix,Pó para pudim,pantry,410,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 malted_milk_flour,Farinha láctea,pantry,420,own:powdered_milk_can,approx,active,,Lata de leite em pó no lugar da farinha láctea
-pasta,Macarrão,pantry,430,fluent:Spaghetti,approx,active,,"Prato de espaguete, não o pacote"
-spaghetti,Espaguete,pantry,440,fluent:Spaghetti,approx,active,,"Prato de espaguete, não o pacote"
-fusilli,Macarrão parafuso,pantry,450,fluent:Spaghetti,approx,active,,"Prato de espaguete, não o pacote"
-penne,Macarrão penne,pantry,460,fluent:Spaghetti,approx,active,,"Prato de espaguete, não o pacote"
-soup_pasta,Macarrão para sopa,pantry,470,fluent:Spaghetti,approx,active,,"Prato de espaguete, não o pacote"
+pasta,Macarrão,pantry,430,own:pasta_package,exact,active,,
+spaghetti,Espaguete,pantry,440,own:pasta_package,exact,active,,
+fusilli,Macarrão parafuso,pantry,450,own:pasta_package,approx,active,,Pacote de espaguete
+penne,Macarrão penne,pantry,460,own:pasta_package,approx,active,,Pacote de espaguete
+soup_pasta,Macarrão para sopa,pantry,470,own:pasta_package,approx,active,,Pacote de espaguete
 lasagna_sheets,Massa de lasanha,pantry,480,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 instant_noodles,Macarrão instantâneo,pantry,490,fluent:Steaming bowl,approx,active,,Tigela de sopa no lugar do pacotinho
 tomato_sauce,Molho de tomate,pantry,500,own:tomato_sauce,exact,active,,
@@ -533,7 +533,7 @@ tucupi,Tucupi,pantry,615,,,active,,Sem ícone Fluent; candidata ao complemento p
 lard,Banha,pantry,630,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 coconut_milk,Leite de coco,pantry,640,fluent:Coconut,approx,active,,Coco no lugar do vidrinho
 grated_coconut,Coco ralado,pantry,650,fluent:Coconut,approx,active,,Coco no lugar do pacote
-condensed_milk,Leite condensado,pantry,660,fluent:Canned food,approx,active,,Lata genérica
+condensed_milk,Leite condensado,pantry,660,own:condensed_milk_box,exact,active,,
 table_cream,Creme de leite,pantry,670,own:cream_box,exact,active,,O fresco fica em Frios e laticínios
 powdered_milk,Leite em pó,pantry,680,own:powdered_milk_can,exact,active,,
 salt,Sal,pantry,690,fluent:Salt,exact,active,,
@@ -580,13 +580,13 @@ cocoa_powder,Chocolate em pó,pantry,1080,own:chocolate_drink_mix,approx,active,
 jam,Geleia,pantry,1090,fluent:Jar,approx,active,,Pote genérico
 peanut_butter,Pasta de amendoim,pantry,1100,fluent:Peanuts,approx,active,,Amendoim no lugar do pote
 doce_de_leite,Doce de leite,pantry,1110,fluent:Jar,approx,active,,Pote genérico
-biscuit,Biscoito,pantry,1120,fluent:Cookie,approx,active,,Cookie redondo no lugar do pacote
-cream_cracker,Biscoito cream cracker,pantry,1130,fluent:Cookie,approx,active,,Cookie redondo no lugar do pacote
-water_cracker,Biscoito água e sal,pantry,1140,fluent:Cookie,approx,active,,Cookie redondo no lugar do pacote
-cornstarch_cookie,Biscoito maisena,pantry,1150,fluent:Cookie,approx,active,,Cookie redondo no lugar do pacote
-sandwich_cookie,Biscoito recheado,pantry,1160,fluent:Cookie,approx,active,,Cookie redondo no lugar do pacote
-wafer,Biscoito wafer,pantry,1170,fluent:Cookie,approx,active,,Cookie redondo no lugar do pacote
-whole_wheat_cookie,Biscoito integral,pantry,1180,fluent:Cookie,approx,active,,Cookie redondo no lugar do pacote
+biscuit,Biscoito,pantry,1120,own:cookie_package,exact,active,,
+cream_cracker,Biscoito cream cracker,pantry,1130,own:cookie_package,exact,active,,
+water_cracker,Biscoito água e sal,pantry,1140,own:cookie_package,exact,active,,
+cornstarch_cookie,Biscoito maisena,pantry,1150,own:cookie_package,approx,active,,Pacote de bolacha salgada
+sandwich_cookie,Biscoito recheado,pantry,1160,own:cookie_package,approx,active,,Pacote de bolacha salgada
+wafer,Biscoito wafer,pantry,1170,own:cookie_package,approx,active,,Pacote de bolacha salgada
+whole_wheat_cookie,Biscoito integral,pantry,1180,own:cookie_package,approx,active,,Pacote de bolacha salgada
 cookie,Cookie,pantry,1190,fluent:Cookie,exact,active,,
 polvilho_biscuit,Biscoito de polvilho,pantry,1200,,,active,,Sem ícone Fluent; candidata ao complemento próprio
 rosquinha,Rosquinha,pantry,1210,,,active,,Sem ícone Fluent; candidata ao complemento próprio

@@ -1,16 +1,7 @@
 icon_id,name,priority,products,notes
-french_bread,Pão francês,1,french_bread,Pãozinho; hoje baguete
-pasta_package,Pacote de macarrão,1,pasta;spaghetti;fusilli;penne;soup_pasta,
-cookie_package,Pacote de biscoito,1,biscuit;cream_cracker;water_cracker;cornstarch_cookie;sandwich_cookie;wafer;whole_wheat_cookie,
-condensed_milk_box,Caixinha de leite condensado,1,condensed_milk,
-black_beans_package,Pacote de feijão preto,1,black_beans,Variação de cor do beans_package
 lettuce_head,Pé de alface,1,lettuce,
 sweet_potato,Batata-doce crua,1,sweet_potato,
 zucchini,Abobrinha,1,zucchini,
-whole_chicken,Frango inteiro,1,whole_chicken;free_range_chicken;turkey,
-chicken_breast_tray,Peito de frango na bandeja,1,chicken_breast;chicken_fillet,
-hot_dog_sausages,Salsichas,1,hot_dog_sausage,
-minas_cheese,Queijo minas,1,minas_cheese,Branco e redondo
 water_bottle,Garrafa de água,1,water;sparkling_water,
 water_jug,Galão de água,1,water_jug,Galão de 20 L
 soda_bottle,Garrafa PET de refrigerante,1,soda;guarana;iced_tea,

@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.5 15C12.2 10.8 16 8.3 21 8.3C26 8.3 29.6 10.5 29.4 14.3C29.2 17.5 26 19.5 21 19.5C16.5 19.5 12.8 18.3 12.5 15Z" fill="url(#fb_back)"/>
+<path d="M15 12.9C17.6 10.9 23 10.2 27.2 11.7C23.2 12.9 18.4 13.7 15 12.9Z" fill="url(#fb_ear_back)"/>
+<path d="M15.2 13.5C19 14 23.4 13.2 27 12" stroke="#9C5A1C" stroke-width="0.6" stroke-linecap="round"/>
+<path d="M3.5 22.5C3 17.5 8 14 14 14C20 14 25.5 17 25 22C24.8 25.5 20 27.5 14 27.5C8 27.5 3.8 26 3.5 22.5Z" fill="url(#fb_front)"/>
+<path d="M6.3 19.8C9.4 17.2 17.2 16.2 22.8 18.4C17.4 19.9 10.4 20.9 6.3 19.8Z" fill="url(#fb_ear_front)"/>
+<path d="M6.6 20.5C11 21.2 17.4 20.4 22.6 19" stroke="#9C5A1C" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M6 23.6C7.5 25.4 10.4 26.2 13.4 26.3" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="0.8" stroke-linecap="round"/>
+<path d="M8.4 16.6C10 15.6 12 15.2 14 15.2M17.5 9.8C18.8 9.3 20.2 9.2 21.6 9.2" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.8" stroke-linecap="round"/>
+<defs>
+<radialGradient id="fb_back" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 11.5) scale(11 9)"><stop stop-color="#F2B85C"/><stop offset="0.6" stop-color="#D98F35"/><stop offset="1" stop-color="#A9621F"/></radialGradient>
+<radialGradient id="fb_front" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(13 18) scale(13 10.5)"><stop stop-color="#F7C46C"/><stop offset="0.6" stop-color="#DE9640"/><stop offset="1" stop-color="#AE6520"/></radialGradient>
+<linearGradient id="fb_ear_back" x1="15" y1="11" x2="27.2" y2="12.5" gradientUnits="userSpaceOnUse"><stop stop-color="#FCE6B4"/><stop offset="1" stop-color="#F0C77E"/></linearGradient>
+<linearGradient id="fb_ear_front" x1="6.3" y1="18" x2="22.8" y2="19.5" gradientUnits="userSpaceOnUse"><stop stop-color="#FFEBBE"/><stop offset="1" stop-color="#F2CA80"/></linearGradient>
+</defs>
+</svg>

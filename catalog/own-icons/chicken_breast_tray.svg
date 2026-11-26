@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="13" width="28" height="13" rx="3" fill="url(#cbt_tray)"/>
+<rect x="4.2" y="14.6" width="23.6" height="8.4" rx="2" fill="#CDD5DF"/>
+<path d="M14 20.4C13.6 15.8 17.4 12.4 22 12.6C26 12.8 28 15.8 27.2 19.6C26.8 22 24 23 20.4 23C16.8 23 14.2 22.4 14 20.4Z" fill="url(#cbt_fillet_back)"/>
+<path d="M4.6 20.8C4.4 16.6 8.2 13.8 13.2 14C17.6 14.2 19.8 17 18.8 20.6C18.2 22.6 15.2 23.2 11.2 23.2C7.6 23.2 4.8 22.6 4.6 20.8Z" fill="url(#cbt_fillet)"/>
+<path d="M7.6 18.2C9.6 17 12.4 16.8 14.6 17.4M8.8 20.6C10.8 19.8 13.4 19.8 15.6 20.4M17.4 16.4C19.4 15.2 22 15 24.2 15.6M20 18.6C22 17.8 24.2 17.8 25.6 18.4" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M2 21.6H30V23C30 24.66 28.66 26 27 26H5C3.34 26 2 24.66 2 23V21.6Z" fill="url(#cbt_lip)"/>
+<path d="M4 23.2H28" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="0.6" stroke-linecap="round"/>
+<path d="M21.5 13.8L24.5 16.8M24.8 13.6L27.4 16.2" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="0.7" stroke-linecap="round"/>
+<defs>
+<linearGradient id="cbt_tray" x1="16" y1="13" x2="16" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#D7DEE7"/></linearGradient>
+<linearGradient id="cbt_fillet" x1="5" y1="14" x2="18.5" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#FDDCD2"/><stop offset="0.55" stop-color="#F5B8A8"/><stop offset="1" stop-color="#DE8E7C"/></linearGradient>
+<linearGradient id="cbt_fillet_back" x1="14.5" y1="12.6" x2="27" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#F8CFC2"/><stop offset="0.55" stop-color="#EEA897"/><stop offset="1" stop-color="#D3806E"/></linearGradient>
+<linearGradient id="cbt_lip" x1="16" y1="21.6" x2="16" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F7FA"/><stop offset="1" stop-color="#BAC5D2"/></linearGradient>
+</defs>
+</svg>

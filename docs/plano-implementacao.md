@@ -402,6 +402,8 @@ shopping-list/
 - **Na fila:** os 40 desenhos novos cobrem 71 produtos, com **17 de prioridade 1**, 20 de prioridade 2 e 3 de prioridade 3. Lentilha, grão-de-bico e gim entraram em desenhos que já estavam na fila (pacote de grãos e garrafa de cachaça). A fila passa a ter **149 desenhos** (17, 77 e 55 por prioridade), e a prioridade 1 volta a ser a próxima leva.
 - Colorau e páprica ficam com o pote laranja, que já é a cor deles; feijão vermelho, branco e fradinho ficam com o pacote carioca, por serem compra rara; a bebida de soja e a vegetal seguem com o copo de leite (#26).
 
+**Ícones próprios dos aproximados de Mercearia, Padaria, Açougue e Frios (2026-11-26, #137):** 9 ícones em `catalog/own-icons/`, no mesmo estilo e sem marca, a primeira leva da revisão dos aproximados: pãezinhos franceses, pacote de espaguete, pacote de bolacha salgada, caixinha de leite condensado, pacote de feijão preto (o pacote carioca com o grão preto), frango assado inteiro, peito de frango na bandeja, salsichas e queijo minas. Cobrem 22 produtos, 9 como aproximado: macarrão parafuso, penne e para sopa usam o pacote de espaguete; biscoito maisena, recheado, wafer e integral, o pacote de bolacha salgada; peru, o frango inteiro; filé de frango, o peito na bandeja. A fila fica com **140 desenhos** (8, 77 e 55 por prioridade).
+
 **Descartados:** Noto Emoji (mesmas lacunas, estilo mais simples), OpenMoji (CC BY-SA obriga adaptações na mesma licença; estilo menos atraente), conjunto 100% próprio (custo e prazo).
 
 ### 4.5 Privacidade, métricas e coleta de dados

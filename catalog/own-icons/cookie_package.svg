@@ -1,0 +1,21 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.6 9.6H5.6V23.4H2.6C2.2 21 2.1 18.8 2.1 16.5C2.1 14.2 2.2 12 2.6 9.6Z" fill="url(#ck_seal_l)"/>
+<path d="M29.4 9.6H26.4V23.4H29.4C29.8 21 29.9 18.8 29.9 16.5C29.9 14.2 29.8 12 29.4 9.6Z" fill="url(#ck_seal_r)"/>
+<path d="M2.6 11.5H5.4M2.4 13.5H5.4M2.3 15.5H5.4M2.3 17.5H5.4M2.4 19.5H5.4M2.6 21.5H5.4M26.6 11.5H29.4M26.6 13.5H29.6M26.6 15.5H29.7M26.6 17.5H29.7M26.6 19.5H29.6M26.6 21.5H29.4" stroke="#8E1F17" stroke-opacity="0.6" stroke-width="0.5" stroke-linecap="round"/>
+<path d="M5.2 8.6H26.8C27.7 11.6 28 14.2 28 16.5C28 18.8 27.7 21.4 26.8 24.4H5.2C4.3 21.4 4 18.8 4 16.5C4 14.2 4.3 11.6 5.2 8.6Z" fill="url(#ck_body)"/>
+<rect x="8.6" y="10.6" width="9.4" height="9.4" rx="1.3" fill="url(#ck_cracker_back)"/>
+<rect x="13.6" y="13.4" width="9.8" height="9.8" rx="1.3" fill="url(#ck_cracker)"/>
+<circle cx="10.6" cy="12.6" r="0.5" fill="#B9782E"/><circle cx="13.3" cy="12.6" r="0.5" fill="#B9782E"/><circle cx="16" cy="12.6" r="0.5" fill="#B9782E"/><circle cx="10.6" cy="15.3" r="0.5" fill="#B9782E"/><circle cx="10.6" cy="18" r="0.5" fill="#B9782E"/>
+<circle cx="15.9" cy="15.7" r="0.55" fill="#B9782E"/><circle cx="18.5" cy="15.7" r="0.55" fill="#B9782E"/><circle cx="21.1" cy="15.7" r="0.55" fill="#B9782E"/>
+<circle cx="15.9" cy="18.3" r="0.55" fill="#B9782E"/><circle cx="18.5" cy="18.3" r="0.55" fill="#B9782E"/><circle cx="21.1" cy="18.3" r="0.55" fill="#B9782E"/>
+<circle cx="15.9" cy="20.9" r="0.55" fill="#B9782E"/><circle cx="18.5" cy="20.9" r="0.55" fill="#B9782E"/><circle cx="21.1" cy="20.9" r="0.55" fill="#B9782E"/>
+<path d="M6.4 10.4C8.6 10.1 11 10 13.4 10" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="0.9" stroke-linecap="round"/>
+<path d="M14.2 14.4H21.8" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="0.6" stroke-linecap="round"/>
+<defs>
+<linearGradient id="ck_body" x1="16" y1="8.6" x2="16" y2="24.4" gradientUnits="userSpaceOnUse"><stop stop-color="#F26A55"/><stop offset="0.5" stop-color="#DA4434"/><stop offset="1" stop-color="#B02D20"/></linearGradient>
+<linearGradient id="ck_seal_l" x1="2.1" y1="16.5" x2="5.6" y2="16.5" gradientUnits="userSpaceOnUse"><stop stop-color="#F48A78"/><stop offset="1" stop-color="#C8392B"/></linearGradient>
+<linearGradient id="ck_seal_r" x1="26.4" y1="16.5" x2="29.9" y2="16.5" gradientUnits="userSpaceOnUse"><stop stop-color="#C8392B"/><stop offset="1" stop-color="#A12619"/></linearGradient>
+<linearGradient id="ck_cracker_back" x1="8.6" y1="10.6" x2="18" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#F6D49A"/><stop offset="1" stop-color="#DCA458"/></linearGradient>
+<linearGradient id="ck_cracker" x1="13.6" y1="13.4" x2="23.4" y2="23.2" gradientUnits="userSpaceOnUse"><stop stop-color="#FCE2B0"/><stop offset="0.6" stop-color="#F0C47A"/><stop offset="1" stop-color="#D79C4E"/></linearGradient>
+</defs>
+</svg>
