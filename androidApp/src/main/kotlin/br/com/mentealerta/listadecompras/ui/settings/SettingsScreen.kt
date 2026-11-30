@@ -41,7 +41,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * "Ajustes" (#89; a tela completa vem na #70): abre por cima da lista, como o "O que já comprei". Topo
- * verde com "Voltar para a lista"; embaixo, o título e a chave "Anúncios pelo meu interesse".
+ * verde com "Voltar"; embaixo, o título e a chave "Anúncios do meu interesse".
  */
 @Composable
 fun SettingsScreen(onClose: () -> Unit, modifier: Modifier = Modifier, viewModel: SettingsViewModel = koinViewModel()) {

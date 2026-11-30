@@ -7,7 +7,7 @@ import br.com.mentealerta.listadecompras.R
 import java.util.Locale
 
 /**
- * Texto do "Mandar a lista" (#67, plano §1.6): só o que falta comprar, agrupado por seção na ordem
+ * Texto do "Enviar" (#67, plano §1.6): só o que falta comprar, agrupado por seção na ordem
  * do mercado, com o negrito do WhatsApp (`*`) no título e nas seções. Os riscados ("Já peguei") ficam
  * de fora. A quantidade vem entre parênteses, como aparece na lista:
  *

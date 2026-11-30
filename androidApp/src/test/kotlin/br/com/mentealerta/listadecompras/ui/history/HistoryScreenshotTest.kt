@@ -93,7 +93,7 @@ class HistoryScreenshotTest {
     @Config(fontScale = 1.0f)
     fun onlyOlder_light_font100() = capture("only_older_light_font100", HistoryUiState.Empty(hasOlder = true))
 
-    /** O fim da folha, com "Mudar a lista" e "O que já comprei": a folha é tirada com a altura toda. */
+    /** O fim da folha, com "Alterar a lista" e "O que já comprei": a folha é tirada com a altura toda. */
     @Test
     @Config(qualifiers = "w411dp-h1600dp-xhdpi", fontScale = 1.0f)
     fun listButton_light_font100() = captureList("list_button_light_font100", SampleListStateNotShopping)

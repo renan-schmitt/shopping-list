@@ -43,7 +43,7 @@ private val CheckSize = 28.dp
 
 /**
  * "Versão completa" (#88, plano §5): abre por cima da lista, como "O que já comprei". Topo verde com
- * "Voltar para a lista"; embaixo, o título, "Pague uma vez e use para sempre." com o preço da loja, o
+ * "Voltar"; embaixo, o título, "Pague uma vez e use para sempre." com o preço da loja, o
  * que vem e que o essencial continua de graça. Os botões ficam no fim, sem pressa: **Comprar a versão
  * completa** e **Já comprei**. Com a versão completa, a tela agradece no lugar dos botões.
  */

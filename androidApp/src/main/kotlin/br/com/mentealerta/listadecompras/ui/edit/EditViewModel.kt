@@ -172,7 +172,7 @@ class EditViewModel(
     }
 
     /**
-     * Saindo da tela pelo "Voltar para a lista" ou pelo voltar do celular: grava e fecha. Diz se a
+     * Saindo da tela pelo "Voltar" ou pelo voltar do celular: grava e fecha. Diz se a
      * pessoa mudou o produto nesta edição.
      */
     fun onClose(): EditOutcome {

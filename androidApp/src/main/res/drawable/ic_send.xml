@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Avião de papel do "Mandar a lista" (#67), no mesmo traço grosso dos outros ícones dos botões. -->
+<!-- Avião de papel do "Enviar" (#67), no mesmo traço grosso dos outros ícones dos botões. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="30dp"
     android:height="30dp"

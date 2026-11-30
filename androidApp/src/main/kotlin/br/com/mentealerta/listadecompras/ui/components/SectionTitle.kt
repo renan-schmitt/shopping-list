@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** Inclinação da faixa, como no protótipo. */
 private const val BANNER_TILT = -1.5f
@@ -26,7 +27,8 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     UppercaseText(
         text = text,
-        style = MaterialTheme.typography.titleLarge,
+        // Menor que os nomes dos produtos (2026-11-29): a faixa organiza, não compete com a lista.
+        style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp, lineHeight = 28.sp),
         color = colors.inverseOnSurface,
         textAlign = TextAlign.Start,
         modifier = modifier

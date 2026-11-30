@@ -116,7 +116,7 @@ fun EditScreen(
 }
 
 /**
- * Topo verde com "Voltar para a lista"; embaixo, no papel: nome com o ícone do produto, quantidade
+ * Topo verde com "Voltar"; embaixo, no papel: nome com o ícone do produto, quantidade
  * com **Menos** / **Mais** em verde, detalhe, a seção com **Mudar de seção** (#56) e, por último,
  * **Tirar da lista** em destaque, com o cesto de lixo do "Jogar a lista fora" (#124). Não existe
  * "Salvar". O teclado só abre quando a pessoa toca num campo, para não cobrir os botões.

@@ -23,11 +23,11 @@ Auditoria de acessibilidade antes do lançamento (#71, [plano §1.7](../plano-im
 | 1.9 | Toque duas vezes em "Terminei" | Lê "Pronto! N produtos comprados…" com "Ops, voltar" | |
 | 1.10 | Riscado algum produto, deixe o celular parado | A tela não apaga | |
 
-## 2. Mudar a lista e jogar fora
+## 2. Alterar a lista e jogar fora
 
 | # | Faça | Deve ouvir / acontecer | OK? |
 |---|---|---|---|
-| 2.1 | "Mudar a lista" | "Toque no produto que quer mudar."; cada produto como botão, com a ação "Mudar" | |
+| 2.1 | "Alterar a lista" | "Toque no produto que quer mudar."; cada produto como botão, com a ação "Mudar" | |
 | 2.2 | "Jogar a lista fora" | A pergunta é anunciada: "Jogar a lista fora?", quantos produtos saem, "Sim, jogar fora" e "Não" | |
 | 2.3 | "Sim, jogar fora" | Volta para a lista e lê "A lista foi jogada fora." com "Ops, voltar" | |
 

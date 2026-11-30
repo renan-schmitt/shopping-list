@@ -30,7 +30,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Ações do TalkBack na linha da lista (#71): além de riscar (tocar duas vezes), "Mudar" abre a
  * edição direto e "Tirar da lista" tira o produto com o aviso e "Desfazer", sem passar pelo modo
- * "Mudar a lista".
+ * "Alterar a lista".
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -80,11 +80,11 @@ class ListTalkBackActionsTest {
         show()
         row().performCustomAction("Mudar")
 
-        compose.onNode(hasText("Voltar para a lista") and hasClickAction()).performClick()
+        compose.onNode(hasText("Voltar") and hasClickAction()).performClick()
 
         // Volta para a lista, não para o modo de mudar.
         compose.onNodeWithText("Toque no produto que quer mudar.").assertDoesNotExist()
-        compose.onNodeWithText("Mudar a lista").assertExists()
+        compose.onNodeWithText("Alterar a lista").assertExists()
     }
 
     @Test

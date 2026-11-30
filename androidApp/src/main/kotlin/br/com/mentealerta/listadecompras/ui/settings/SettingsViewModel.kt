@@ -15,12 +15,12 @@ sealed interface SettingsUiState {
     /** As preferências ainda não responderam: a chave não aparece, para não piscar no lugar errado. */
     data object Loading : SettingsUiState
 
-    /** [personalizedAds]: chave "Anúncios pelo meu interesse". */
+    /** [personalizedAds]: chave "Anúncios do meu interesse". */
     data class Content(val personalizedAds: Boolean) : SettingsUiState
 }
 
 /**
- * Ajustes (#89; a tela completa vem na #70): por enquanto só a chave "Anúncios pelo meu interesse"
+ * Ajustes (#89; a tela completa vem na #70): por enquanto só a chave "Anúncios do meu interesse"
  * (plano §3.7), ligada por padrão. Desligada, o app pede só anúncios não personalizados.
  */
 class SettingsViewModel(

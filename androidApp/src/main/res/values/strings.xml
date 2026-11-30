@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Lista de Compras</string>
     <!-- Botão no topo das telas que abrem por cima da lista (adicionar, editar) -->
-    <string name="back_to_list">Voltar para a lista</string>
+    <string name="back_to_list">Voltar</string>
     <!-- Botão do aviso no meio da tela que desfaz a última ação (guia de linguagem, 2026-11-23) -->
     <string name="undo">Desfazer</string>
     <!-- Botão do aviso no meio da tela que só fecha o aviso (guia de linguagem, 2026-11-23; nunca "OK") -->
@@ -49,12 +49,12 @@
     <!-- Junta as duas frases do aviso do "Terminei": "Pronto! 8 produtos comprados." + "Ficaram 3…" -->
     <string name="list_finished">%1$s %2$s</string>
     <!-- Botão no fim da folha (#121): abre a lista para mudar os produtos -->
-    <string name="list_change">Mudar a lista</string>
+    <string name="list_change">Alterar a lista</string>
     <!-- Botão no fim da folha e na lista vazia (#66), só quando há compras: abre o histórico -->
     <string name="list_history">O que já comprei</string>
     <!-- Abre a tela "Versão completa" (#88); só na versão grátis -->
     <string name="list_full_version">Versão completa</string>
-    <!-- Abre a tela "Ajustes" (#89); por enquanto só na versão grátis (a tela completa vem na #70) -->
+    <!-- Botão no topo da folha (2026-11-29): abre a tela "Ajustes" (#89); por enquanto só na versão grátis (a tela completa vem na #70) -->
     <string name="list_settings">Ajustes</string>
     <!-- Aviso no meio da tela no fim da primeira semana (#89), uma vez só, na versão grátis -->
     <string name="week_notice">A partir de amanhã, o app continua de graça, com alguns anúncios. Se preferir sem anúncios, tem a versão completa.</string>
@@ -70,8 +70,8 @@
     <string name="suggestion_accept">Sim, pôr na lista</string>
     <!-- Botão da sugestão: o produto só volta a ser sugerido no próximo ciclo -->
     <string name="suggestion_dismiss">Não</string>
-    <!-- Botão no fim da folha (#67), só com produtos a comprar: manda a lista pelo WhatsApp ou outro app -->
-    <string name="list_share">Mandar a lista</string>
+    <!-- Botão no topo verde (#67; topo e "Enviar" em 2026-11-29), só com produtos a comprar: manda a lista pelo WhatsApp ou outro app -->
+    <string name="list_share">Enviar</string>
     <!-- Texto mandado (#67), com o negrito do WhatsApp (*): título no topo -->
     <string name="share_list_title">*Lista de compras*</string>
     <!-- Texto mandado: nome da seção, em negrito no WhatsApp -->
@@ -80,13 +80,13 @@
     <string name="share_list_item">- %1$s</string>
     <!-- Texto mandado: produto com a quantidade como aparece na lista, "- Leite desnatado (2 litros)" -->
     <string name="share_list_item_with_quantity">- %1$s (%2$s)</string>
-    <!-- No topo do modo "Mudar a lista" -->
+    <!-- No topo do modo "Alterar a lista" -->
     <string name="list_change_hint">Toque no produto que quer mudar.</string>
-    <!-- Ação do TalkBack num produto: abre a edição (modo "Mudar a lista" e linha da lista, #71) -->
+    <!-- Ação do TalkBack num produto: abre a edição (modo "Alterar a lista" e linha da lista, #71) -->
     <string name="list_item_change">Mudar</string>
     <!-- Ação do TalkBack na linha da lista: tira o produto, com o aviso e "Desfazer" (#71) -->
     <string name="list_item_remove">Tirar da lista</string>
-    <!-- No fim do modo "Mudar a lista" (#58, #121): a única ação que pede confirmação (guia de linguagem) -->
+    <!-- No fim do modo "Alterar a lista" (#58, #121): a única ação que pede confirmação (guia de linguagem) -->
     <string name="list_clear">Jogar a lista fora</string>
     <!-- Título da confirmação de jogar a lista fora -->
     <string name="list_clear_question">Jogar a lista fora?</string>
@@ -319,6 +319,10 @@
     <!-- Versão grátis com compras de mais de 30 dias, no fim da tela (#90) -->
     <string name="history_older_note">As compras de mais de 30 dias continuam guardadas. Com a versão completa, você vê todas.</string>
     <string name="history_full_version">Conhecer a versão completa</string>
+    <!-- Botão ao lado de cada produto (2026-11-29): põe o produto de volta na lista -->
+    <string name="history_add">Adicionar</string>
+    <!-- No lugar do "Adicionar", quando o produto já está na lista -->
+    <string name="history_on_list">Na lista</string>
 
     <!-- Tela "Versão completa" (#88, plano §5): o que vem e como comprar, sem pressão; caixa alta vem do estilo -->
     <string name="full_version_title">Versão completa</string>
@@ -327,9 +331,9 @@
     <string name="full_version_price">Por %1$s, uma vez só.</string>
     <string name="full_version_includes">O que vem</string>
     <string name="full_version_feature_no_ads">Sem anúncios</string>
-    <string name="full_version_feature_full_history">O que já comprei, sem limite de tempo</string>
+    <string name="full_version_feature_full_history">Guardar todas as minhas listas de compras</string>
     <string name="full_version_feature_reminders">Lembretes fora do app</string>
-    <string name="full_version_feature_usual_items">Os de sempre: seus produtos fixos com um toque</string>
+    <string name="full_version_feature_usual_items">Minhas compras de sempre</string>
     <string name="full_version_feature_shortcut">Atalho na tela do celular</string>
     <string name="full_version_feature_section_order">As seções na ordem do seu mercado</string>
     <string name="full_version_feature_themes">Cores e estilos de papel</string>
@@ -347,9 +351,9 @@
     <!-- Tela de ajustes (#89; completa na #70). Título; caixa alta vem do estilo -->
     <string name="settings_title">Ajustes</string>
     <!-- Chave dos anúncios (plano §3.7), ligada por padrão; desligada, só anúncios não personalizados -->
-    <string name="settings_personalized_ads">Anúncios pelo meu interesse</string>
+    <string name="settings_personalized_ads">Anúncios do meu interesse</string>
     <!-- Abaixo da chave dos anúncios -->
-    <string name="settings_personalized_ads_off">Desligada, ainda aparecem anúncios, mas sem usar seus interesses.</string>
+    <string name="settings_personalized_ads_off">Desligada, os anúncios continuam, mas não são escolhidos para você.</string>
     <!-- Abaixo da chave dos anúncios, em outra linha (plano §4.5) -->
     <string name="settings_personalized_ads_privacy">Sua lista nunca vai para os anúncios.</string>
 </resources>

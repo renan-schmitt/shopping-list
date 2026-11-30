@@ -114,7 +114,7 @@ private fun ListNotShoppingPreview() {
     ShoppingListTheme(darkTheme = false) { ListContent(SampleListStateNotShopping) }
 }
 
-@Preview(name = "Mudar a lista", widthDp = 411, heightDp = 1400)
+@Preview(name = "Alterar a lista", widthDp = 411, heightDp = 1400)
 @Composable
 private fun ChangeListPreview() {
     ShoppingListTheme(darkTheme = false) { ChangeListContent(SampleListState) }

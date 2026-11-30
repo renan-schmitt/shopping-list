@@ -229,7 +229,7 @@ class AddFlowTest {
     @Test
     fun backButtonAndSystemBackCloseTheScreen() {
         show()
-        compose.onNode(hasText("Voltar para a lista") and hasClickAction())
+        compose.onNode(hasText("Voltar") and hasClickAction())
             .assertHeightIsAtLeast(64.dp)
             .performClick()
         assertEquals(1, closes)

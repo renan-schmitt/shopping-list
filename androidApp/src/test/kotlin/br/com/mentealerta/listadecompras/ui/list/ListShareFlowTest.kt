@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * "Mandar a lista" (#67): no fim da folha, só com produtos a comprar; o toque abre a tela de
+ * "Enviar" (#67): no topo da folha, só com produtos a comprar; o toque abre a tela de
  * compartilhar do Android com o texto da lista.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -39,17 +39,16 @@ class ListShareFlowTest {
     private fun show() {
         val viewModel = fixture.listViewModel()
         compose.setContent { ShoppingListTheme(darkTheme = false) { ListScreen(viewModel = viewModel) } }
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mudar a lista"))
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Alterar a lista"))
     }
 
-    private fun shareButton() = compose.onNode(hasText("Mandar a lista") and hasClickAction())
+    private fun shareButton() = compose.onNode(hasText("Enviar") and hasClickAction())
 
     @Test
     fun sendsWhatIsLeftThroughTheShareSheet() {
         fixture.put(ListItem(ListItemId("1"), "Banana", "banana", "produce"))
         fixture.put(ListItem(ListItemId("2"), "Feijão", "beans", "pantry", checked = true))
         show()
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mandar a lista"))
 
         shareButton().performClick()
 

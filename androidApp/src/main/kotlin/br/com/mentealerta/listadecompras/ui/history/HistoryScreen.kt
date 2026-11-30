@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -49,6 +50,7 @@ import br.com.mentealerta.listadecompras.ui.components.UppercaseText
 import br.com.mentealerta.listadecompras.ui.list.ItemName
 import br.com.mentealerta.listadecompras.ui.list.QuantityBadge
 import br.com.mentealerta.listadecompras.ui.list.format
+import br.com.mentealerta.listadecompras.ui.theme.ComicTheme
 import org.koin.compose.viewmodel.koinViewModel
 
 private val ProductIconSize = 48.dp
@@ -56,10 +58,11 @@ private val RowMinHeight = 72.dp
 
 /**
  * "O que já comprei" (#66, plano §1.5): abre por cima da lista, como o modo de mudar. Topo verde com
- * "Voltar para a lista"; embaixo, o título e as compras da mais recente para a mais antiga, cada
- * uma com a data por extenso na faixa ("Ontem, 8 produtos") e os produtos. Só para ver: tocar não
- * faz nada. Na versão grátis, com compras de mais de 30 dias, termina com o recado e o botão
- * "Conhecer a versão completa" ([onFullVersion], #90).
+ * "Voltar"; embaixo, o título e as compras da mais recente para a mais antiga, cada
+ * uma com a data por extenso na faixa ("Ontem, 8 produtos") e os produtos. Ao lado de cada produto,
+ * **Adicionar** o põe de volta na lista (2026-11-29); o que já está na lista mostra "Na lista". Na
+ * versão grátis, com compras de mais de 30 dias, termina com o recado e o botão "Conhecer a versão
+ * completa" ([onFullVersion], #90).
  */
 @Composable
 fun HistoryScreen(
@@ -70,7 +73,13 @@ fun HistoryScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     BackHandler(onBack = onClose)
-    HistoryContent(uiState = uiState, onClose = onClose, onFullVersion = onFullVersion, modifier = modifier)
+    HistoryContent(
+        uiState = uiState,
+        onClose = onClose,
+        onFullVersion = onFullVersion,
+        onAdd = viewModel::onAdd,
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -79,6 +88,7 @@ fun HistoryContent(
     modifier: Modifier = Modifier,
     onClose: () -> Unit = {},
     onFullVersion: () -> Unit = {},
+    onAdd: (purchaseId: String, position: Int) -> Unit = { _, _ -> },
 ) {
     val colors = MaterialTheme.colorScheme
     Scaffold(
@@ -125,8 +135,8 @@ fun HistoryContent(
                         purchase.rows,
                         key = { position, _ -> "${purchase.id}-$position" },
                         contentType = { _, _ -> "row" },
-                    ) { _, row ->
-                        PurchasedRow(row)
+                    ) { position, row ->
+                        PurchasedRow(row, onAdd = { onAdd(purchase.id, position) })
                     }
                 }
             }
@@ -184,39 +194,86 @@ internal fun daysAgoText(daysAgo: Int): String = when (daysAgo) {
 }
 
 /**
- * Produto comprado: nome (com a quantidade) → ícone. Para o TalkBack, um item só ("Leite, 2
- * litros"). Nome longo quebra a linha.
+ * Produto comprado: nome (com a quantidade) → ícone → **Adicionar** ([onAdd]) ou "Na lista". Para o
+ * TalkBack, o nome e o ícone são um item só ("Leite, 2 litros") e o botão vem logo depois
+ * ("Adicionar" ou "Na lista"), lido pelo texto visível. Nome longo quebra a linha; se o botão não
+ * cabe ao lado sem partir palavra, desce para baixo do nome.
  */
 @Composable
-private fun PurchasedRow(row: PurchasedRowUi) {
+private fun PurchasedRow(row: PurchasedRowUi, onAdd: () -> Unit) {
     val quantity = row.quantity?.format(LocalContext.current.resources)
     val label = quantity?.let { stringResource(R.string.list_item_with_quantity, row.name, it.spoken) } ?: row.name
-    // A linha e o traço embaixo: um item só para o TalkBack.
-    Column(Modifier.fillMaxWidth().clearAndSetSemantics { text = AnnotatedString(label) }) {
-        Row(
+    Column(Modifier.fillMaxWidth()) {
+        // O botão fica ao lado enquanto cabe sem partir palavra do nome; senão, desce para a linha de baixo.
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = RowMinHeight)
                 .padding(vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            FlowRow(
-                modifier = Modifier.weight(1f).padding(start = 4.dp),
+            Row(
+                modifier = Modifier.weight(1f).clearAndSetSemantics { text = AnnotatedString(label) },
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                itemVerticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                ItemName(text = row.name, checked = false)
-                if (quantity != null) QuantityBadge(text = quantity.visible, checked = false)
+                FlowRow(
+                    modifier = Modifier.weight(1f).padding(start = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ItemName(text = row.name, checked = false)
+                    if (quantity != null) QuantityBadge(text = quantity.visible, checked = false)
+                }
+                Image(
+                    painter = painterResource(row.icon),
+                    contentDescription = null,
+                    modifier = Modifier.size(ProductIconSize),
+                )
             }
-            Image(
-                painter = painterResource(row.icon),
-                contentDescription = null,
-                modifier = Modifier.size(ProductIconSize),
-            )
+            AddAction(onList = row.onList, onAdd = onAdd)
         }
         HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.outlineVariant)
+    }
+}
+
+/**
+ * **Adicionar** ao lado do produto; com o produto já na lista ([onList]), no lugar do botão, o
+ * "Na lista" com o ✓, que não é botão (estado com ícone e texto, nunca só por cor).
+ */
+@Composable
+private fun AddAction(onList: Boolean, onAdd: () -> Unit, modifier: Modifier = Modifier) {
+    if (onList) {
+        Row(
+            modifier = modifier
+                .heightIn(min = ComicTheme.tokens.minTouchTarget)
+                .padding(horizontal = 12.dp)
+                .semantics(mergeDescendants = true) {},
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_check),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(24.dp),
+            )
+            UppercaseText(
+                text = stringResource(R.string.history_on_list),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    } else {
+        SecondaryButton(
+            text = stringResource(R.string.history_add),
+            onClick = onAdd,
+            icon = painterResource(R.drawable.ic_add),
+            modifier = modifier,
+        )
     }
 }
 

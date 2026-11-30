@@ -69,7 +69,7 @@ class HistoryFlowTest {
     @Test
     fun withoutPurchasesThereIsNoHistoryButton() {
         show(ListItem(ListItemId("1"), "Feijão", "beans", "pantry"))
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mudar a lista"))
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Alterar a lista"))
 
         button("O que já comprei").assertDoesNotExist()
     }
@@ -100,7 +100,7 @@ class HistoryFlowTest {
         compose.onNode(hasText("Há 12 dias, 1 produto") and isHeading()).assertExists()
         compose.onNodeWithText("Arroz, 5 kg").assertExists()
 
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
         compose.onNode(hasText("O que já comprei") and isHeading()).assertDoesNotExist()
         button("O que já comprei").assertExists()
     }
@@ -145,5 +145,20 @@ class HistoryFlowTest {
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         compose.onNode(hasText("Ontem, 1 produto")).assertDoesNotExist()
         compose.onNodeWithText("Feijão").assertExists()
+    }
+
+    @Test
+    fun addPutsTheProductBackOnTheList() {
+        fixture.putPurchase(Purchase.create(fixture.now - 1.days, listOf(ListItem.create("Café", "coffee", "pantry"))))
+        show(ListItem(ListItemId("1"), "Feijão", "beans", "pantry"))
+
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("O que já comprei"))
+        button("O que já comprei").performClick()
+        button("Adicionar").performClick()
+        compose.onNodeWithText("Na lista").assertExists()
+        button("Adicionar").assertDoesNotExist()
+
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithText("Café").assertExists()
     }
 }

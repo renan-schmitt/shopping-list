@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import br.com.mentealerta.listadecompras.R
 import br.com.mentealerta.listadecompras.domain.ListItemId
 import br.com.mentealerta.listadecompras.ui.components.BackToListButton
-import br.com.mentealerta.listadecompras.ui.components.SecondaryButton
+import br.com.mentealerta.listadecompras.ui.components.PrimaryButton
 import br.com.mentealerta.listadecompras.ui.components.SectionTitle
 import br.com.mentealerta.listadecompras.ui.components.comicStyle
 import br.com.mentealerta.listadecompras.ui.theme.ComicTheme
@@ -46,8 +46,8 @@ private val PencilSize = 30.dp
 private val ProductIconSize = 48.dp
 
 /**
- * Modo "Mudar a lista" (#121, plano §1.1): por cima da lista, como as telas de adicionar e editar.
- * Topo verde com "Voltar para a lista"; embaixo, "Toque no produto que quer mudar.", os produtos por
+ * Modo "Alterar a lista" (#121, plano §1.1): por cima da lista, como as telas de adicionar e editar.
+ * Topo verde com "Voltar"; embaixo, "Toque no produto que quer mudar.", os produtos por
  * seção (com "Já peguei" no fim), cada um numa caixa com lápis, e por último **Jogar a lista fora**
  * (#58). Tocar num produto abre a edição ([onEdit]); aqui tocar nunca risca, para não haver dois
  * comportamentos no mesmo toque.
@@ -98,7 +98,7 @@ fun ChangeListContent(
                 }
             }
             item(key = "clear", contentType = "clear") {
-                SecondaryButton(
+                PrimaryButton(
                     text = stringResource(R.string.list_clear),
                     onClick = onClear,
                     // O mesmo cesto de lixo do produto "Lixeira" do catálogo, colorido.

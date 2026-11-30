@@ -12,7 +12,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.Locale
 
-/** Formato do texto do "Mandar a lista" (#67): o que falta, por seção, legível no WhatsApp. */
+/** Formato do texto do "Enviar" (#67): o que falta, por seção, legível no WhatsApp. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class ShareListTextTest {

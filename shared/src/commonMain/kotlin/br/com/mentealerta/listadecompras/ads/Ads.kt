@@ -30,7 +30,7 @@ data class AdState(
     val weekNoticeShownAt: Instant? = null,
     /** Quantas vezes cada [AdMoment] aconteceu desde o último anúncio dele (de 0 a [AdMoment.EVERY] - 1). */
     val counts: Map<AdMoment, Int> = emptyMap(),
-    /** Chave "Anúncios pelo meu interesse" dos Ajustes; desligada, só anúncios não personalizados. */
+    /** Chave "Anúncios do meu interesse" dos Ajustes; desligada, só anúncios não personalizados. */
     val personalized: Boolean = true,
 )
 

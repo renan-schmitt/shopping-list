@@ -102,13 +102,13 @@ class AdsUseCases(
     }
 }
 
-/** Chave "Anúncios pelo meu interesse" dos Ajustes (plano §3.7); ligada por padrão. */
+/** Chave "Anúncios do meu interesse" dos Ajustes (plano §3.7); ligada por padrão. */
 class ObservePersonalizedAdsUseCase(private val preferences: AdPreferences) {
     operator fun invoke(): Flow<Boolean> = preferences.state.map { it.personalized }.distinctUntilChanged()
 }
 
 /**
- * Liga ou desliga a chave "Anúncios pelo meu interesse". Desligada, o app pede só anúncios não
+ * Liga ou desliga a chave "Anúncios do meu interesse". Desligada, o app pede só anúncios não
  * personalizados; um anúncio que já estava pronto com a outra escolha não aparece.
  */
 class SetPersonalizedAdsUseCase(private val preferences: AdPreferences) {

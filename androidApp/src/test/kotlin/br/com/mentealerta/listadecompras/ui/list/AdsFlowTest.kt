@@ -124,8 +124,8 @@ class AdsFlowTest {
         )
 
         button("Terminei").performClick()
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mudar a lista"))
-        button("Mudar a lista").performClick()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Alterar a lista"))
+        button("Alterar a lista").performClick()
         compose.waitForIdle()
 
         assertTrue(ads.ads.shows.isEmpty())

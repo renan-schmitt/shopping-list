@@ -29,7 +29,8 @@
 | Categoria | **Seção** (como no mercado: "seção de limpeza") |
 | Buscar / pesquisar | **Procurar** |
 | Reconhecimento de voz / microfone | **Falar** |
-| Compartilhar | **Mandar a lista** / **Mandar pelo WhatsApp** |
+| Compartilhar | **Enviar** (2026-11-29; antes "Mandar a lista") |
+| Sair de uma tela que abriu por cima da lista | **Voltar**, com o "<" ao lado (2026-11-29; antes "Voltar para a lista") |
 | Sincronizar | **Lista da família** |
 | Notificação | **Aviso** / **Lembrete** |
 | Configurações | **Ajustes** |
@@ -47,12 +48,12 @@
 
 | Situação | Mensagem |
 |---|---|
-| Lista vazia | Título **Lista de Compras** · "Toque em **Adicionar** para começar sua lista." (2026-11-22) |
+| Lista vazia | Título **Lista de Compras** · "Toque em **Adicionar** para começar sua lista." (2026-11-22), abaixo dos botões, perto do **Adicionar** (2026-11-29) |
 | Campo da tela de adicionar | "Digite ou fale o que quer comprar." · resultados sob **Adicionar na lista de compras** · lista **Adicionados** (2026-11-22) |
 | Produto posto na lista | "Adicionado: Farinha." (serve para masculino e feminino; 2026-11-22) |
 | Falado que já estava na lista (não entra de novo) | "Leite já estava na lista." · com vários, "2 produtos já estavam na lista." — em outra linha, depois do que entrou (2026-11-22, #127) |
 | Produtos riscados | Seção **Já peguei**, no fim da lista (2026-11-22) |
-| Mudar produtos da lista | Botão **Mudar a lista** (não "Corrigir": a pessoa não errou); **Jogar a lista fora** fica lá dentro (2026-11-22) |
+| Mudar produtos da lista | Botão **Alterar a lista** (não "Corrigir": a pessoa não errou; era "Mudar a lista" até 2026-11-29); **Jogar a lista fora** fica lá dentro (2026-11-22) |
 | Produto riscado | *(só o risco e a vibração, sem mensagem)* |
 | Produto tirado da lista (edição ou lixeira de **Adicionados**) | "Feijão saiu da lista." · **Desfazer** · **Certo** (no meio da tela; 2026-11-23) |
 | Jogar a lista fora | "Jogar a lista fora? Os 12 produtos serão tirados." · **Sim, jogar fora** · **Não** |
@@ -61,16 +62,16 @@
 | Botão de voz (segurar para falar) | "Segure para falar." acima de **Falar**; com o microfone aberto, o botão vira **Terminei** (2026-11-22, #123) |
 | Toque rápido no **Falar**, sem segurar | "Segure o botão enquanto fala." |
 | Fim da primeira semana (uma vez, no 7º dia) | "A partir de amanhã, o app continua de graça, com alguns anúncios. Se preferir sem anúncios, tem a versão completa." · **Certo** · **Conhecer a versão completa** (2026-11-24, #82) |
-| Versão completa | Botão **Versão completa** no fim da folha e na lista vazia, só na versão grátis. Na tela: "Pague uma vez e use para sempre." · "Por R$ 19,90, uma vez só." · **O que vem** (um item por linha, com ✓, terminando em "E o que entrar depois") · "Fazer a lista e usar no mercado continua de graça." · **Comprar a versão completa** · **Já comprei**. Comprada: "Você tem a versão completa. Obrigado!" Recados: "Quando o pagamento for confirmado, a versão completa é liberada sozinha." · "Não consegui falar com a loja. Confira a internet e tente de novo." · "Não deu certo. Tente de novo mais tarde." · "Não achei a compra nesta conta do Google." Desistir na janela da loja não mostra recado (2026-11-24, #88) |
+| Versão completa | Botão **Versão completa** no fim da folha e na lista vazia, só na versão grátis. Na tela: "Pague uma vez e use para sempre." · "Por R$ 19,90, uma vez só." · **O que vem** (um item por linha, com ✓, terminando em "E o que entrar depois"; entre eles "Guardar todas as minhas listas de compras" e "Minhas compras de sempre", 2026-11-29) · "Fazer a lista e usar no mercado continua de graça." · **Comprar a versão completa** · **Já comprei**. Comprada: "Você tem a versão completa. Obrigado!" Recados: "Quando o pagamento for confirmado, a versão completa é liberada sozinha." · "Não consegui falar com a loja. Confira a internet e tente de novo." · "Não deu certo. Tente de novo mais tarde." · "Não achei a compra nesta conta do Google." Desistir na janela da loja não mostra recado (2026-11-24, #88) |
 | Compras de mais de 30 dias, versão grátis | No fim de "O que já comprei", só quando elas existem: "As compras de mais de 30 dias continuam guardadas. Com a versão completa, você vê todas." · **Conhecer a versão completa** (2026-11-25, #90) |
-| Chave de anúncios nos Ajustes | **Anúncios pelo meu interesse**, com o texto de apoio "Desligada, ainda aparecem anúncios, mas sem usar seus interesses." e, em outra linha, "Sua lista nunca vai para os anúncios." Botão **Ajustes** no fim da folha e na lista vazia, por enquanto só na versão grátis (2026-11-24, #82; texto em 2026-11-25, #89) |
+| Chave de anúncios nos Ajustes | **Anúncios do meu interesse**, com o texto de apoio "Desligada, os anúncios continuam, mas não são escolhidos para você." e, em outra linha, "Sua lista nunca vai para os anúncios." Botão **Ajustes** no topo da folha, também na lista vazia (2026-11-29), por enquanto só na versão grátis (2026-11-24, #82; texto em 2026-11-25, #89; simplificado em 2026-11-29) |
 | Voz não entendida | "Não entendi. Pode falar de novo?" |
 | Voz pt-BR ainda baixando | "Estou baixando a voz para ouvir sem internet. Você pode escrever enquanto isso." (2026-11-22, #123) |
 | Voz sem internet (só em erro de rede de verdade) | "Sem internet, não consigo ouvir agora. Você pode escrever." |
 | Antes de pedir o microfone (uma vez) | "Para você falar os produtos, o app precisa usar o microfone. Para entender o que você fala, o celular pode enviar o som ao Google." · **Usar o microfone** · **Escrever** — só quando o app cai no serviço de voz padrão (2026-11-22) |
 | Voz para usar sem internet (configurações, Android 13+) | **Baixar a voz para usar sem internet** |
-| Histórico | Botão e título **O que já comprei**; cada compra "Hoje, 2 produtos" · "Ontem, 1 produto" · "Há 12 dias, 8 produtos"; sem compras, "Aqui aparecem as compras de quando você toca em **Terminei**." (2026-11-23, #66) |
-| Mandar a lista | Botão **Mandar a lista** no fim da folha; o texto começa com "Lista de compras" e traz só o que falta, por seção: "- Leite desnatado (2 litros)" (2026-11-24, #67) |
+| Histórico | Botão e título **O que já comprei**; cada compra "Hoje, 2 produtos" · "Ontem, 1 produto" · "Há 12 dias, 8 produtos"; ao lado de cada produto, **Adicionar** (põe de volta na lista), que vira **Na lista** quando ele já está lá (2026-11-29); sem compras, "Aqui aparecem as compras de quando você toca em **Terminei**." (2026-11-23, #66) |
+| Enviar a lista | Botão **Enviar** no topo verde da lista, ao lado de **Ajustes** (era "Mandar a lista" no fim da folha até 2026-11-29); o texto começa com "Lista de compras" e traz só o que falta, por seção: "- Leite desnatado (2 litros)" (2026-11-24, #67) |
 | Colar uma lista recebida | "Copiou uma lista no WhatsApp?" acima de **Colar a lista**; conferência com o título **Lista recebida**, "Toque na lixeira para tirar o que não quer.", "Leite já está na lista." ou "2 produtos já estão na lista.", **Pôr 5 produtos na lista** · **Deixa pra lá**; sem produto, "Não achei produtos no texto copiado." (2026-11-24, #68) |
 | Mudar um produto da lista recebida | Na conferência, "Toque no produto para mudar. Toque na lixeira para tirar o que não quer."; o TalkBack lê a ação **Mudar**. A edição é a de sempre, com **Voltar para a lista recebida** no topo e sem **Tirar da lista** (o produto ainda não está na lista) (2026-11-25, #136) |
 | Receber uma lista pelo "Compartilhar" | Na tela de compartilhar do Android, o nome do app: **Lista de Compras**; abre a mesma conferência **Lista recebida**; sem produto, "Não achei produtos na mensagem." (2026-11-25, #135) |

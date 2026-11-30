@@ -2,7 +2,4 @@
 <resources>
     <!-- Paleta "papel invertido" (#9, plano §4.8): fundo quase preto quente -->
     <color name="background">#14120F</color>
-    <!-- Seta do "Voltar para a lista" no escuro: verde-folha clareado com contorno creme -->
-    <color name="back_arrow_fill">#7CC08A</color>
-    <color name="back_arrow_outline">#F4EBD3</color>
 </resources>

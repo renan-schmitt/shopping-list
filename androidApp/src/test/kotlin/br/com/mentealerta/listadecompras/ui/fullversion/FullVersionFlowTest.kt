@@ -84,7 +84,7 @@ class FullVersionFlowTest {
         button("Comprar a versão completa").assertDoesNotExist()
         button("Já comprei").assertDoesNotExist()
 
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
         title.assertDoesNotExist()
         button("Versão completa").assertDoesNotExist()
     }
@@ -127,7 +127,7 @@ class FullVersionFlowTest {
         premium.isPremium.value = true
         show(ListItem(ListItemId("1"), "Feijão", "beans", "pantry"))
 
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mudar a lista"))
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Alterar a lista"))
         button("Versão completa").assertDoesNotExist()
     }
 }

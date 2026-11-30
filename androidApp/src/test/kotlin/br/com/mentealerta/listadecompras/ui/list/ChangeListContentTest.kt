@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Modo "Mudar a lista" (#121): tocar num produto abre a edição (nunca risca), "Já peguei" aparece no
+ * Modo "Alterar a lista" (#121): tocar num produto abre a edição (nunca risca), "Já peguei" aparece no
  * fim, "Jogar a lista fora" fica por último e o TalkBack ouve a ação "Mudar".
  */
 @RunWith(RobolectricTestRunner::class)
@@ -89,7 +89,7 @@ class ChangeListContentTest {
         show()
         button("Jogar a lista fora").performScrollTo().assertHeightIsAtLeast(64.dp).performClick()
         assertEquals(1, clears)
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
         assertEquals(1, closes)
         assertEquals(emptyList<ListItemId>(), edits)
     }

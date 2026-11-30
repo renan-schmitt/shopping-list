@@ -28,10 +28,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Riscar e tirar o risco (#51): tocando em qualquer parte da linha (#121), passando o dedo para
- * qualquer lado ou pela ação do TalkBack, sempre com vibração. Tocar não abre a edição (fica no modo
- * "Mudar a lista"; no TalkBack, também nas ações da linha, ver `ListTalkBackActionsTest`) e um
- * arrasto curto volta sem riscar.
+ * Riscar e tirar o risco (#51): tocando na marca redonda (2026-11-30: o resto da linha não risca),
+ * passando o dedo para qualquer lado, que vai riscando o nome, ou pela ação do TalkBack, sempre com
+ * vibração. Tocar não abre a edição (fica no modo "Alterar a lista"; no TalkBack, também nas ações
+ * da linha, ver `ListTalkBackActionsTest`) e um arrasto curto volta sem riscar.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -86,18 +86,18 @@ class ListCheckGestureTest {
     }
 
     @Test
-    fun tappingTheNameAlsoChecks() {
+    fun tappingTheNameDoesNotCheck() {
         show()
         compose.onNodeWithText("Tomate").performTouchInput { click(center) }
-        assertEquals(listOf(idOf("Tomate") to false), toggles)
-        assertEquals(listOf(HapticFeedbackType.ToggleOn), haptics)
+        assertEquals(emptyList<Pair<ListItemId, Boolean>>(), toggles)
+        assertEquals(emptyList<HapticFeedbackType>(), haptics)
     }
 
     @Test
-    fun tappingTheIconAlsoChecks() {
+    fun tappingTheIconDoesNotCheck() {
         show()
         compose.onNodeWithText("Tomate").performTouchInput { click(Offset(right - 8.dp.toPx(), centerY)) }
-        assertEquals(listOf(idOf("Tomate") to false), toggles)
+        assertEquals(emptyList<Pair<ListItemId, Boolean>>(), toggles)
     }
 
     @Test

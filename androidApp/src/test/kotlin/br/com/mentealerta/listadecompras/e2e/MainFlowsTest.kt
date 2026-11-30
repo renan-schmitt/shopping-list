@@ -1,6 +1,8 @@
 package br.com.mentealerta.listadecompras.e2e
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -13,6 +15,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import br.com.mentealerta.listadecompras.MainActivity
 import br.com.mentealerta.listadecompras.ui.theme.ThemeScreenshotTest
 import br.com.mentealerta.listadecompras.voice.VoiceEvent
@@ -57,6 +60,11 @@ class MainFlowsTest {
         compose.waitUntil(TIMEOUT_MS) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isEmpty() }
     }
 
+    /** Risca tocando na marca redonda, na beirada esquerda da linha (só ela risca com um toque). */
+    private fun tapTheMark(name: String) {
+        compose.onNodeWithText(name).performTouchInput { click(Offset(2.dp.toPx(), centerY)) }
+    }
+
     private fun pressBack() {
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
     }
@@ -70,7 +78,7 @@ class MainFlowsTest {
             button(option).performClick()
             waitFor("Adicionado: ${option.substringBefore(",")}.")
         }
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
     }
 
     @Test
@@ -105,7 +113,7 @@ class MainFlowsTest {
             up()
         }
         waitFor("Adicionados: 2 produtos.")
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
 
         // O nome fica como foi falado ("arroz"); aqui vale que os dois entraram na lista.
         waitFor(hasText("Arroz", ignoreCase = true))
@@ -118,7 +126,7 @@ class MainFlowsTest {
         addTyping("banana" to "Banana", "feijao" to "Feijão")
         waitFor("Banana")
 
-        compose.onNodeWithText("Banana").performClick()
+        tapTheMark("Banana")
         waitFor("Já peguei")
         button("Terminei").performClick()
 
@@ -137,7 +145,7 @@ class MainFlowsTest {
         addTyping("banana" to "Banana")
         waitFor("Banana")
 
-        compose.onNodeWithText("Banana").performClick()
+        tapTheMark("Banana")
         waitFor("Já peguei")
         button("Terminei").performClick()
         // O aviso fica no meio da tela, por cima do botão.
@@ -158,8 +166,8 @@ class MainFlowsTest {
         addTyping("banana" to "Banana", "feijao" to "Feijão")
         waitFor("Banana")
 
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mudar a lista"))
-        button("Mudar a lista").performClick()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Alterar a lista"))
+        button("Alterar a lista").performClick()
         button("Jogar a lista fora").performClick()
         waitFor("Jogar a lista fora?")
         button("Sim, jogar fora").performClick()
@@ -186,8 +194,8 @@ class MainFlowsTest {
         waitFor("Feijão")
         button("Adicionar").assertExists()
 
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mudar a lista"))
-        button("Mudar a lista").performClick()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Alterar a lista"))
+        button("Alterar a lista").performClick()
         compose.onNodeWithText("Feijão").performClick()
         val name = hasSetTextAction() and hasContentDescription("Nome")
         waitFor(name)
@@ -205,7 +213,7 @@ class MainFlowsTest {
         waitFor("Lista de Compras")
         addTyping("banana" to "Banana", "feijao" to "Feijão")
         waitFor("Banana")
-        compose.onNodeWithText("Banana").performClick()
+        tapTheMark("Banana")
         waitFor("Já peguei")
 
         compose.activityRule.scenario.recreate()

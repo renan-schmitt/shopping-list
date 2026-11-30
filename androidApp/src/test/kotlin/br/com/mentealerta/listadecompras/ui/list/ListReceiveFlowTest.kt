@@ -96,8 +96,8 @@ class ListReceiveFlowTest {
     fun sharedTextClosesTheEditingAndKeepsTheChange() {
         list.put(ListItem(ListItemId("1"), "Feijão", "beans", "pantry"))
         show()
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mudar a lista"))
-        button("Mudar a lista").performClick()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Alterar a lista"))
+        button("Alterar a lista").performClick()
         compose.onNodeWithText("Feijão").performClick()
         compose.onNode(hasSetTextAction() and hasContentDescription("Nome", substring = true))
             .performTextReplacement("Feijão preto")

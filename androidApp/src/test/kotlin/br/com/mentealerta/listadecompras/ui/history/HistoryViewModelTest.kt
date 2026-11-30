@@ -123,6 +123,48 @@ class HistoryViewModelTest {
         }
     }
 
+    @Test
+    fun addPutsTheProductBackWithNameAndQuantityAndShowsItOnTheList() = runTest {
+        val today = purchase(
+            hoursAgo = 2,
+            ListItem.create("bananas", "banana", "produce", Quantity(6.0)),
+            ListItem.create("Flocão da vó", null, "pantry"),
+        )
+        fixture.putPurchase(today)
+        val viewModel = fixture.historyViewModel()
+
+        viewModel.uiState.test {
+            val before = awaitLoaded() as HistoryUiState.Content
+            assertEquals(listOf(false, false), before.purchases.single().rows.map { it.onList })
+
+            viewModel.onAdd(today.id.value, 0)
+            val after = awaitItem() as HistoryUiState.Content
+            assertEquals(listOf(true, false), after.purchases.single().rows.map { it.onList })
+        }
+        val added = fixture.items.single()
+        assertEquals("bananas", added.name)
+        assertEquals("banana", added.productId)
+        assertEquals("produce", added.sectionId)
+        assertEquals(Quantity(6.0), added.quantity)
+    }
+
+    @Test
+    fun addDoesNotRepeatAProductAlreadyOnTheList() = runTest {
+        val today = purchase(hoursAgo = 2, ListItem.create("Flocão da vó", null, "pantry"))
+        fixture.putPurchase(today)
+        // Mesmo produto desconhecido, escrito de outro jeito, já riscado na lista.
+        fixture.put(ListItem.create("flocao da vo", null, "other").copy(checked = true))
+        val viewModel = fixture.historyViewModel()
+
+        viewModel.uiState.test {
+            val state = awaitLoaded() as HistoryUiState.Content
+            assertTrue(state.purchases.single().rows.single().onList)
+            viewModel.onAdd(today.id.value, 0)
+            viewModel.onAdd(today.id.value, 0)
+        }
+        assertEquals(1, fixture.items.size)
+    }
+
     private fun purchase(hoursAgo: Int, vararg items: ListItem) =
         Purchase.create(fixture.now - hoursAgo.hours, items.toList())
 

@@ -1,20 +1,24 @@
 package br.com.mentealerta.listadecompras.ui.components
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
@@ -33,6 +38,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import br.com.mentealerta.listadecompras.ui.theme.ComicTheme
@@ -50,9 +56,10 @@ private const val DISABLED_ALPHA = 0.4f
  * Botão principal: verde-folha, letra Bangers em caixa alta, ~88dp de altura
  * (plano §4.8). Ex.: "Terminei" com o texto de apoio "Faltam 5".
  *
- * O ícone, se houver, fica acima do texto, como no protótipo; é decorativo
- * para o TalkBack, que lê só o texto. Desativado ([enabled] falso), fica
- * apagado e o TalkBack anuncia "desativado" (ex.: "Menos" na quantidade mínima).
+ * O ícone, se houver, fica ao lado do texto, nunca por cima (2026-11-29); é
+ * decorativo para o TalkBack, que lê só o texto. Desativado ([enabled] falso), fica
+ * apagado e o TalkBack anuncia "desativado" (ex.: "Menos" na quantidade mínima). Com [tintIcon]
+ * falso, o ícone mantém as cores dele (ex.: o cesto de lixo do "Jogar a lista fora").
  */
 @Composable
 fun PrimaryButton(
@@ -62,6 +69,7 @@ fun PrimaryButton(
     icon: Painter? = null,
     supportingText: String? = null,
     enabled: Boolean = true,
+    tintIcon: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
     val typography = MaterialTheme.typography
@@ -73,13 +81,15 @@ fun PrimaryButton(
         minHeight = ComicTheme.tokens.primaryButtonHeight,
         modifier = modifier,
     ) {
-        if (icon != null) ButtonIcon(icon, colors.onPrimary)
-        UppercaseText(
-            text = text,
-            style = typography.headlineMedium,
-            color = colors.onPrimary,
-            letterOutline = letterOutlineFor(colors.onPrimary, colors.outline),
-        )
+        IconBesideText(icon, if (tintIcon) colors.onPrimary else Color.Unspecified) { textModifier ->
+            UppercaseText(
+                text = text,
+                style = typography.headlineMedium,
+                color = colors.onPrimary,
+                letterOutline = letterOutlineFor(colors.onPrimary, colors.outline),
+                modifier = textModifier,
+            )
+        }
         if (supportingText != null) {
             UppercaseText(text = supportingText, style = typography.labelMedium, color = colors.onPrimary)
         }
@@ -121,12 +131,103 @@ fun SecondaryButton(
         minHeight = minHeight,
         modifier = modifier,
     ) {
-        if (icon != null) ButtonIcon(icon, if (tintIcon) colors.primary else Color.Unspecified)
+        IconBesideText(icon, if (tintIcon) colors.primary else Color.Unspecified) { textModifier ->
+            UppercaseText(
+                text = text,
+                style = if (prominent) typography.headlineMedium else typography.labelLarge,
+                color = colors.primary,
+                modifier = textModifier,
+            )
+        }
+    }
+}
+
+/**
+ * Botão leve (2026-11-29): contorno fino, sem sombra, ícone ao lado do nome, com a mesma área de
+ * toque mínima dos outros. Para o que se usa pouco (ex.: "Alterar a lista", "Ajustes"): parece
+ * botão, mas não compete com o "Adicionar" e o "Terminei". [contentColor] pinta o contorno, o ícone e
+ * o nome (verde no papel; no topo verde, a cor de cima do verde). O nome quebra a linha com letra
+ * grande; o ícone é decorativo para o TalkBack.
+ */
+@Composable
+fun QuietButton(
+    text: String,
+    onClick: () -> Unit,
+    icon: Painter,
+    modifier: Modifier = Modifier,
+    contentColor: Color = MaterialTheme.colorScheme.primary,
+) {
+    val tokens = ComicTheme.tokens
+    val shape = MaterialTheme.shapes.medium
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .border(tokens.thinOutline, contentColor, shape)
+            .heightIn(min = tokens.minTouchTarget)
+            .widthIn(min = tokens.minTouchTarget)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ButtonIcon(icon, contentColor)
         UppercaseText(
             text = text,
-            style = if (prominent) typography.headlineMedium else typography.labelLarge,
-            color = colors.primary,
+            style = MaterialTheme.typography.labelLarge,
+            color = contentColor,
+            textAlign = TextAlign.Start,
+            modifier = Modifier.weight(1f, fill = false),
         )
+    }
+}
+
+/** Contorno e ícone do [TopBarButton], menores que os dos outros botões. */
+private val TopBarOutline = 2.dp
+private val TopBarIconSize = 24.dp
+
+/**
+ * Botão do topo verde (2026-11-30), ex.: "Enviar" e "Ajustes": contorno fino, pouco espaço dentro,
+ * ícone ao lado do nome e o nome em letra menor, em caixa normal. O desenho é compacto, mas a área de
+ * toque continua com o mínimo de 64dp (fica em volta do contorno). [contentColor] pinta o contorno, o
+ * ícone e o nome; o nome quebra a linha com letra grande e o ícone é decorativo para o TalkBack.
+ */
+@Composable
+fun TopBarButton(
+    text: String,
+    onClick: () -> Unit,
+    icon: Painter,
+    modifier: Modifier = Modifier,
+    contentColor: Color = MaterialTheme.colorScheme.onPrimary,
+) {
+    val tokens = ComicTheme.tokens
+    val shape = MaterialTheme.shapes.small
+    Box(
+        modifier = modifier
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = tokens.minTouchTarget)
+            .widthIn(min = tokens.minTouchTarget),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            modifier = Modifier
+                .border(TopBarOutline, contentColor, shape)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painter = icon,
+                contentDescription = null,
+                tint = contentColor,
+                modifier = Modifier.size(TopBarIconSize),
+            )
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelMedium,
+                color = contentColor,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+        }
     }
 }
 
@@ -213,8 +314,29 @@ fun HoldButton(
         modifier = modifier.then(gesture),
         held = down || held,
     ) {
-        if (icon != null) ButtonIcon(icon, colors.primary)
-        UppercaseText(text = text, style = MaterialTheme.typography.labelLarge, color = colors.primary)
+        IconBesideText(icon, colors.primary) { textModifier ->
+            UppercaseText(
+                text = text,
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.primary,
+                modifier = textModifier,
+            )
+        }
+    }
+}
+
+/**
+ * Ícone (se houver) à esquerda do texto, centralizados no botão (2026-11-29). O texto fica com o
+ * espaço que sobra e quebra a linha com letra grande, sem empurrar o ícone para fora.
+ */
+@Composable
+private fun IconBesideText(icon: Painter?, iconTint: Color, text: @Composable (Modifier) -> Unit) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) ButtonIcon(icon, iconTint)
+        text(Modifier.weight(1f, fill = false))
     }
 }
 

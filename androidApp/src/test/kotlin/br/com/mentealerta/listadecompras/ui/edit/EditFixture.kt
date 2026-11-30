@@ -7,6 +7,7 @@ import br.com.mentealerta.listadecompras.catalog.CatalogProduct
 import br.com.mentealerta.listadecompras.catalog.CatalogSection
 import br.com.mentealerta.listadecompras.catalog.IconFit
 import br.com.mentealerta.listadecompras.domain.AcceptSuggestionUseCase
+import br.com.mentealerta.listadecompras.domain.AddPurchasedItemUseCase
 import br.com.mentealerta.listadecompras.domain.ClearListUseCase
 import br.com.mentealerta.listadecompras.domain.DismissSuggestionUseCase
 import br.com.mentealerta.listadecompras.domain.EditItemUseCase
@@ -207,7 +208,12 @@ class EditFixture {
         DismissSuggestionUseCase(dismissals, clock),
     )
 
-    fun historyViewModel() = HistoryViewModel(observeHistory(), index)
+    fun historyViewModel() = HistoryViewModel(
+        observeHistory(),
+        index,
+        ObserveListUseCase(repository),
+        AddPurchasedItemUseCase(repository, ObserveListUseCase(repository), rememberSection, index),
+    )
 
     private fun observeHistory() =
         ObservePurchaseHistoryUseCase(historyRepository, ObserveFeaturesUseCase(premium), clock, TimeZone.UTC)

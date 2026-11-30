@@ -76,16 +76,20 @@ data class ComicExtraColors(
     val shadow: Color,
     /** Pontinhos da retícula do fundo, já com a opacidade discreta. */
     val halftoneDot: Color,
+    /** Fundo da marca redonda do produto ainda não riscado (branco no claro, 2026-11-29). */
+    val checkMarkBackground: Color,
 )
 
 internal val LightComicColors = ComicExtraColors(
     shadow = ComicColors.Ink,
     halftoneDot = ComicColors.Ink.copy(alpha = 0.13f),
+    checkMarkBackground = Color.White,
 )
 
 internal val DarkComicColors = ComicExtraColors(
     shadow = ComicColorsDark.Shadow,
     halftoneDot = Color.White.copy(alpha = 0.07f),
+    checkMarkBackground = ComicColorsDark.Paper,
 )
 
 val LocalComicColors = staticCompositionLocalOf { LightComicColors }

@@ -40,7 +40,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Fluxo da edição pela tela da lista (#55): "Mudar a lista" (#121), tocar no produto, mudar nome,
+ * Fluxo da edição pela tela da lista (#55): "Alterar a lista" (#121), tocar no produto, mudar nome,
  * quantidade e detalhe, voltar (tudo salvo sozinho); tirar da lista, ver o aviso e voltar com
  * "Desfazer". E a acessibilidade da tela: campos com rótulo, botões de 64dp, "Menos" desativado em 1 e
  * a quantidade lida pelo TalkBack.
@@ -67,8 +67,8 @@ class EditFlowTest {
                 )
             }
         }
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Mudar a lista"))
-        button("Mudar a lista").performClick()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Alterar a lista"))
+        button("Alterar a lista").performClick()
         compose.onNodeWithText("Feijão").performClick()
     }
 
@@ -88,7 +88,7 @@ class EditFlowTest {
         // Não existe "Salvar".
         compose.onAllNodesWithText("Salvar", substring = true, ignoreCase = true).assertCountEquals(0)
 
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
 
         // Volta para o modo de mudar, já com o produto mudado.
         compose.onNodeWithText("Toque no produto que quer mudar.").assertExists()
@@ -138,7 +138,7 @@ class EditFlowTest {
 
         // O aviso não aparece de novo ao voltar da edição de outro produto.
         compose.onNodeWithText("Arroz").performClick()
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
 
         compose.onNodeWithText("Toque no produto que quer mudar.").assertExists()
         compose.onAllNodesWithText("Feijão saiu da lista.").assertCountEquals(0)
@@ -195,7 +195,7 @@ class EditFlowTest {
         // Volta para a edição, com a seção nova.
         button("Mudar de seção").performScrollTo()
         compose.onNodeWithText("Hortifrúti").assertExists()
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
 
         assertEquals("produce", fixture.items.single().sectionId)
         assertEquals(mapOf("beans" to "produce"), fixture.sectionChoices.sections)
@@ -219,7 +219,7 @@ class EditFlowTest {
         showAndOpenBeans()
         button("Mudar de seção").performScrollTo().performClick()
         compose.onNode(hasText("Outros") and hasClickAction()).performScrollTo().performClick()
-        button("Voltar para a lista").performClick()
+        button("Voltar").performClick()
         assertEquals("other", fixture.items.single().sectionId)
     }
 }

@@ -8,12 +8,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -54,8 +60,9 @@ import br.com.mentealerta.listadecompras.domain.ListItemId
 import br.com.mentealerta.listadecompras.ui.add.AddScreen
 import br.com.mentealerta.listadecompras.ui.components.ComicCard
 import br.com.mentealerta.listadecompras.ui.components.NoticeResult
-import br.com.mentealerta.listadecompras.ui.components.SecondaryButton
+import br.com.mentealerta.listadecompras.ui.components.QuietButton
 import br.com.mentealerta.listadecompras.ui.components.SectionTitle
+import br.com.mentealerta.listadecompras.ui.components.TopBarButton
 import br.com.mentealerta.listadecompras.ui.components.UndoNoticeHost
 import br.com.mentealerta.listadecompras.ui.components.UppercaseText
 import br.com.mentealerta.listadecompras.ui.components.comicStyle
@@ -72,7 +79,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * Tela principal: a lista de compras numa folha de papel, agrupada por seção (#50), com os riscados
- * em "Já peguei", no fim (#121). "Adicionar" abre a tela de adicionar (#53); "Mudar a lista" abre o
+ * em "Já peguei", no fim (#121). "Adicionar" abre a tela de adicionar (#53); "Alterar a lista" abre o
  * modo de mudar (#121), onde tocar num produto abre a edição (#55) e fica o "Jogar a lista fora".
  * Tudo por cima da lista, sem biblioteca de navegação; continua aberto numa rotação de tela. Ao sair
  * da edição, a pessoa volta para o modo de mudar.
@@ -83,10 +90,11 @@ import org.koin.compose.viewmodel.koinViewModel
  * Os avisos aparecem no meio da tela (2026-11-23), ficam 15 s (#59) e um novo tira o anterior; abrir
  * outra tela fecha o aviso. Riscar não mostra aviso (guia).
  * "O que já comprei" (#66) fica no fim da folha e na lista vazia, só quando há compras no histórico.
- * "Mandar a lista" (#67), no fim da folha, abre a tela de compartilhar do Android com o que falta comprar.
- * "Versão completa" (#88) fica depois dele e na lista vazia, só na versão grátis, assim como "Ajustes"
- * (#89). Ao abrir o app, pode aparecer o aviso do fim da primeira semana, com **Conhecer a versão
- * completa** (#89); os anúncios da versão grátis ficam com o [ListViewModel].
+ * "Enviar" (#67) abre a tela de compartilhar do Android com o que falta comprar; ele e o "Ajustes" (#89,
+ * só na versão grátis) ficam no topo verde (2026-11-29). "Versão completa" (#88) fica no fim da folha
+ * e na lista vazia, só na versão grátis. Ao abrir o app, pode aparecer o aviso do fim da primeira
+ * semana, com **Conhecer a versão completa** (#89); os anúncios da versão grátis ficam com o
+ * [ListViewModel].
  * Uma lista que chega pelo "Compartilhar" do Android ([receivedText], #135) fecha o que estiver aberto
  * e abre a tela de adicionar na conferência; [onReceivedTextConsume] avisa que ela já foi lida.
  * [addScreen], [editScreen], [historyScreen], [fullVersionScreen] e [settingsScreen] são as telas de
@@ -329,11 +337,11 @@ private fun noticeMessage(resources: Resources, notice: ListNotice): String = wh
  * Fundo com retícula, a folha da lista (plano §4.8) e o rodapé que se adapta (#52). [onToggleCheck]
  * recebe o produto e o estado atual dele, para riscar ou tirar o risco. [onChange] é o "Mudar a
  * lista", no fim da folha. [onEdit] e [onRemove] são as ações "Mudar" e "Tirar da lista" do TalkBack
- * na linha (#71); [onRemove] recebe o produto e o nome dele, para o aviso. [onShare] é o "Mandar a
- * lista" (#67), no fim da folha quando há o que comprar. Com [hasHistory], o botão
+ * na linha (#71); [onRemove] recebe o produto e o nome dele, para o aviso. [onShare] é o "Enviar"
+ * (#67), no topo verde quando há o que comprar. Com [hasHistory], o botão
  * "O que já comprei" ([onHistory], #66) aparece no fim da folha ou na lista vazia; com
  * [canBuyFullVersion], o "Versão completa" ([onFullVersion], #88) também, depois dele; com
- * [hasSettings], o "Ajustes" ([onSettings], #89), por último. Com [suggestion], o "Está faltando?"
+ * [hasSettings], o "Ajustes" ([onSettings], #89), no topo verde. Com [suggestion], o "Está faltando?"
  * (#64) fica no topo da folha, também na lista vazia. Comprando, a tela não apaga.
  */
 @Composable
@@ -380,6 +388,11 @@ fun ListContent(
             .background(colors.background)
             .halftone(ComicTheme.colors.halftoneDot, ComicTheme.tokens.halftoneSpacing),
         containerColor = Color.Transparent,
+        topBar = {
+            if (uiState != ListUiState.Loading) {
+                ListTopBar(onShare = onShare.takeIf { content?.canShare == true }, onSettings = settings)
+            }
+        },
         bottomBar = {
             if (uiState != ListUiState.Loading) {
                 ListFooter(
@@ -387,39 +400,42 @@ fun ListContent(
                     remaining = content?.remaining ?: 0,
                     onAdd = onAdd,
                     onFinish = onFinish,
+                    modifier = Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = MaxSheetWidth),
                 )
             }
         },
     ) { padding ->
+        // Tela larga (tablet, celular deitado): a folha fica no meio, sem virar faixa (2026-11-29).
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .wrapContentWidth()
+                .widthIn(max = MaxSheetWidth)
                 .padding(horizontal = 8.dp, vertical = 12.dp),
         ) {
             ComicCard(modifier = Modifier.fillMaxSize()) {
-                when (uiState) {
-                    ListUiState.Loading -> Unit
-                    ListUiState.Empty -> EmptyList(
-                        suggestion = suggestionCard,
-                        onHistory = history,
-                        onFullVersion = fullVersion,
-                        onSettings = settings,
-                    )
-                    is ListUiState.Content -> Sheet(
-                        uiState.sections,
-                        SheetActions(
-                            onToggleCheck = onToggleCheck,
-                            onEdit = onEdit,
-                            onRemove = onRemove,
-                            onChange = onChange,
-                            onShare = onShare.takeIf { uiState.canShare },
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    when (uiState) {
+                        ListUiState.Loading -> Unit
+                        ListUiState.Empty -> EmptyList(
+                            suggestion = suggestionCard,
                             onHistory = history,
                             onFullVersion = fullVersion,
-                            onSettings = settings,
-                        ),
-                        suggestion = suggestionCard,
-                    )
+                        )
+                        is ListUiState.Content -> Sheet(
+                            uiState.sections,
+                            SheetActions(
+                                onToggleCheck = onToggleCheck,
+                                onEdit = onEdit,
+                                onRemove = onRemove,
+                                onChange = onChange,
+                                onHistory = history,
+                                onFullVersion = fullVersion,
+                            ),
+                            suggestion = suggestionCard,
+                        )
+                    }
                 }
             }
         }
@@ -427,20 +443,61 @@ fun ListContent(
 }
 
 /**
- * O que a folha faz com os produtos, o "Mudar a lista", o "Mandar a lista" (`null`: nada a comprar) e o
- * "O que já comprei" (`null`: sem histórico), o "Versão completa" (`null`: já tem) e o "Ajustes" (`null`: nada a
- * ajustar).
+ * O que a folha faz com os produtos, o "Alterar a lista", o "O que já comprei" (`null`: sem
+ * histórico) e o "Versão completa" (`null`: já tem).
  */
 private class SheetActions(
     val onToggleCheck: (ListItemId, Boolean) -> Unit,
     val onEdit: (ListItemId) -> Unit,
     val onRemove: (ListItemId, String) -> Unit,
     val onChange: () -> Unit,
-    val onShare: (() -> Unit)?,
     val onHistory: (() -> Unit)?,
     val onFullVersion: (() -> Unit)?,
-    val onSettings: (() -> Unit)?,
 )
+
+/**
+ * Topo verde da lista (2026-11-29), como o das outras telas: **Ajustes** à esquerda ([onSettings],
+ * `null`: nada a ajustar) e **Enviar** à direita ([onShare], `null`: nada a comprar), botões
+ * compactos ([TopBarButton], 2026-11-30) na cor de cima do verde. Sem nenhum dos dois, o topo não
+ * aparece. Se os dois não cabem numa linha (letra grande, tela estreita), o **Enviar** desce.
+ */
+@Composable
+private fun ListTopBar(onShare: (() -> Unit)?, onSettings: (() -> Unit)?) {
+    if (onShare == null && onSettings == null) return
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.primary)
+            .statusBarsPadding()
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        // Sem espaço para os dois numa linha, o segundo desce, sem partir palavra.
+        FlowRow(
+            modifier = Modifier.widthIn(max = MaxSheetWidth).fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            if (onSettings != null) {
+                TopBarButton(
+                    text = stringResource(R.string.list_settings),
+                    onClick = onSettings,
+                    icon = painterResource(R.drawable.ic_settings),
+                )
+            } else {
+                // Só o "Enviar": continua à direita.
+                Spacer(Modifier)
+            }
+            onShare?.let {
+                TopBarButton(
+                    text = stringResource(R.string.list_share),
+                    onClick = it,
+                    icon = painterResource(R.drawable.ic_send),
+                )
+            }
+        }
+    }
+}
 
 /**
  * A folha: o "Está faltando?" ([suggestion], #64) no topo, seções com o que falta e "Já peguei" no
@@ -475,30 +532,21 @@ private fun Sheet(sections: List<SectionUi>, actions: SheetActions, suggestion: 
                 )
             }
         }
-        // Longe do polegar, no fim da folha: mudar a lista é raro.
+        // Longe do polegar, no fim da folha: mudar a lista é raro. Botões leves, com contorno fino e
+        // sem sombra, para não competir com o "Adicionar" e o "Terminei" (2026-11-29).
         item(key = "change", contentType = "change") {
-            SecondaryButton(
+            QuietButton(
                 text = stringResource(R.string.list_change),
                 onClick = actions.onChange,
                 icon = painterResource(R.drawable.ic_edit),
-                modifier = Modifier.animateItem().fillMaxWidth().padding(top = 36.dp, end = 4.dp, bottom = 4.dp),
+                modifier = Modifier.animateItem().fillMaxWidth().padding(top = 28.dp, end = 4.dp),
             )
-        }
-        actions.onShare?.let { onShare ->
-            item(key = "share", contentType = "share") {
-                SecondaryButton(
-                    text = stringResource(R.string.list_share),
-                    onClick = onShare,
-                    icon = painterResource(R.drawable.ic_send),
-                    modifier = Modifier.animateItem().fillMaxWidth().padding(top = 16.dp, end = 4.dp, bottom = 4.dp),
-                )
-            }
         }
         actions.onHistory?.let { onHistory ->
             item(key = "history", contentType = "history") {
                 HistoryButton(
                     onClick = onHistory,
-                    modifier = Modifier.animateItem().fillMaxWidth().padding(top = 16.dp, end = 4.dp, bottom = 4.dp),
+                    modifier = Modifier.animateItem().fillMaxWidth().padding(top = 12.dp, end = 4.dp),
                 )
             }
         }
@@ -506,36 +554,17 @@ private fun Sheet(sections: List<SectionUi>, actions: SheetActions, suggestion: 
             item(key = "full-version", contentType = "full-version") {
                 FullVersionButton(
                     onClick = onFullVersion,
-                    modifier = Modifier.animateItem().fillMaxWidth().padding(top = 16.dp, end = 4.dp, bottom = 4.dp),
-                )
-            }
-        }
-        actions.onSettings?.let { onSettings ->
-            item(key = "settings", contentType = "settings") {
-                SettingsButton(
-                    onClick = onSettings,
-                    modifier = Modifier.animateItem().fillMaxWidth().padding(top = 16.dp, end = 4.dp, bottom = 4.dp),
+                    modifier = Modifier.animateItem().fillMaxWidth().padding(top = 12.dp, end = 4.dp),
                 )
             }
         }
     }
 }
 
-/** "Ajustes" (#89): abre a tela de ajustes. */
-@Composable
-private fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    SecondaryButton(
-        text = stringResource(R.string.list_settings),
-        onClick = onClick,
-        icon = painterResource(R.drawable.ic_settings),
-        modifier = modifier,
-    )
-}
-
 /** "Versão completa" (#88): abre a tela que explica e vende a versão completa. */
 @Composable
 private fun FullVersionButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    SecondaryButton(
+    QuietButton(
         text = stringResource(R.string.list_full_version),
         onClick = onClick,
         icon = painterResource(R.drawable.ic_star),
@@ -546,7 +575,7 @@ private fun FullVersionButton(onClick: () -> Unit, modifier: Modifier = Modifier
 /** "O que já comprei" (#66): abre o histórico. */
 @Composable
 private fun HistoryButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    SecondaryButton(
+    QuietButton(
         text = stringResource(R.string.list_history),
         onClick = onClick,
         icon = painterResource(R.drawable.ic_history),
@@ -560,19 +589,19 @@ internal fun SectionUi.title(): String = if (bought) stringResource(R.string.lis
 
 /**
  * Arte do ícone do app e "Mente Alerta" acima do título **Lista de Compras** (logo do plano §4.8),
- * e "Toque em **Adicionar** para começar sua lista." (guia de linguagem). O texto todo já é Lexend
+ * e, por último, perto do botão do rodapé, "Toque em **Adicionar** para começar sua lista." (guia de
+ * linguagem, 2026-11-29). O texto todo já é Lexend
  * negrito, então o trecho em `<b>` ganha a cor de destaque para se distinguir. Com histórico, embaixo,
  * "O que já comprei" ([onHistory], #66): depois do "Terminei", a lista costuma ficar vazia. Com letra
  * grande, a folha rola em vez de cortar o texto. Com [suggestion], o "Está faltando?" (#64) fica
- * acima do logo. Na versão grátis, por último, "Versão completa"
- * ([onFullVersion], #88) e "Ajustes" ([onSettings], #89).
+ * acima do logo. Na versão grátis, depois, "Versão completa" ([onFullVersion], #88); o "Ajustes" fica
+ * no topo verde ([ListTopBar]).
  */
 @Composable
 private fun EmptyList(
     suggestion: (@Composable (Modifier) -> Unit)?,
     onHistory: (() -> Unit)?,
     onFullVersion: (() -> Unit)?,
-    onSettings: (() -> Unit)?,
 ) {
     val html = AnnotatedString.fromHtml(stringResource(R.string.list_empty))
     val accent = SpanStyle(color = MaterialTheme.colorScheme.primary)
@@ -623,25 +652,26 @@ private fun EmptyList(
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
             }
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
             if (onHistory != null) {
                 HistoryButton(onClick = onHistory, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
             }
             if (onFullVersion != null) {
                 FullVersionButton(onClick = onFullVersion, modifier = Modifier.fillMaxWidth())
             }
-            if (onSettings != null) {
-                SettingsButton(onClick = onSettings, modifier = Modifier.fillMaxWidth())
-            }
+            // Por último, perto do "Adicionar" do rodapé, que ele aponta (2026-11-29).
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            )
         }
     }
 }
 
 private val LOGO_SIZE = 136.dp
+
+/** Largura máxima da folha e do rodapé em tela larga (2026-11-29). */
+private val MaxSheetWidth = 640.dp
 private val LogoShape = RoundedCornerShape(28.dp)

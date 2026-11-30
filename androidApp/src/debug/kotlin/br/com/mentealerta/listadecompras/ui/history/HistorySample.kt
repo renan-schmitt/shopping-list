@@ -25,7 +25,7 @@ val SampleHistoryState = HistoryUiState.Content(
         PurchaseUi(
             id = "yesterday",
             daysAgo = 1,
-            rows = listOf(PurchasedRowUi("Café", null, R.drawable.catalog_own_coffee_package)),
+            rows = listOf(PurchasedRowUi("Café", null, R.drawable.catalog_own_coffee_package, onList = true)),
         ),
         PurchaseUi(
             id = "older",

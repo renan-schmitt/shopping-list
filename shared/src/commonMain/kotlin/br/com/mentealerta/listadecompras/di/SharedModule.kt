@@ -14,6 +14,7 @@ import br.com.mentealerta.listadecompras.data.preferences.DataStoreAdPreferences
 import br.com.mentealerta.listadecompras.data.preferences.DataStoreVoicePreferences
 import br.com.mentealerta.listadecompras.domain.AcceptSuggestionUseCase
 import br.com.mentealerta.listadecompras.domain.AddItemsUseCase
+import br.com.mentealerta.listadecompras.domain.AddPurchasedItemUseCase
 import br.com.mentealerta.listadecompras.domain.AdsUseCases
 import br.com.mentealerta.listadecompras.domain.BuyPremiumUseCase
 import br.com.mentealerta.listadecompras.domain.ClearListUseCase
@@ -89,6 +90,7 @@ val sharedModule = module {
     factory { ObserveOverdueProductsUseCase(get(), get(), get(), get(), get()) }
     factory { ObserveUsualProductsUseCase(get(), get(), get(), get(), get()) }
     factoryOf(::AcceptSuggestionUseCase)
+    factoryOf(::AddPurchasedItemUseCase)
     factoryOf(::DismissSuggestionUseCase)
     factoryOf(::LearnPreferredTermUseCase)
     factoryOf(::RememberSectionUseCase)

@@ -109,7 +109,7 @@ private val AddedDividerWidth = 2.dp
 
 /**
  * Tela de adicionar digitando (#53, plano §1.2) ou falando (#60): ocupa a tela toda, por cima da
- * lista. [onClose] volta para a lista, pelo botão "Voltar para a lista" ou pelo voltar do celular.
+ * lista. [onClose] volta para a lista, pelo botão "Voltar" ou pelo voltar do celular.
  *
  * O pedido de microfone do Android sai daqui, quando o [AddViewModel] pede ([VoiceUi.AskingPermission]).
  * Se o app sai da tela durante a escuta, o microfone fecha.
@@ -249,7 +249,7 @@ data class ReviewEditActions(
 )
 
 /**
- * Topo verde com "Voltar para a lista", o campo "Digite ou fale o que quer comprar." e, se o celular
+ * Topo verde com "Voltar", o campo "Digite ou fale o que quer comprar." e, se o celular
  * tem voz ([canSpeak]), o botão **Falar**. Com busca, as opções aparecem embaixo, no mesmo verde do
  * topo, cada uma numa caixa de papel. Sem busca, no papel: o aviso do que entrou ("Adicionado:
  * Leite."), **Você costuma comprar** ([usual], #65, só com o campo vazio) e a lista **Adicionados**
@@ -487,7 +487,7 @@ private fun speakButton(canSpeak: Boolean, voice: VoiceUi?): SpeakButton? = when
 }
 
 /**
- * Topo verde: "Voltar para a lista", o campo e, se o celular tem voz ([speak]), o botão de segurar
+ * Topo verde: "Voltar", o campo e, se o celular tem voz ([speak]), o botão de segurar
  * para falar (#123). Ele fica no mesmo lugar durante a escuta, para o dedo não perder o botão.
  */
 @Composable

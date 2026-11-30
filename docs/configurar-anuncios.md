@@ -33,7 +33,7 @@ O limite de frequência e as categorias bloqueadas ficam no AdMob, não no códi
 Com os anúncios, a política (#75) e o formulário da Play Store (#76) precisam dizer:
 
 - A versão grátis usa o Google AdMob, que coleta o **ID de publicidade** e dados do aparelho (modelo, sistema, IP aproximado) para mostrar e medir anúncios e evitar fraude. Nada da lista nem do histórico vai para os anúncios.
-- Anúncios personalizados no Brasil com base no **legítimo interesse** (a validar ao escrever a política); a chave **Anúncios pelo meu interesse** nos Ajustes desliga a personalização. Onde a lei exige, o app pede consentimento antes (UMP).
+- Anúncios personalizados no Brasil com base no **legítimo interesse** (a validar ao escrever a política); a chave **Anúncios do meu interesse** nos Ajustes desliga a personalização. Onde a lei exige, o app pede consentimento antes (UMP).
 - A versão completa não tem anúncios.
 - Formulário: marcar coleta de **Identificadores do dispositivo** (ID de publicidade) e **Informações e desempenho do app**, compartilhados com o Google para **Publicidade ou marketing** e **Prevenção de fraudes**; e declarar que o app **contém anúncios**. A permissão `AD_ID` vem do SDK do AdMob.
 
@@ -47,6 +47,6 @@ Com os anúncios, a política (#75) e o formulário da Play Store (#76) precisam
 | Comprando | Riscar um produto e voltar da tela de adicionar 3 vezes | Nenhum anúncio |
 | Terminei | **Terminei** → **Certo** | Anúncio de teste |
 | Aviso some sozinho | **Terminei** e esperar 15 s | Nenhum anúncio |
-| Chave | Ajustes → desligar **Anúncios pelo meu interesse** | Próximos anúncios não personalizados |
+| Chave | Ajustes → desligar **Anúncios do meu interesse** | Próximos anúncios não personalizados |
 | Versão completa | Comprar (loja falsa) | Nenhum anúncio; somem o botão **Ajustes** e o aviso |
 | Consentimento | Rodar com um aparelho de teste com geografia da UE (`ConsentDebugSettings`) | Aparece o formulário do UMP antes do primeiro anúncio |

@@ -118,7 +118,7 @@ class ListScreenshotTest {
         compose.onRoot().captureRoboImage("src/test/screenshots/list_$name.png")
     }
 
-    /** Modo "Mudar a lista" (#121). */
+    /** Modo "Alterar a lista" (#121). */
     private fun captureChange(name: String) {
         compose.setContent { ShoppingListTheme { ChangeListContent(SampleListState) } }
         compose.onRoot().captureRoboImage("src/test/screenshots/list_change_$name.png")

@@ -59,7 +59,7 @@ class SettingsFlowTest {
 
     private val title get() = compose.onNode(hasText("Ajustes") and isHeading())
 
-    private val adsSwitch get() = compose.onNode(isToggleable() and hasText("Anúncios pelo meu interesse"))
+    private val adsSwitch get() = compose.onNode(isToggleable() and hasText("Anúncios do meu interesse"))
 
     @Test
     fun turningOffPersonalizedAds() {
