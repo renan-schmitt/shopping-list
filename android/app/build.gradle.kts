@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -6,6 +8,12 @@ plugins {
 
 /** ID de teste do Google: anúncios de verdade, sem cobrança nem risco para a conta do AdMob. */
 val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
+
+/** Chave de upload do release (docs/publicar-teste-interno.md). Fora do git; sem ela, o release usa a de debug. */
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
 
 android {
     namespace = "br.com.mentealerta.listadecompras"
@@ -29,6 +37,17 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keyProperties.containsKey("storeFile")) {
+            create("release") {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         // Anúncios (plano §3.7, #89): o debug sempre usa os IDs de teste do Google; o release usa os
         // do AdMob em gradle.properties (docs/configurar-anuncios.md) e, sem eles, os de teste.
@@ -36,9 +55,9 @@ android {
             manifestPlaceholders["admobAppId"] = admobTestAppId
         }
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Sem key.properties (CI, outra máquina), assina com a de debug para o build não quebrar:
+            // esse resultado não serve para publicar.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             manifestPlaceholders["admobAppId"] = providers.gradleProperty("admob.appId").getOrElse(admobTestAppId)
         }
