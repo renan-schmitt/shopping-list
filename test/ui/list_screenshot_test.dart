@@ -41,6 +41,33 @@ void main() {
     'claro, fonte 200%',
     (tester) => capture(tester, 'light_font200', sampleListState, font: 2),
   );
+  const tablet = Size(1024, 640);
+  testWidgets(
+    'tablet, claro, fonte 100%',
+    (tester) =>
+        capture(tester, 'tablet_light_font100', sampleListState, size: tablet),
+  );
+  testWidgets(
+    'tablet, claro, fonte 200%',
+    (tester) => capture(
+      tester,
+      'tablet_light_font200',
+      sampleListState,
+      font: 2,
+      size: tablet,
+    ),
+  );
+  testWidgets(
+    'tablet, escuro, fonte 200%',
+    (tester) => capture(
+      tester,
+      'tablet_dark_font200',
+      sampleListState,
+      dark: true,
+      font: 2,
+      size: tablet,
+    ),
+  );
   testWidgets(
     'escuro, fonte 100%',
     (tester) => capture(tester, 'dark_font100', sampleListState, dark: true),

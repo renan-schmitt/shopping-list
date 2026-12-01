@@ -3,7 +3,8 @@ import 'package:lista_de_compras/l10n/app_strings.dart';
 import 'package:lista_de_compras/ui/components/buttons.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-/// Largura a partir da qual "Adicionar" e "Terminei" ficam lado a lado (2026-11-29).
+/// Largura a partir da qual "Adicionar" e "Terminei" ficam lado a lado (2026-11-29), com a letra a
+/// 100%. Cresce junto com a letra do sistema, para o nome nunca quebrar no meio da palavra (#140).
 const _sideBySideMinWidth = 560.0;
 
 /// Rodapé que se adapta (#52, plano §1.1). Antes de riscar: só o botão grande "Adicionar". Depois do
@@ -49,7 +50,10 @@ class ListFooter extends StatelessWidget {
               ),
             );
           }
-          if (constraints.maxWidth >= _sideBySideMinWidth) {
+          final textScale = MediaQuery.textScalerOf(context).scale(1);
+          final minWidth =
+              _sideBySideMinWidth * (textScale < 1 ? 1 : textScale);
+          if (constraints.maxWidth >= minWidth) {
             return IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
