@@ -1017,6 +1017,12 @@ abstract class AppStrings {
   /// In pt, this message translates to:
   /// **'Sua lista nunca vai para os anúncios.'**
   String get settingsPersonalizedAdsPrivacy;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de privacidade'**
+  String get settingsPrivacyPolicy;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

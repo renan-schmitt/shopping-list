@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_de_compras/l10n/app_strings.dart';
 import 'package:lista_de_compras/src/appearance/appearance.dart';
+import 'package:lista_de_compras/src/di/providers.dart';
+import 'package:lista_de_compras/src/privacy/privacy_policy.dart';
 import 'package:lista_de_compras/ui/components/back_handler.dart';
 import 'package:lista_de_compras/ui/components/back_to_list_button.dart';
 import 'package:lista_de_compras/ui/components/buttons.dart';
@@ -32,6 +34,8 @@ class SettingsScreen extends ConsumerWidget {
             setPersonalizedAds(ref, personalized: value),
         onFontSizeChange: (choice) => setFontSize(ref, choice),
         onAccentChange: (choice) => setAccent(ref, choice),
+        onPrivacyPolicy: () =>
+            ref.read(externalLinksProvider).open(privacyPolicyUrl),
       ),
     );
   }
@@ -43,6 +47,7 @@ class SettingsContent extends StatelessWidget {
     this.onPersonalizedAdsChange,
     this.onFontSizeChange,
     this.onAccentChange,
+    this.onPrivacyPolicy,
     this.onClose,
     super.key,
   });
@@ -51,6 +56,7 @@ class SettingsContent extends StatelessWidget {
   final ValueChanged<bool>? onPersonalizedAdsChange;
   final ValueChanged<FontSizeChoice>? onFontSizeChange;
   final ValueChanged<AccentChoice>? onAccentChange;
+  final VoidCallback? onPrivacyPolicy;
   final VoidCallback? onClose;
 
   @override
@@ -94,6 +100,10 @@ class SettingsContent extends StatelessWidget {
                         checked: state.personalizedAds,
                         onChanged: onPersonalizedAdsChange ?? (_) {},
                       ),
+                    SecondaryButton(
+                      text: strings.settingsPrivacyPolicy,
+                      onPressed: onPrivacyPolicy ?? () {},
+                    ),
                   ],
                 ],
               ),

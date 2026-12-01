@@ -30,6 +30,7 @@ import 'package:lista_de_compras/src/premium/billing_store.dart';
 import 'package:lista_de_compras/src/premium/full_version_trial.dart';
 import 'package:lista_de_compras/src/premium/premium_access.dart';
 import 'package:lista_de_compras/src/premium/premium_repository.dart';
+import 'package:lista_de_compras/src/privacy/privacy_policy.dart';
 import 'package:lista_de_compras/src/voice/voice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -62,6 +63,13 @@ final interstitialAdsProvider = Provider<InterstitialAds>(
 final voiceRecognizerProvider = Provider<VoiceRecognizer>(
   (ref) => throw UnimplementedError(
     'voiceRecognizerProvider precisa ser trocado na abertura do app',
+  ),
+);
+
+/// Abre endereços no navegador do celular.
+final externalLinksProvider = Provider<ExternalLinks>(
+  (ref) => throw UnimplementedError(
+    'externalLinksProvider precisa ser trocado na abertura do app',
   ),
 );
 

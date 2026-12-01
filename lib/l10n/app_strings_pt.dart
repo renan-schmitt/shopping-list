@@ -713,4 +713,7 @@ class AppStringsPt extends AppStrings {
   @override
   String get settingsPersonalizedAdsPrivacy =>
       'Sua lista nunca vai para os anúncios.';
+
+  @override
+  String get settingsPrivacyPolicy => 'Política de privacidade';
 }

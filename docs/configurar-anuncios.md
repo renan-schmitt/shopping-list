@@ -26,7 +26,7 @@ Intersticiais do AdMob nos momentos de pausa, nunca durante a compra; a versão 
    - **iPhone:** o ID do app em `GADApplicationIdentifier`, no `ios/Runner/Info.plist` (hoje o de teste), e o mesmo `--dart-define` no `flutter build ipa`.
 4. **Controles da marca → Classificação de conteúdo:** máximo **G**.
 5. **Controles da marca → Categorias confidenciais e gerais:** bloquear apostas e cassino (inclusive jogos sociais de cassino), enriquecimento rápido, empréstimos e crédito, criptomoedas, namoro, astrologia e simpatias, emagrecimento, remédios e suplementos, procedimentos estéticos, saúde sexual, política e religião.
-6. **Privacidade e mensagens:** criar as mensagens de consentimento da União Europeia/Reino Unido (GDPR) e dos estados dos EUA, em português, com o link da política de privacidade (#75).
+6. **Privacidade e mensagens:** criar as mensagens de consentimento da União Europeia/Reino Unido (GDPR) e dos estados dos EUA, em português, com o link da política de privacidade (#75, texto em [politica-de-privacidade.md](politica-de-privacidade.md)).
 7. **app-ads.txt:** publicar no site do desenvolvedor informado na Play Store a linha que o AdMob mostra.
 8. Revisar a **central de revisão de anúncios** de vez em quando, mais nas primeiras semanas.
 

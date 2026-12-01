@@ -470,5 +470,6 @@
   "settingsPersonalizedAds": "Anúncios do meu interesse",
   "settingsPersonalizedAdsOn": "Ligado: os anúncios são escolhidos para você.",
   "settingsPersonalizedAdsOff": "Desligado: os anúncios continuam, mas não são escolhidos para você.",
-  "settingsPersonalizedAdsPrivacy": "Sua lista nunca vai para os anúncios."
+  "settingsPersonalizedAdsPrivacy": "Sua lista nunca vai para os anúncios.",
+  "settingsPrivacyPolicy": "Política de privacidade"
 }

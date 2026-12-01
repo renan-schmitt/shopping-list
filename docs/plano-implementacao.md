@@ -436,7 +436,7 @@ shopping-list/
 - `lista_compartilhada`
 
 **Obrigações:**
-- Política de privacidade publicada (exigência da Play Store).
+- Política de privacidade publicada (exigência da Play Store). **Feito em 2026-12-01 (#75):** texto em [politica-de-privacidade.md](politica-de-privacidade.md); página gerada por `dart tool/generate_privacy_page.dart` em `hosting/privacidade/` e publicada no **Firebase Hosting** (projeto `lista-de-compras-mente-alerta`, conta da Josianni; `firebase deploy --only hosting`): https://lista-de-compras-mente-alerta.web.app/privacidade/, como a do Mente Alerta; link no app em **Ajustes** (**Política de privacidade**). Responsável e contato iguais aos do Mente Alerta. Base legal dos anúncios personalizados (legítimo interesse) ainda a validar.
 - Formulário de Segurança dos Dados da Play Store preenchido conforme as camadas acima.
 - Informar que o reconhecimento de voz pode enviar áudio ao Google quando o modo offline não estiver disponível (desde 2026-11-22, só quando o app cai no serviço padrão; ver 3.3). É a única exceção à promessa (o app em si nunca envia a lista). O aviso aparece antes do primeiro uso, junto da explicação do microfone (seção 3.3, 2026-11-21, #29).
 - Nomes de produtos podem revelar saúde (dado sensível pela LGPD) — por isso o conteúdo da lista nunca é enviado.

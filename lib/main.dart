@@ -13,6 +13,7 @@ import 'package:lista_de_compras/src/platform/admob_interstitial_ads.dart';
 import 'package:lista_de_compras/src/platform/debug_billing_store.dart';
 import 'package:lista_de_compras/src/platform/in_app_billing_store.dart';
 import 'package:lista_de_compras/src/platform/speech_voice_recognizer.dart';
+import 'package:lista_de_compras/src/platform/url_external_links.dart';
 import 'package:lista_de_compras/src/premium/full_version_trial.dart';
 import 'package:lista_de_compras/ui/list/list_view_model.dart';
 
@@ -68,6 +69,7 @@ Future<void> main() async {
         AdMobInterstitialAds(adUnitId: _interstitialId()),
       ),
       voiceRecognizerProvider.overrideWithValue(SpeechVoiceRecognizer()),
+      externalLinksProvider.overrideWithValue(const UrlExternalLinks()),
     ],
   );
   // A abertura fica na tela até a lista carregar, para não aparecer o fundo vazio antes dela (#74).
