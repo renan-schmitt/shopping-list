@@ -13,7 +13,7 @@ const shortPressDuration = Duration(milliseconds: 500);
 /// Botão desativado fica apagado, sem mudar de cor.
 const _disabledAlpha = 0.4;
 
-/// Ícone do botão: o nome do arquivo em `assets/icons/` ou um ícone do catálogo que mantém as cores.
+/// Ícone do botão: o nome do arquivo em `assets/icons/`, pintado com a cor do botão.
 sealed class ButtonIcon {
   const ButtonIcon();
 }
@@ -25,20 +25,8 @@ class StrokeIcon extends ButtonIcon {
   final String name;
 }
 
-/// Ícone colorido do catálogo (ex.: o cesto de lixo do "Jogar a lista fora"), que mantém as cores.
-class ColorIcon extends ButtonIcon {
-  const ColorIcon(this.path);
-
-  /// Caminho do SVG nos assets.
-  final String path;
-}
-
-/// O cesto de lixo colorido do produto "Lixeira" do catálogo.
-const wastebasketIcon = ColorIcon('catalog/fluent-svg/Wastebasket.svg');
-
 Widget _buttonIcon(ButtonIcon icon, Color tint) => switch (icon) {
   StrokeIcon(:final name) => AppIcon(name, color: tint, size: _iconSize),
-  ColorIcon(:final path) => AppIcon.asset(path, size: _iconSize),
 };
 
 /// Botão principal: verde-folha, letra Bangers em caixa alta, ~88dp de altura (plano §4.8). Ex.:
@@ -151,10 +139,58 @@ class SecondaryButton extends StatelessWidget {
   }
 }
 
-/// Botão leve (2026-11-29): contorno fino, sem sombra, ícone ao lado do nome, com a mesma área de
-/// toque mínima dos outros. Para o que se usa pouco (ex.: "Alterar a lista", "Ajustes"): parece
-/// botão, mas não compete com o "Adicionar" e o "Terminei". [color] pinta o contorno, o ícone e o
-/// nome (verde no papel; no topo verde, a cor de cima do verde). O nome quebra a linha com letra grande.
+/// Opção de uma escolha (2026-12-01), como "Ligado" e "Desligado" ou os tamanhos de letra: a escolhida
+/// fica cheia na cor de destaque e ganha o ✓ ao lado do nome, então o estado nunca fica só na cor. A
+/// opção pode ter um [leading] (ex.: a bolinha da cor). O nome quebra a linha com letra grande.
+class ChoiceButton extends StatelessWidget {
+  const ChoiceButton({
+    required this.text,
+    required this.selected,
+    required this.onPressed,
+    this.leading,
+    super.key,
+  });
+
+  final String text;
+  final bool selected;
+  final VoidCallback onPressed;
+  final Widget? leading;
+
+  @override
+  Widget build(BuildContext context) {
+    final comic = context.comic;
+    final colors = comic.colors;
+    final tint = selected ? colors.onPrimary : colors.onSurface;
+    return _ComicButton(
+      onPressed: onPressed,
+      background: selected ? colors.primary : colors.surface,
+      shadow: selected ? comic.tokens.smallShadow : comic.tokens.mediumShadow,
+      minHeight: comic.tokens.minTouchTarget,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 10,
+          children: [
+            ?leading,
+            Flexible(
+              child: Text(
+                text,
+                style: comic.text.labelLarge.copyWith(color: tint),
+              ),
+            ),
+            if (selected) AppIcon('ic_check', color: tint, size: _iconSize),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Botão leve (2026-11-29): contorno fino, sem sombra, ícone ao lado do nome. Para o que se usa pouco
+/// (ex.: "Alterar a lista", "O que já comprei"): parece botão, mas não compete com o "Adicionar" e o
+/// "Terminei". Compacto (2026-12-01): pouco espaço dentro e o nome em letra minúscula (caixa normal);
+/// a área de toque continua com o mínimo de 64dp, em volta do contorno. [color] pinta o contorno, o
+/// ícone e o nome (verde no papel). O nome quebra a linha com letra grande.
 class QuietButton extends StatelessWidget {
   const QuietButton({
     required this.text,
@@ -176,33 +212,31 @@ class QuietButton extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onPressed,
-      child: DecoratedBox(
-        position: DecorationPosition.foreground,
-        decoration: ShapeDecoration(
-          shape: ComicShapes.mediumShape.copyWith(
-            side: BorderSide(color: tint, width: comic.tokens.thinOutline),
-          ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: comic.tokens.minTouchTarget,
+          minWidth: comic.tokens.minTouchTarget,
         ),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            minHeight: comic.tokens.minTouchTarget,
-            minWidth: comic.tokens.minTouchTarget,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Center(
-              widthFactor: 1,
+        child: Center(
+          widthFactor: 1,
+          child: DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: ShapeDecoration(
+              shape: ComicShapes.mediumShape.copyWith(
+                side: BorderSide(color: tint, width: _quietOutline),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                spacing: 8,
+                spacing: 6,
                 children: [
-                  AppIcon(icon.name, color: tint, size: _iconSize),
+                  AppIcon(icon.name, color: tint, size: _quietIconSize),
                   Flexible(
-                    child: UppercaseText(
-                      text: text,
-                      style: comic.text.labelLarge,
-                      color: tint,
-                      textAlign: TextAlign.start,
+                    child: Text(
+                      text,
+                      style: comic.text.labelLarge.copyWith(color: tint),
                     ),
                   ),
                 ],
@@ -214,6 +248,10 @@ class QuietButton extends StatelessWidget {
     );
   }
 }
+
+/// Contorno e ícone do [QuietButton].
+const _quietOutline = 2.0;
+const _quietIconSize = 26.0;
 
 /// Contorno e ícone do [TopBarButton], menores que os dos outros botões.
 const _topBarOutline = 2.0;
@@ -282,7 +320,8 @@ class TopBarButton extends StatelessWidget {
 }
 
 /// Botão só com o ícone, no papel, com 64dp nos dois sentidos. Exceção à regra do ícone com nome,
-/// decidida em 2026-11-23 só para a lixeira de "Adicionados", que se repete em cada linha.
+/// decidida em 2026-11-23 só para a lixeira de "Adicionados", que se repete em cada linha, e estendida
+/// em 2026-12-01 ao **+** de "O que já comprei".
 class IconOnlyButton extends StatelessWidget {
   const IconOnlyButton({
     required this.icon,

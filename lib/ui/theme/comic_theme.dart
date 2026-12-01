@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lista_de_compras/src/appearance/appearance.dart';
 import 'package:lista_de_compras/ui/theme/comic_colors.dart';
 import 'package:lista_de_compras/ui/theme/comic_typography.dart';
 
@@ -62,6 +63,37 @@ class ComicPalette {
   /// Cortina atrás dos avisos.
   final Color scrim;
   final Brightness brightness;
+
+  /// A paleta com a cor de destaque escolhida nos Ajustes. O verde é o padrão (plano §4.8); laranja e azul
+  /// vêm do protótipo `cores-destaque.html`. No escuro, a cor é clareada e o texto por cima fica escuro,
+  /// como no verde; nos dois modos, todo texto sobre o destaque e o destaque sobre o papel passam de 4,5:1.
+  static ComicPalette forAccent(AccentChoice accent, {required bool dark}) {
+    final base = dark ? ComicPalette.dark : ComicPalette.light;
+    final (lightColor, darkColor) = switch (accent) {
+      AccentChoice.green => (ComicColors.leafGreen, ComicColorsDark.leafGreen),
+      AccentChoice.orange => (const Color(0xFFA8431F), const Color(0xFFEE9A72)),
+      AccentChoice.blue => (const Color(0xFF1F4E9C), const Color(0xFF93B6F2)),
+    };
+    return base.copyWith(primary: dark ? darkColor : lightColor);
+  }
+
+  ComicPalette copyWith({Color? primary}) => ComicPalette(
+    background: background,
+    surface: surface,
+    onSurface: onSurface,
+    onSurfaceVariant: onSurfaceVariant,
+    outline: outline,
+    outlineVariant: outlineVariant,
+    primary: primary ?? this.primary,
+    onPrimary: onPrimary,
+    inverseSurface: inverseSurface,
+    inverseOnSurface: inverseOnSurface,
+    shadow: shadow,
+    halftoneDot: halftoneDot,
+    checkMarkBackground: checkMarkBackground,
+    scrim: scrim,
+    brightness: brightness,
+  );
 
   static final light = ComicPalette(
     background: ComicColors.background,
@@ -193,10 +225,14 @@ extension ComicThemeContext on BuildContext {
 /// O tema do app: segue o modo escuro do sistema (paleta "papel invertido", plano §4.8). Montado
 /// dentro do `MaterialApp.builder`, onde já se conhece a escala de fonte do sistema: a tipografia usa
 /// ela para o espaçamento entre letras (em `em`) acompanhar o tamanho da letra.
-ThemeData buildComicThemeData(BuildContext context, {Brightness? brightness}) {
+ThemeData buildComicThemeData(
+  BuildContext context, {
+  Brightness? brightness,
+  AccentChoice accent = AccentChoice.green,
+}) {
   final media = MediaQuery.of(context);
   final dark = (brightness ?? media.platformBrightness) == Brightness.dark;
-  final colors = dark ? ComicPalette.dark : ComicPalette.light;
+  final colors = ComicPalette.forAccent(accent, dark: dark);
   final typography = ComicTypography(media.textScaler);
   final scheme = ColorScheme(
     brightness: colors.brightness,

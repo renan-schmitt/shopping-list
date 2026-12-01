@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_de_compras/l10n/app_strings.dart';
+import 'package:lista_de_compras/src/appearance/appearance.dart';
 import 'package:lista_de_compras/ui/components/back_handler.dart';
 import 'package:lista_de_compras/ui/theme/comic_theme.dart';
 
@@ -21,12 +22,13 @@ Future<void> loadAppFonts() async {
 }
 
 /// Monta [child] com o tema do app, na tela dos screenshots, com a [fontScale] do sistema (1, 1,5 ou 2)
-/// e no modo claro ou [dark]. Espera os SVG carregarem.
+/// no modo claro ou [dark] e com a cor de destaque [accent]. Espera os SVG carregarem.
 Future<void> pumpScreen(
   WidgetTester tester,
   Widget child, {
   bool dark = false,
   double fontScale = 1,
+  AccentChoice accent = AccentChoice.green,
   Size size = screenshotSize,
 }) async {
   await tester.runAsync(loadAppFonts);
@@ -52,7 +54,7 @@ Future<void> pumpScreen(
         ],
         supportedLocales: AppStrings.supportedLocales,
         builder: (context, home) => Theme(
-          data: buildComicThemeData(context),
+          data: buildComicThemeData(context, accent: accent),
           child: Material(
             type: MaterialType.transparency,
             child: BackScope(child: home!),

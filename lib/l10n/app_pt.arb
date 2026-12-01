@@ -19,30 +19,12 @@
     }
   },
   "listNothingRemaining": "Não falta nada",
-  "listFinishedBought": "{count, plural, one{Pronto! {count} produto comprado.} other{Pronto! {count} produtos comprados.}}",
-  "@listFinishedBought": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "listFinishedRemaining": "{count, plural, one{Ficou {count} na lista para a próxima vez.} other{Ficaram {count} na lista para a próxima vez.}}",
+  "listFinishedAll": "Pronto!",
+  "listFinishedRemaining": "Pronto!\n\n{count, plural, one{Ficou {count} na lista} other{Ficaram {count} na lista}}\n\npara a próxima vez.",
   "@listFinishedRemaining": {
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "listFinished": "{bought} {remaining}",
-  "@listFinished": {
-    "placeholders": {
-      "bought": {
-        "type": "String"
-      },
-      "remaining": {
-        "type": "String"
       }
     }
   },
@@ -94,6 +76,7 @@
       }
     }
   },
+  "shareListApp": "Mente Alerta - Lista de Compras",
   "listChangeHint": "Toque no produto que quer mudar.",
   "listClear": "Jogar a lista fora",
   "listClearQuestion": "Jogar a lista fora?",
@@ -127,7 +110,7 @@
       }
     }
   },
-  "addSearchLabel": "Digite ou fale o que quer comprar.",
+  "addSearchLabel": "Digite o que quer comprar:",
   "addFound": "Adicionar na lista de compras",
   "addAddedTitle": "Adicionados",
   "addUsualTitle": "Você costuma comprar",
@@ -167,7 +150,7 @@
     }
   },
   "addSpeak": "Falar",
-  "addSpeakHint": "Segure para falar.",
+  "addSpeakHint": "Segure para falar:",
   "addVoiceNotice": "Para você falar os produtos, o app precisa usar o microfone. Para entender o que você fala, o celular pode enviar o som ao Google.",
   "addVoiceNoticeYes": "Usar o microfone",
   "addVoiceNoticeNo": "Escrever",
@@ -208,7 +191,7 @@
   "addPasteNothing": "Não achei produtos no texto copiado.",
   "addSharedNothing": "Não achei produtos na mensagem.",
   "reviewTitle": "Lista recebida",
-  "reviewHint": "Toque no produto para mudar. Toque na lixeira para tirar o que não quer.",
+  "reviewHint": "Toque na lixeira para tirar.",
   "reviewAlreadyOnList": "{name} já está na lista.",
   "@reviewAlreadyOnList": {
     "placeholders": {
@@ -423,10 +406,9 @@
     }
   },
   "historyEmpty": "Aqui aparecem as compras de quando você toca em <b>Terminei</b>.",
+  "historyHint": "Toque no + para voltar para a lista.",
   "historyOlderNote": "As compras de mais de 30 dias continuam guardadas. Com a versão completa, você vê todas.",
   "historyFullVersion": "Conhecer a versão completa",
-  "historyAdd": "Adicionar",
-  "historyOnList": "Na lista",
   "fullVersionTitle": "Versão completa",
   "fullVersionIntro": "Pague uma vez e use para sempre.",
   "fullVersionPrice": "Por {price}, uma vez só.",
@@ -450,13 +432,43 @@
   "fullVersionFreeNote": "Fazer a lista e usar no mercado continua de graça.",
   "fullVersionBuy": "Comprar a versão completa",
   "fullVersionRestore": "Já comprei",
+  "fullVersionTrialStart": "Testar a versão completa",
+  "fullVersionTrialIntro": "{days, plural, one{Teste de graça por {days} dia.} other{Teste de graça por {days} dias.}}",
+  "@fullVersionTrialIntro": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fullVersionTrialActive": "{days, plural, one{Você está testando.\n\nFalta {days} dia.} other{Você está testando.\n\nFaltam {days} dias.}}",
+  "@fullVersionTrialActive": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fullVersionTrialEnded": "O teste de graça acabou.",
   "fullVersionThanks": "Você tem a versão completa. Obrigado!",
   "fullVersionPending": "Quando o pagamento for confirmado, a versão completa é liberada sozinha.",
   "fullVersionUnavailable": "Não consegui falar com a loja. Confira a internet e tente de novo.",
   "fullVersionFailed": "Não deu certo. Tente de novo mais tarde.",
   "fullVersionNothingToRestore": "Não achei a compra nesta conta do Google.",
   "settingsTitle": "Ajustes",
+  "settingsFontSizeTitle": "Tamanho da letra",
+  "settingsFontSizeSmall": "Pequeno",
+  "settingsFontSizeNormal": "Normal",
+  "settingsFontSizeLarge": "Grande",
+  "settingsFontSizeExtraLarge": "Muito grande",
+  "settingsColorTitle": "Cor do app",
+  "settingsColorGreen": "Verde",
+  "settingsColorOrange": "Laranja",
+  "settingsColorBlue": "Azul",
+  "settingsOn": "Ligado",
+  "settingsOff": "Desligado",
   "settingsPersonalizedAds": "Anúncios do meu interesse",
-  "settingsPersonalizedAdsOff": "Desligada, os anúncios continuam, mas não são escolhidos para você.",
+  "settingsPersonalizedAdsOn": "Ligado: os anúncios são escolhidos para você.",
+  "settingsPersonalizedAdsOff": "Desligado: os anúncios continuam, mas não são escolhidos para você.",
   "settingsPersonalizedAdsPrivacy": "Sua lista nunca vai para os anúncios."
 }

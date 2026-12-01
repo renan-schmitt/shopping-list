@@ -2,10 +2,9 @@ import 'package:lista_de_compras/src/ads/ads.dart';
 import 'package:lista_de_compras/src/premium/billing_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Loja falsa do build debug, como a do app Mente Alerta: comprar libera na hora, sem janela de
+/// Loja falsa do build debug e do teste fechado (`--dart-define=FAKE_BILLING=true`), como a do app Mente Alerta: comprar libera na hora, sem janela de
 /// pagamento. A compra fica guardada, para valer depois de fechar o app; limpar os dados do app volta
-/// para a versão grátis. O produto só existe para um app enviado às lojas (faixa de teste); o build
-/// release usa o `InAppBillingStore` (docs/configurar-compras.md).
+/// para a versão grátis. O build release de verdade usa o `InAppBillingStore` (docs/configurar-compras.md).
 class DebugBillingStore implements BillingStore {
   DebugBillingStore(this._preferences);
 

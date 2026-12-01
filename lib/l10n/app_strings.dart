@@ -166,23 +166,17 @@ abstract class AppStrings {
   /// **'Não falta nada'**
   String get listNothingRemaining;
 
-  /// No description provided for @listFinishedBought.
+  /// No description provided for @listFinishedAll.
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, one{Pronto! {count} produto comprado.} other{Pronto! {count} produtos comprados.}}'**
-  String listFinishedBought(int count);
+  /// **'Pronto!'**
+  String get listFinishedAll;
 
   /// No description provided for @listFinishedRemaining.
   ///
   /// In pt, this message translates to:
-  /// **'{count, plural, one{Ficou {count} na lista para a próxima vez.} other{Ficaram {count} na lista para a próxima vez.}}'**
+  /// **'Pronto!\n\n{count, plural, one{Ficou {count} na lista} other{Ficaram {count} na lista}}\n\npara a próxima vez.'**
   String listFinishedRemaining(int count);
-
-  /// No description provided for @listFinished.
-  ///
-  /// In pt, this message translates to:
-  /// **'{bought} {remaining}'**
-  String listFinished(String bought, String remaining);
 
   /// No description provided for @listChange.
   ///
@@ -268,6 +262,12 @@ abstract class AppStrings {
   /// **'- {name} ({quantity})'**
   String shareListItemWithQuantity(String name, String quantity);
 
+  /// No description provided for @shareListApp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mente Alerta - Lista de Compras'**
+  String get shareListApp;
+
   /// No description provided for @listChangeHint.
   ///
   /// In pt, this message translates to:
@@ -325,7 +325,7 @@ abstract class AppStrings {
   /// No description provided for @addSearchLabel.
   ///
   /// In pt, this message translates to:
-  /// **'Digite ou fale o que quer comprar.'**
+  /// **'Digite o que quer comprar:'**
   String get addSearchLabel;
 
   /// No description provided for @addFound.
@@ -397,7 +397,7 @@ abstract class AppStrings {
   /// No description provided for @addSpeakHint.
   ///
   /// In pt, this message translates to:
-  /// **'Segure para falar.'**
+  /// **'Segure para falar:'**
   String get addSpeakHint;
 
   /// No description provided for @addVoiceNotice.
@@ -517,7 +517,7 @@ abstract class AppStrings {
   /// No description provided for @reviewHint.
   ///
   /// In pt, this message translates to:
-  /// **'Toque no produto para mudar. Toque na lixeira para tirar o que não quer.'**
+  /// **'Toque na lixeira para tirar.'**
   String get reviewHint;
 
   /// No description provided for @reviewAlreadyOnList.
@@ -754,6 +754,12 @@ abstract class AppStrings {
   /// **'Aqui aparecem as compras de quando você toca em <b>Terminei</b>.'**
   String get historyEmpty;
 
+  /// No description provided for @historyHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque no + para voltar para a lista.'**
+  String get historyHint;
+
   /// No description provided for @historyOlderNote.
   ///
   /// In pt, this message translates to:
@@ -765,18 +771,6 @@ abstract class AppStrings {
   /// In pt, this message translates to:
   /// **'Conhecer a versão completa'**
   String get historyFullVersion;
-
-  /// No description provided for @historyAdd.
-  ///
-  /// In pt, this message translates to:
-  /// **'Adicionar'**
-  String get historyAdd;
-
-  /// No description provided for @historyOnList.
-  ///
-  /// In pt, this message translates to:
-  /// **'Na lista'**
-  String get historyOnList;
 
   /// No description provided for @fullVersionTitle.
   ///
@@ -874,6 +868,30 @@ abstract class AppStrings {
   /// **'Já comprei'**
   String get fullVersionRestore;
 
+  /// No description provided for @fullVersionTrialStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Testar a versão completa'**
+  String get fullVersionTrialStart;
+
+  /// No description provided for @fullVersionTrialIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'{days, plural, one{Teste de graça por {days} dia.} other{Teste de graça por {days} dias.}}'**
+  String fullVersionTrialIntro(int days);
+
+  /// No description provided for @fullVersionTrialActive.
+  ///
+  /// In pt, this message translates to:
+  /// **'{days, plural, one{Você está testando.\n\nFalta {days} dia.} other{Você está testando.\n\nFaltam {days} dias.}}'**
+  String fullVersionTrialActive(int days);
+
+  /// No description provided for @fullVersionTrialEnded.
+  ///
+  /// In pt, this message translates to:
+  /// **'O teste de graça acabou.'**
+  String get fullVersionTrialEnded;
+
   /// No description provided for @fullVersionThanks.
   ///
   /// In pt, this message translates to:
@@ -910,16 +928,88 @@ abstract class AppStrings {
   /// **'Ajustes'**
   String get settingsTitle;
 
+  /// No description provided for @settingsFontSizeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho da letra'**
+  String get settingsFontSizeTitle;
+
+  /// No description provided for @settingsFontSizeSmall.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pequeno'**
+  String get settingsFontSizeSmall;
+
+  /// No description provided for @settingsFontSizeNormal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Normal'**
+  String get settingsFontSizeNormal;
+
+  /// No description provided for @settingsFontSizeLarge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Grande'**
+  String get settingsFontSizeLarge;
+
+  /// No description provided for @settingsFontSizeExtraLarge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Muito grande'**
+  String get settingsFontSizeExtraLarge;
+
+  /// No description provided for @settingsColorTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cor do app'**
+  String get settingsColorTitle;
+
+  /// No description provided for @settingsColorGreen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Verde'**
+  String get settingsColorGreen;
+
+  /// No description provided for @settingsColorOrange.
+  ///
+  /// In pt, this message translates to:
+  /// **'Laranja'**
+  String get settingsColorOrange;
+
+  /// No description provided for @settingsColorBlue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Azul'**
+  String get settingsColorBlue;
+
+  /// No description provided for @settingsOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligado'**
+  String get settingsOn;
+
+  /// No description provided for @settingsOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligado'**
+  String get settingsOff;
+
   /// No description provided for @settingsPersonalizedAds.
   ///
   /// In pt, this message translates to:
   /// **'Anúncios do meu interesse'**
   String get settingsPersonalizedAds;
 
+  /// No description provided for @settingsPersonalizedAdsOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligado: os anúncios são escolhidos para você.'**
+  String get settingsPersonalizedAdsOn;
+
   /// No description provided for @settingsPersonalizedAdsOff.
   ///
   /// In pt, this message translates to:
-  /// **'Desligada, os anúncios continuam, mas não são escolhidos para você.'**
+  /// **'Desligado: os anúncios continuam, mas não são escolhidos para você.'**
   String get settingsPersonalizedAdsOff;
 
   /// No description provided for @settingsPersonalizedAdsPrivacy.

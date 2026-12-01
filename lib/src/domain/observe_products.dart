@@ -7,6 +7,8 @@ import 'package:lista_de_compras/src/domain/product_key.dart';
 import 'package:lista_de_compras/src/domain/purchase.dart';
 import 'package:lista_de_compras/src/domain/repositories.dart';
 import 'package:lista_de_compras/src/premium/features.dart';
+import 'package:lista_de_compras/src/premium/full_version_trial.dart';
+import 'package:lista_de_compras/src/premium/premium_access.dart';
 import 'package:lista_de_compras/src/premium/premium_repository.dart';
 import 'package:lista_de_compras/src/prediction/purchase_pattern.dart';
 import 'package:rxdart/rxdart.dart';
@@ -251,26 +253,55 @@ class ObservePurchaseHistoryUseCase {
   }
 }
 
-/// Se a pessoa tem a versão completa (plano §5); muda na hora em que a compra é liberada.
+/// Se a versão completa está liberada (plano §5), por compra ou pelo teste; muda na hora em que a
+/// compra é liberada ou o teste acaba.
 class ObservePremiumUseCase {
-  const ObservePremiumUseCase(this._repository);
+  const ObservePremiumUseCase(this._access);
 
-  final PremiumRepository _repository;
+  final PremiumAccess _access;
 
-  ValueStream<bool> call() => _repository.isPremium;
+  ValueStream<bool> call() => _access.hasFullVersion;
 }
 
-/// O que está liberado (plano §5); muda na hora em que a compra é liberada. As telas perguntam por uma
-/// funcionalidade com [Features.isUnlocked], nunca por "é premium?".
+/// Se a pessoa **comprou** a versão completa (o teste não conta): é o que decide se a tela "Versão
+/// completa" ainda oferece a compra.
+class ObservePurchasedUseCase {
+  const ObservePurchasedUseCase(this._access);
+
+  final PremiumAccess _access;
+
+  ValueStream<bool> call() => _access.isPurchased;
+}
+
+/// O que está liberado (plano §5); muda na hora em que a compra é liberada ou o teste acaba. As
+/// telas perguntam por uma funcionalidade com [Features.isUnlocked], nunca por "é premium?".
 class ObserveFeaturesUseCase {
-  const ObserveFeaturesUseCase(this._repository);
+  const ObserveFeaturesUseCase(this._access);
 
-  final PremiumRepository _repository;
+  final PremiumAccess _access;
 
-  Stream<Features> call() => _repository.isPremium.map(Features.of).distinct();
+  Stream<Features> call() => _access.hasFullVersion.map(Features.of).distinct();
 
   /// O que está liberado neste instante, para conferir na hora (ex.: antes de mostrar um anúncio).
-  Features current() => Features.of(_repository.isPremium.value);
+  Features current() => Features.of(_access.hasFullVersion.value);
+}
+
+/// Como está o teste da versão completa.
+class ObserveTrialUseCase {
+  const ObserveTrialUseCase(this._trial);
+
+  final FullVersionTrial _trial;
+
+  ValueStream<TrialStatus> call() => _trial.status;
+}
+
+/// "Testar a versão completa": começa o teste de alguns dias, uma vez só.
+class StartTrialUseCase {
+  const StartTrialUseCase(this._trial);
+
+  final FullVersionTrial _trial;
+
+  Future<void> call() => _trial.start();
 }
 
 /// Preço da versão completa formatado pela loja, ou `null` se a loja não respondeu.

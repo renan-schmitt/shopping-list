@@ -74,11 +74,10 @@ class ChangeListContent extends StatelessWidget {
                 ],
                 Padding(
                   padding: const EdgeInsets.only(top: 12 + 24),
-                  // O mesmo cesto de lixo do produto "Lixeira" do catálogo, colorido.
                   child: PrimaryButton(
                     text: strings.listClear,
                     onPressed: onClear,
-                    icon: wastebasketIcon,
+                    icon: const StrokeIcon('ic_trash'),
                   ),
                 ),
               ],

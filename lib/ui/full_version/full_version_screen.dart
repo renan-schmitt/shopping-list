@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_de_compras/l10n/app_strings.dart';
 import 'package:lista_de_compras/src/premium/feature.dart';
+import 'package:lista_de_compras/src/premium/full_version_trial.dart';
 import 'package:lista_de_compras/ui/components/app_icon.dart';
 import 'package:lista_de_compras/ui/components/back_handler.dart';
 import 'package:lista_de_compras/ui/components/back_to_list_button.dart';
@@ -33,6 +34,7 @@ class FullVersionScreen extends ConsumerWidget {
         onClose: onClose,
         onBuy: viewModel.onBuy,
         onRestore: viewModel.onRestore,
+        onStartTrial: viewModel.onStartTrial,
       ),
     );
   }
@@ -44,6 +46,7 @@ class FullVersionContent extends StatelessWidget {
     this.onClose,
     this.onBuy,
     this.onRestore,
+    this.onStartTrial,
     super.key,
   });
 
@@ -51,6 +54,7 @@ class FullVersionContent extends StatelessWidget {
   final VoidCallback? onClose;
   final VoidCallback? onBuy;
   final VoidCallback? onRestore;
+  final VoidCallback? onStartTrial;
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +90,7 @@ class FullVersionContent extends StatelessWidget {
                     _BodyText(strings.fullVersionIntro),
                     if (price != null)
                       _BodyText(strings.fullVersionPrice(price)),
+                    _BodyText(_trialText(strings, uiState)),
                   ],
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
@@ -115,6 +120,7 @@ class FullVersionContent extends StatelessWidget {
                         uiState: uiState,
                         onBuy: onBuy ?? () {},
                         onRestore: onRestore ?? () {},
+                        onStartTrial: onStartTrial ?? () {},
                       ),
                     ),
                   ],
@@ -134,11 +140,13 @@ class _Purchase extends StatelessWidget {
     required this.uiState,
     required this.onBuy,
     required this.onRestore,
+    required this.onStartTrial,
   });
 
   final FullVersionUiState uiState;
   final VoidCallback onBuy;
   final VoidCallback onRestore;
+  final VoidCallback onStartTrial;
 
   @override
   Widget build(BuildContext context) {
@@ -161,6 +169,13 @@ class _Purchase extends StatelessWidget {
           onPressed: onBuy,
           enabled: !uiState.busy,
         ),
+        if (uiState.trial.phase == TrialPhase.available)
+          SecondaryButton(
+            text: strings.fullVersionTrialStart,
+            onPressed: onStartTrial,
+            icon: const StrokeIcon('ic_star'),
+            enabled: !uiState.busy,
+          ),
         SecondaryButton(
           text: strings.fullVersionRestore,
           onPressed: onRestore,
@@ -216,10 +231,18 @@ String? _label(AppStrings strings, Feature feature) => switch (feature) {
   Feature.homeScreenShortcut => strings.fullVersionFeatureShortcut,
   Feature.sectionOrder => strings.fullVersionFeatureSectionOrder,
   Feature.decorativeThemes => strings.fullVersionFeatureThemes,
-  Feature.spending => strings.fullVersionFeatureSpending,
+  // Feature.spending => strings.fullVersionFeatureSpending,
   // Fase 4: só entra na tela quando o aviso existir.
   Feature.nearStoreAlert => null,
 };
+
+/// O recado do teste: oferece, mostra quantos dias faltam ou diz que acabou.
+String _trialText(AppStrings strings, FullVersionUiState state) =>
+    switch (state.trial.phase) {
+      TrialPhase.available => strings.fullVersionTrialIntro(state.trialDays),
+      TrialPhase.active => strings.fullVersionTrialActive(state.trial.daysLeft),
+      TrialPhase.ended => strings.fullVersionTrialEnded,
+    };
 
 String _messageText(AppStrings strings, FullVersionMessage message) =>
     switch (message) {

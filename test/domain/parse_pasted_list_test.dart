@@ -156,4 +156,11 @@ void main() {
     expect(parsePasted(''), isEmpty);
     expect(parsePasted('*Lista de compras*\n\n- \n:)'), isEmpty);
   });
+
+  test('rodapé do "Enviar" (nome do app e link) não vira produto', () {
+    expectPasted(
+      '*Lista de compras*\n\n*Hortifrúti*\n- Banana (6)\n\nMente Alerta - Lista de Compras\nhttps://play.google.com/store/apps/details?id=br.com.mentealerta.listadecompras',
+      [p('Banana', 'banana', quantity: qty(6))],
+    );
+  });
 }

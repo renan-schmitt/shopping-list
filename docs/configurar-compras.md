@@ -36,3 +36,8 @@ Com a conta de teste no celular e o app instalado pela Play Store (faixa de test
 | Confirmação | Play Console → Pedidos, depois de 5 min | Pedido sem reembolso automático (compra confirmada) |
 
 As compras de teste não são cobradas. Na sandbox, o reembolso automático por falta de confirmação acontece em minutos, não em 3 dias: é o que mostra se a confirmação funciona.
+
+## Teste da versão completa (2026-12-01)
+
+- **Teste grátis para quem usa:** na tela "Versão completa", **Testar a versão completa** libera tudo por 14 dias, uma vez só; depois volta para a grátis (a compra continua disponível durante e depois do teste). Os dias vêm de `--dart-define=TRIAL_DAYS=N` no build (padrão 14). No debug, cada minuto conta como um dia. Código: `lib/src/premium/full_version_trial.dart` e `lib/src/data/preferences_full_version_trial.dart`.
+- **Teste fechado (Play Console, 14 dias):** compilar com `--dart-define=FAKE_BILLING=true` (ex.: `flutter build appbundle --dart-define=FAKE_BILLING=true`). O release usa a loja falsa do debug: "Comprar a versão completa" libera na hora, sem pagar, como no Mente Alerta. **Nunca enviar esse build para produção**; o build de produção é feito sem o `FAKE_BILLING`.

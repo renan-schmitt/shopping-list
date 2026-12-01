@@ -234,7 +234,7 @@ class _EditContentState extends State<EditContent> {
                       SecondaryButton(
                         text: strings.editRemove,
                         onPressed: widget.onRemove ?? () {},
-                        icon: wastebasketIcon,
+                        icon: const StrokeIcon('ic_trash'),
                         prominent: true,
                       ),
                   ],

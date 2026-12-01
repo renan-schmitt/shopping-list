@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lista_de_compras/src/appearance/appearance.dart';
 import 'package:lista_de_compras/src/catalog/catalog_model.dart';
 import 'package:lista_de_compras/src/domain/quantity.dart';
+import 'package:lista_de_compras/src/premium/full_version_trial.dart';
 import 'package:lista_de_compras/ui/components/undo_notice.dart';
 import 'package:lista_de_compras/ui/edit/edit_screen.dart';
 import 'package:lista_de_compras/ui/edit/edit_view_model.dart';
@@ -149,4 +151,59 @@ void main() {
       );
     });
   }
+
+  testWidgets('versão completa, teste em andamento', (tester) async {
+    await pumpScreen(
+      tester,
+      const FullVersionContent(
+        uiState: FullVersionUiState(
+          isComplete: false,
+          price: 'R\$ 19,90',
+          trial: TrialStatus(TrialPhase.active, daysLeft: 9),
+        ),
+      ),
+    );
+    await expectLater(
+      find.byType(FullVersionContent),
+      matchesGoldenFile('goldens/full_version_trial_active_light_font100.png'),
+    );
+  });
+
+  testWidgets('ajustes, laranja, escuro', (tester) async {
+    await pumpScreen(
+      tester,
+      const SettingsContent(
+        uiState: SettingsContentState(
+          personalizedAds: false,
+          appearance: AppearanceState(
+            fontSize: FontSizeChoice.large,
+            accent: AccentChoice.orange,
+          ),
+        ),
+      ),
+      dark: true,
+      accent: AccentChoice.orange,
+    );
+    await expectLater(
+      find.byType(SettingsContent),
+      matchesGoldenFile('goldens/settings_orange_dark_font100.png'),
+    );
+  });
+
+  testWidgets('ajustes, azul', (tester) async {
+    await pumpScreen(
+      tester,
+      const SettingsContent(
+        uiState: SettingsContentState(
+          personalizedAds: true,
+          appearance: AppearanceState(accent: AccentChoice.blue),
+        ),
+      ),
+      accent: AccentChoice.blue,
+    );
+    await expectLater(
+      find.byType(SettingsContent),
+      matchesGoldenFile('goldens/settings_blue_light_font100.png'),
+    );
+  });
 }

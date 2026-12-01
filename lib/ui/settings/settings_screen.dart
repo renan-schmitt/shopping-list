@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_de_compras/l10n/app_strings.dart';
+import 'package:lista_de_compras/src/appearance/appearance.dart';
 import 'package:lista_de_compras/ui/components/back_handler.dart';
 import 'package:lista_de_compras/ui/components/back_to_list_button.dart';
+import 'package:lista_de_compras/ui/components/buttons.dart';
 import 'package:lista_de_compras/ui/components/comic_card.dart';
+import 'package:lista_de_compras/ui/components/section_title.dart';
 import 'package:lista_de_compras/ui/components/uppercase_text.dart';
 import 'package:lista_de_compras/ui/settings/settings_view_model.dart';
 import 'package:lista_de_compras/ui/theme/comic_theme.dart';
 
-/// "Ajustes" (#89; a tela completa vem na #70): abre por cima da lista, como o "O que já comprei". Topo
-/// verde com "Voltar"; embaixo, o título e a chave "Anúncios do meu interesse".
+/// "Ajustes" (#89, #70): abre por cima da lista, como o "O que já comprei". Topo verde com "Voltar";
+/// embaixo, o título e, cada um com seu título de seção, o **tamanho da letra**, a **cor do app** e,
+/// na versão grátis, os **anúncios do meu interesse**. Tudo vale na hora, sem botão de salvar.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({required this.onClose, super.key});
 
@@ -26,6 +30,8 @@ class SettingsScreen extends ConsumerWidget {
         onClose: onClose,
         onPersonalizedAdsChange: (value) =>
             setPersonalizedAds(ref, personalized: value),
+        onFontSizeChange: (choice) => setFontSize(ref, choice),
+        onAccentChange: (choice) => setAccent(ref, choice),
       ),
     );
   }
@@ -35,12 +41,16 @@ class SettingsContent extends StatelessWidget {
   const SettingsContent({
     required this.uiState,
     this.onPersonalizedAdsChange,
+    this.onFontSizeChange,
+    this.onAccentChange,
     this.onClose,
     super.key,
   });
 
   final SettingsUiState uiState;
   final ValueChanged<bool>? onPersonalizedAdsChange;
+  final ValueChanged<FontSizeChoice>? onFontSizeChange;
+  final ValueChanged<AccentChoice>? onAccentChange;
   final VoidCallback? onClose;
 
   @override
@@ -70,11 +80,21 @@ class SettingsContent extends StatelessWidget {
                     style: comic.text.headlineSmall,
                     color: comic.colors.onSurface,
                   ),
-                  if (state is SettingsContentState)
-                    _PersonalizedAdsSwitch(
-                      checked: state.personalizedAds,
-                      onChanged: onPersonalizedAdsChange ?? (_) {},
+                  if (state is SettingsContentState) ...[
+                    _FontSizeSection(
+                      selected: state.appearance.fontSize,
+                      onChanged: onFontSizeChange ?? (_) {},
                     ),
+                    _AccentSection(
+                      selected: state.appearance.accent,
+                      onChanged: onAccentChange ?? (_) {},
+                    ),
+                    if (state.showAds)
+                      _PersonalizedAdsSwitch(
+                        checked: state.personalizedAds,
+                        onChanged: onPersonalizedAdsChange ?? (_) {},
+                      ),
+                  ],
                 ],
               ),
             ),
@@ -85,8 +105,120 @@ class SettingsContent extends StatelessWidget {
   }
 }
 
-/// A linha toda liga e desliga, com área de toque grande. Além da cor, a bolinha muda de lado e mostra
-/// um ✓ quando ligada: o estado nunca fica só na cor.
+/// Título de seção e, embaixo, as opções empilhadas, em largura total.
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 14,
+    children: [
+      Align(
+        alignment: Alignment.centerLeft,
+        child: SectionTitle(text: title),
+      ),
+      ...children,
+    ],
+  );
+}
+
+/// **Tamanho da letra**: Pequeno, Normal, Grande e Muito grande, cada uma já na letra do próprio tamanho.
+class _FontSizeSection extends StatelessWidget {
+  const _FontSizeSection({required this.selected, required this.onChanged});
+
+  final FontSizeChoice selected;
+  final ValueChanged<FontSizeChoice> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppStrings.of(context);
+    return _Section(
+      title: strings.settingsFontSizeTitle,
+      children: [
+        for (final choice in FontSizeChoice.values)
+          ChoiceButton(
+            text: switch (choice) {
+              FontSizeChoice.small => strings.settingsFontSizeSmall,
+              FontSizeChoice.normal => strings.settingsFontSizeNormal,
+              FontSizeChoice.large => strings.settingsFontSizeLarge,
+              FontSizeChoice.extraLarge => strings.settingsFontSizeExtraLarge,
+            },
+            selected: choice == selected,
+            onPressed: () => onChanged(choice),
+          ),
+      ],
+    );
+  }
+}
+
+/// **Cor do app**: Verde, Laranja e Azul, cada uma com a bolinha da cor ao lado do nome.
+class _AccentSection extends StatelessWidget {
+  const _AccentSection({required this.selected, required this.onChanged});
+
+  final AccentChoice selected;
+  final ValueChanged<AccentChoice> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final comic = context.comic;
+    final strings = AppStrings.of(context);
+    final dark = comic.colors.brightness == Brightness.dark;
+    return _Section(
+      title: strings.settingsColorTitle,
+      children: [
+        for (final choice in AccentChoice.values)
+          ChoiceButton(
+            text: switch (choice) {
+              AccentChoice.green => strings.settingsColorGreen,
+              AccentChoice.orange => strings.settingsColorOrange,
+              AccentChoice.blue => strings.settingsColorBlue,
+            },
+            selected: choice == selected,
+            onPressed: () => onChanged(choice),
+            leading: _Swatch(
+              color: ComicPalette.forAccent(choice, dark: dark).primary,
+              outline: comic.colors.outline,
+              selected: choice == selected,
+              selectedOutline: comic.colors.onPrimary,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A bolinha da cor, com contorno para aparecer sobre qualquer fundo.
+class _Swatch extends StatelessWidget {
+  const _Swatch({
+    required this.color,
+    required this.outline,
+    required this.selected,
+    required this.selectedOutline,
+  });
+
+  final Color color;
+  final Color outline;
+  final bool selected;
+  final Color selectedOutline;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 30,
+    height: 30,
+    decoration: BoxDecoration(
+      color: color,
+      shape: BoxShape.circle,
+      border: Border.all(color: selected ? selectedOutline : outline, width: 3),
+    ),
+  );
+}
+
+/// **Anúncios do meu interesse**: o texto em trechos curtos, um por assunto, e a escolha **Ligado** ou
+/// **Desligado**, com o nome escrito e o ✓ na escolhida: o estado nunca fica só na cor. As duas opções ficam uma embaixo da outra.
 class _PersonalizedAdsSwitch extends StatelessWidget {
   const _PersonalizedAdsSwitch({
     required this.checked,
@@ -99,75 +231,36 @@ class _PersonalizedAdsSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final comic = context.comic;
-    final colors = comic.colors;
     final strings = AppStrings.of(context);
+    Widget option(bool value) => ChoiceButton(
+      text: value ? strings.settingsOn : strings.settingsOff,
+      selected: checked == value,
+      onPressed: () => onChanged(value),
+    );
+    Widget body(String text) => Text(
+      text,
+      style: comic.text.bodyMedium.copyWith(color: comic.colors.onSurface),
+    );
     return ComicCard(
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => onChanged(!checked),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: comic.tokens.minTouchTarget),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              spacing: 16,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 8,
-                    children: [
-                      Text(
-                        strings.settingsPersonalizedAds,
-                        style: comic.text.titleMedium.copyWith(
-                          color: colors.onSurface,
-                        ),
-                      ),
-                      Text(
-                        strings.settingsPersonalizedAdsOff,
-                        style: comic.text.bodyMedium.copyWith(
-                          color: colors.onSurface,
-                        ),
-                      ),
-                      Text(
-                        strings.settingsPersonalizedAdsPrivacy,
-                        style: comic.text.bodyMedium.copyWith(
-                          color: colors.onSurface,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                // A linha já é a chave: o Switch só desenha.
-                IgnorePointer(
-                  child: Switch(
-                    value: checked,
-                    onChanged: (_) {},
-                    thumbIcon: WidgetStateProperty.resolveWith(
-                      (states) => states.contains(WidgetState.selected)
-                          ? Icon(Icons.check, color: colors.primary)
-                          : null,
-                    ),
-                    trackColor: WidgetStateProperty.resolveWith(
-                      (states) => states.contains(WidgetState.selected)
-                          ? colors.primary
-                          : colors.surface,
-                    ),
-                    thumbColor: WidgetStateProperty.resolveWith(
-                      (states) => states.contains(WidgetState.selected)
-                          ? colors.onPrimary
-                          : colors.outline,
-                    ),
-                    trackOutlineColor: WidgetStateProperty.resolveWith(
-                      (states) => states.contains(WidgetState.selected)
-                          ? Colors.transparent
-                          : colors.outline,
-                    ),
-                  ),
-                ),
-              ],
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 16,
+          children: [
+            Text(
+              strings.settingsPersonalizedAds,
+              style: comic.text.titleMedium.copyWith(
+                color: comic.colors.onSurface,
+              ),
             ),
-          ),
+            body(strings.settingsPersonalizedAdsOn),
+            body(strings.settingsPersonalizedAdsOff),
+            body(strings.settingsPersonalizedAdsPrivacy),
+            // Uma embaixo da outra: "Desligado" não parte a palavra em letra grande.
+            option(true),
+            option(false),
+          ],
         ),
       ),
     );

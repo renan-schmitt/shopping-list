@@ -128,8 +128,8 @@ class _ListScreenState extends ConsumerState<ListScreen> {
     }
   }
 
-  /// "Pronto! 8 produtos comprados. Ficaram 3 na lista para a próxima vez." (guia de linguagem); sem nada
-  /// na lista, só a primeira frase.
+  /// "Pronto!", "Ficaram 3 na lista" e "para a próxima vez.", em blocos separados (2026-12-01); sem
+  /// nada na lista, só "Pronto!". Não diz quantos produtos foram comprados.
   String _noticeMessage(AppStrings strings, ListNotice notice) =>
       switch (notice) {
         ClearedNotice() => strings.listCleared,
@@ -137,13 +137,10 @@ class _ListScreenState extends ConsumerState<ListScreen> {
         RemovedNotice(:final name) => strings.listItemRemoved(
           _capitalized(name),
         ),
-        FinishedNotice(:final bought, :final remaining) =>
+        FinishedNotice(:final remaining) =>
           remaining == 0
-              ? strings.listFinishedBought(bought)
-              : strings.listFinished(
-                  strings.listFinishedBought(bought),
-                  strings.listFinishedRemaining(remaining),
-                ),
+              ? strings.listFinishedAll
+              : strings.listFinishedRemaining(remaining),
       };
 
   void _shareList(ListUiState state) {
@@ -163,7 +160,6 @@ class _ListScreenState extends ConsumerState<ListScreen> {
     final hasHistory = ref.watch(hasHistoryProvider).value ?? false;
     final canBuyFullVersion =
         ref.watch(canBuyFullVersionProvider).value ?? true;
-    final hasSettings = ref.watch(hasSettingsProvider).value ?? true;
     final suggestion = ref.watch(suggestionProvider);
     ref.listen(listViewModelProvider, (previous, next) {
       if (next != null) unawaited(_showNotice(next));
@@ -254,7 +250,7 @@ class _ListScreenState extends ConsumerState<ListScreen> {
           _dismissNotice();
           setState(() => _viewing = ExtraScreen.fullVersion);
         },
-        hasSettings: hasSettings,
+        hasSettings: true,
         onSettings: () {
           _dismissNotice();
           setState(() => _viewing = ExtraScreen.settings);

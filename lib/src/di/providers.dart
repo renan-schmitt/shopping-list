@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_de_compras/src/ads/ads.dart';
+import 'package:lista_de_compras/src/appearance/appearance.dart';
 import 'package:lista_de_compras/src/catalog/catalog_index.dart';
 import 'package:lista_de_compras/src/catalog/catalog_repository.dart';
 import 'package:lista_de_compras/src/core/clock.dart';
@@ -8,6 +9,7 @@ import 'package:lista_de_compras/src/data/drift_learned_repositories.dart';
 import 'package:lista_de_compras/src/data/drift_purchase_history_repository.dart';
 import 'package:lista_de_compras/src/data/drift_shopping_list_repository.dart';
 import 'package:lista_de_compras/src/data/preferences/preferences_stores.dart';
+import 'package:lista_de_compras/src/data/preferences_full_version_trial.dart';
 import 'package:lista_de_compras/src/data/store_premium_repository.dart';
 import 'package:lista_de_compras/src/domain/add_items.dart';
 import 'package:lista_de_compras/src/domain/ads_use_cases.dart';
@@ -25,6 +27,8 @@ import 'package:lista_de_compras/src/domain/suggestions.dart';
 import 'package:lista_de_compras/src/domain/undo.dart';
 import 'package:lista_de_compras/src/normalization/item_text_parser.dart';
 import 'package:lista_de_compras/src/premium/billing_store.dart';
+import 'package:lista_de_compras/src/premium/full_version_trial.dart';
+import 'package:lista_de_compras/src/premium/premium_access.dart';
 import 'package:lista_de_compras/src/premium/premium_repository.dart';
 import 'package:lista_de_compras/src/voice/voice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -123,6 +127,35 @@ final itemTextParserProvider = Provider<ItemTextParser>(
   (ref) => ItemTextParser(ref.watch(catalogIndexProvider)),
 );
 
+final appearancePreferencesProvider = Provider<AppearancePreferences>(
+  (ref) => SharedAppearancePreferences(ref.watch(appPreferencesProvider)),
+);
+
+/// Tamanho da letra e cor de destaque escolhidos; o app abre já do jeito guardado.
+final appearanceProvider = StreamProvider<AppearanceState>(
+  (ref) => ref.watch(appearancePreferencesProvider).state,
+);
+
+/// Quantos dias dura o teste da versão completa (14; o build pode trocar, ver `main.dart`).
+final trialDaysProvider = Provider<int>((ref) => defaultTrialDays);
+
+/// Tamanho de um "dia" do teste: um dia de verdade; no debug, um minuto (ver `main.dart`).
+final trialDayLengthProvider = Provider<Duration>(
+  (ref) => const Duration(days: 1),
+);
+
+/// O teste da versão completa vale enquanto o app estiver aberto, como a compra.
+final fullVersionTrialProvider = Provider<FullVersionTrial>((ref) {
+  final trial = PreferencesFullVersionTrial(
+    ref.watch(appPreferencesProvider),
+    ref.watch(clockProvider),
+    days: ref.watch(trialDaysProvider),
+    dayLength: ref.watch(trialDayLengthProvider),
+  );
+  ref.onDispose(trial.dispose);
+  return trial;
+});
+
 /// Escopo próprio do provedor: a versão completa vale enquanto o app estiver aberto.
 final premiumRepositoryProvider = Provider<PremiumRepository>(
   (ref) => StorePremiumRepository(
@@ -131,6 +164,16 @@ final premiumRepositoryProvider = Provider<PremiumRepository>(
   ),
 );
 
+/// Compra ou teste: o que as telas e os anúncios consultam.
+final premiumAccessProvider = Provider<PremiumAccess>((ref) {
+  final access = PremiumAccess(
+    ref.watch(premiumRepositoryProvider),
+    ref.watch(fullVersionTrialProvider),
+  );
+  ref.onDispose(access.dispose);
+  return access;
+});
+
 // Casos de uso
 
 final observeListUseCaseProvider = Provider(
@@ -138,11 +181,23 @@ final observeListUseCaseProvider = Provider(
 );
 
 final observeFeaturesUseCaseProvider = Provider(
-  (ref) => ObserveFeaturesUseCase(ref.watch(premiumRepositoryProvider)),
+  (ref) => ObserveFeaturesUseCase(ref.watch(premiumAccessProvider)),
 );
 
 final observePremiumUseCaseProvider = Provider(
-  (ref) => ObservePremiumUseCase(ref.watch(premiumRepositoryProvider)),
+  (ref) => ObservePremiumUseCase(ref.watch(premiumAccessProvider)),
+);
+
+final observePurchasedUseCaseProvider = Provider(
+  (ref) => ObservePurchasedUseCase(ref.watch(premiumAccessProvider)),
+);
+
+final observeTrialUseCaseProvider = Provider(
+  (ref) => ObserveTrialUseCase(ref.watch(fullVersionTrialProvider)),
+);
+
+final startTrialUseCaseProvider = Provider(
+  (ref) => StartTrialUseCase(ref.watch(fullVersionTrialProvider)),
 );
 
 final observePurchaseHistoryUseCaseProvider = Provider(

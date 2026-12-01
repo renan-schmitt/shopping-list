@@ -551,3 +551,13 @@ Revisada em 2026-11-24 (#79), à luz do MVP. A tabela diz o que **vai ser** grá
 | **3 — Família** | Backend com login anônimo, lista compartilhada em tempo real |
 | **4 — Localização** | Aviso perto do mercado (após análise da seção 3.1) |
 | **5 — iPhone** | Publicação na App Store |
+
+## Ajustes de 2026-12-01 (uso no tablet)
+
+- **Enviar:** a mensagem termina com "Mente Alerta - Lista de Compras" e o link da Play Store (`lib/src/core/app_links.dart`). **Rever o link ao terminar o teste fechado** (e pôr o da App Store). Ao colar uma lista, o app ignora essas duas linhas.
+- **Teste da versão completa:** botão "Testar a versão completa" (14 dias, uma vez) e build de teste fechado com compra simulada; ver [configurar-compras.md](configurar-compras.md).
+- **Ajustes:** tamanho da letra (Pequeno 75%, Normal 100%, Grande 125%, Muito grande 150% sobre o do sistema, máximo 200% no total) e cor do app (verde, laranja ou azul, do protótipo `cores-destaque.html`), **grátis**: decisão desta data, as cores ficam fora da lista de temas pagos por enquanto. "Anúncios do meu interesse" virou Ligado/Desligado, com o texto em trechos, e some com a versão completa.
+- **O que já comprei:** subtítulo "Toque no + para voltar para a lista."; o botão é só o **+** e, com o produto já na lista, só o ✓ (exceção à regra "ícone com nome", como a lixeira de "Adicionados").
+- **Lixeira** de "Jogar a lista fora" e "Tirar da lista" no mesmo estilo de traço dos outros ícones (era o cesto colorido).
+- **Terminei:** aviso em blocos ("Pronto!", "Ficaram N na lista", "para a próxima vez."), sem o número de produtos comprados.
+- **Botões leves** (Alterar a lista, O que já comprei, Versão completa): menos espaço dentro e nome em letra minúscula.

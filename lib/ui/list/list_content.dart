@@ -267,7 +267,7 @@ class _Sheet extends StatelessWidget {
         // Longe do polegar, no fim da folha: mudar a lista é raro. Botões leves, com contorno fino e
         // sem sombra, para não competir com o "Adicionar" e o "Terminei" (2026-11-29).
         Padding(
-          padding: const EdgeInsets.only(top: 28, right: 4),
+          padding: const EdgeInsets.only(top: 20, right: 4),
           child: QuietButton(
             text: strings.listChange,
             onPressed: onChange ?? () {},
@@ -276,12 +276,12 @@ class _Sheet extends StatelessWidget {
         ),
         if (onHistory != null)
           Padding(
-            padding: const EdgeInsets.only(top: 12, right: 4),
+            padding: const EdgeInsets.only(top: 0, right: 4),
             child: _HistoryButton(onPressed: onHistory!),
           ),
         if (onFullVersion != null)
           Padding(
-            padding: const EdgeInsets.only(top: 12, right: 4),
+            padding: const EdgeInsets.only(top: 0, right: 4),
             child: _FullVersionButton(onPressed: onFullVersion!),
           ),
       ],

@@ -609,6 +609,7 @@ class _AddTopBar extends StatelessWidget {
               onChanged: onQueryChange,
               labelColor: comic.colors.onPrimary,
               uppercaseLabel: false,
+              showCursorIcon: true,
               onSubmitted: onSubmit,
             ),
             if (speak != null) ...[

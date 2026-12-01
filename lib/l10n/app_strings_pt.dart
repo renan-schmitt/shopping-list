@@ -54,30 +54,17 @@ class AppStringsPt extends AppStrings {
   String get listNothingRemaining => 'Não falta nada';
 
   @override
-  String listFinishedBought(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Pronto! $count produtos comprados.',
-      one: 'Pronto! $count produto comprado.',
-    );
-    return '$_temp0';
-  }
+  String get listFinishedAll => 'Pronto!';
 
   @override
   String listFinishedRemaining(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ficaram $count na lista para a próxima vez.',
-      one: 'Ficou $count na lista para a próxima vez.',
+      other: 'Ficaram $count na lista',
+      one: 'Ficou $count na lista',
     );
-    return '$_temp0';
-  }
-
-  @override
-  String listFinished(String bought, String remaining) {
-    return '$bought $remaining';
+    return 'Pronto!\n\n$_temp0\n\npara a próxima vez.';
   }
 
   @override
@@ -138,6 +125,9 @@ class AppStringsPt extends AppStrings {
   }
 
   @override
+  String get shareListApp => 'Mente Alerta - Lista de Compras';
+
+  @override
   String get listChangeHint => 'Toque no produto que quer mudar.';
 
   @override
@@ -177,7 +167,7 @@ class AppStringsPt extends AppStrings {
   }
 
   @override
-  String get addSearchLabel => 'Digite ou fale o que quer comprar.';
+  String get addSearchLabel => 'Digite o que quer comprar:';
 
   @override
   String get addFound => 'Adicionar na lista de compras';
@@ -221,7 +211,7 @@ class AppStringsPt extends AppStrings {
   String get addSpeak => 'Falar';
 
   @override
-  String get addSpeakHint => 'Segure para falar.';
+  String get addSpeakHint => 'Segure para falar:';
 
   @override
   String get addVoiceNotice =>
@@ -304,8 +294,7 @@ class AppStringsPt extends AppStrings {
   String get reviewTitle => 'Lista recebida';
 
   @override
-  String get reviewHint =>
-      'Toque no produto para mudar. Toque na lixeira para tirar o que não quer.';
+  String get reviewHint => 'Toque na lixeira para tirar.';
 
   @override
   String reviewAlreadyOnList(String name) {
@@ -566,17 +555,14 @@ class AppStringsPt extends AppStrings {
       'Aqui aparecem as compras de quando você toca em <b>Terminei</b>.';
 
   @override
+  String get historyHint => 'Toque no + para voltar para a lista.';
+
+  @override
   String get historyOlderNote =>
       'As compras de mais de 30 dias continuam guardadas. Com a versão completa, você vê todas.';
 
   @override
   String get historyFullVersion => 'Conhecer a versão completa';
-
-  @override
-  String get historyAdd => 'Adicionar';
-
-  @override
-  String get historyOnList => 'Na lista';
 
   @override
   String get fullVersionTitle => 'Versão completa';
@@ -632,6 +618,34 @@ class AppStringsPt extends AppStrings {
   String get fullVersionRestore => 'Já comprei';
 
   @override
+  String get fullVersionTrialStart => 'Testar a versão completa';
+
+  @override
+  String fullVersionTrialIntro(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Teste de graça por $days dias.',
+      one: 'Teste de graça por $days dia.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fullVersionTrialActive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Você está testando.\n\nFaltam $days dias.',
+      one: 'Você está testando.\n\nFalta $days dia.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fullVersionTrialEnded => 'O teste de graça acabou.';
+
+  @override
   String get fullVersionThanks => 'Você tem a versão completa. Obrigado!';
 
   @override
@@ -653,11 +667,48 @@ class AppStringsPt extends AppStrings {
   String get settingsTitle => 'Ajustes';
 
   @override
+  String get settingsFontSizeTitle => 'Tamanho da letra';
+
+  @override
+  String get settingsFontSizeSmall => 'Pequeno';
+
+  @override
+  String get settingsFontSizeNormal => 'Normal';
+
+  @override
+  String get settingsFontSizeLarge => 'Grande';
+
+  @override
+  String get settingsFontSizeExtraLarge => 'Muito grande';
+
+  @override
+  String get settingsColorTitle => 'Cor do app';
+
+  @override
+  String get settingsColorGreen => 'Verde';
+
+  @override
+  String get settingsColorOrange => 'Laranja';
+
+  @override
+  String get settingsColorBlue => 'Azul';
+
+  @override
+  String get settingsOn => 'Ligado';
+
+  @override
+  String get settingsOff => 'Desligado';
+
+  @override
   String get settingsPersonalizedAds => 'Anúncios do meu interesse';
 
   @override
+  String get settingsPersonalizedAdsOn =>
+      'Ligado: os anúncios são escolhidos para você.';
+
+  @override
   String get settingsPersonalizedAdsOff =>
-      'Desligada, os anúncios continuam, mas não são escolhidos para você.';
+      'Desligado: os anúncios continuam, mas não são escolhidos para você.';
 
   @override
   String get settingsPersonalizedAdsPrivacy =>

@@ -1,4 +1,5 @@
 import 'package:lista_de_compras/l10n/app_strings.dart';
+import 'package:lista_de_compras/src/core/app_links.dart';
 import 'package:lista_de_compras/ui/list/list_models.dart';
 import 'package:lista_de_compras/ui/list/quantity_text.dart';
 
@@ -12,6 +13,9 @@ import 'package:lista_de_compras/ui/list/quantity_text.dart';
 /// *Frios e laticínios*
 /// - Leite desnatado (2 litros)
 /// - Queijo
+///
+/// Mente Alerta - Lista de Compras
+/// https://play.google.com/...
 /// ```
 String shareListText(
   List<SectionUi> sections,
@@ -31,6 +35,12 @@ String shareListText(
         ..write(_shareLine(row, strings, locale));
     }
   }
+  // No fim, o nome do app e o link, para quem recebe poder instalar.
+  out
+    ..write('\n\n')
+    ..write(strings.shareListApp)
+    ..write('\n')
+    ..write(appStoreUrl);
   return out.toString();
 }
 

@@ -1,4 +1,5 @@
 import 'package:lista_de_compras/src/ads/ads.dart';
+import 'package:lista_de_compras/src/appearance/appearance.dart';
 import 'package:lista_de_compras/src/core/mutex.dart';
 import 'package:lista_de_compras/src/voice/voice.dart';
 import 'package:rxdart/rxdart.dart';
@@ -91,4 +92,41 @@ class SharedVoicePreferences implements VoicePreferences {
 
   @override
   Future<void> setNoticeShown() => _preferences.setBool(_noticeShown, true);
+}
+
+/// [AppearancePreferences] nas preferências simples do app (plano §4.3).
+class SharedAppearancePreferences implements AppearancePreferences {
+  SharedAppearancePreferences(this._preferences)
+    : _state = BehaviorSubject.seeded(_read(_preferences));
+
+  static const _fontSize = 'appearance_font_size';
+  static const _accent = 'appearance_accent';
+
+  final SharedPreferencesWithCache _preferences;
+  final BehaviorSubject<AppearanceState> _state;
+  final Mutex _mutex = Mutex();
+
+  @override
+  ValueStream<AppearanceState> get state => _state.stream;
+
+  @override
+  Future<void> update(AppearanceState Function(AppearanceState) transform) =>
+      _mutex.withLock(() async {
+        final updated = transform(_read(_preferences));
+        await _preferences.setString(_fontSize, updated.fontSize.name);
+        await _preferences.setString(_accent, updated.accent.name);
+        _state.add(updated);
+      });
+
+  static AppearanceState _read(SharedPreferencesWithCache preferences) =>
+      AppearanceState(
+        fontSize:
+            FontSizeChoice.values.asNameMap()[preferences.getString(
+              _fontSize,
+            )] ??
+            FontSizeChoice.normal,
+        accent:
+            AccentChoice.values.asNameMap()[preferences.getString(_accent)] ??
+            AccentChoice.green,
+      );
 }

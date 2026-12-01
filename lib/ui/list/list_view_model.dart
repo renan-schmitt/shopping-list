@@ -49,15 +49,12 @@ final hasHistoryProvider = StreamProvider<bool>(
       .map((history) => history.purchases.isNotEmpty),
 );
 
-/// Só na versão grátis aparece o botão "Versão completa" (#88); some na hora em que a compra é liberada.
+/// Só sem a compra aparece o botão "Versão completa" (#88); some na hora em que a compra é liberada.
+/// Durante o teste ele continua, para a pessoa poder comprar.
 final canBuyFullVersionProvider = StreamProvider<bool>((ref) {
-  final premium = ref.watch(observePremiumUseCaseProvider)();
-  return premium.map((owned) => !owned).startWith(!premium.value);
+  final purchased = ref.watch(observePurchasedUseCaseProvider)();
+  return purchased.map((owned) => !owned).startWith(!purchased.value);
 });
-
-/// Se aparece o botão "Ajustes" (#89): por enquanto a tela só tem a chave dos anúncios, então só na
-/// versão grátis. A tela completa vem na #70.
-final hasSettingsProvider = canBuyFullVersionProvider;
 
 /// Produtos já respondidos nesta tela: o cartão some no toque, sem esperar o banco (e sem toque duplo).
 class AnsweredSuggestions extends Notifier<Set<String>> {

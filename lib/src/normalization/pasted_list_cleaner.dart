@@ -69,7 +69,7 @@ String? _cleanLine(String line, Set<String> headings) {
   text = text.split('').where((char) => !_formatting.contains(char)).join();
   text = _stripMarkers(text);
   final trimmed = text.trim();
-  if (trimmed.endsWith(':')) return null;
+  if (trimmed.endsWith(':') || _isShareFooter(trimmed)) return null;
   final colon = trimmed.indexOf(':');
   if (colon > 0 && headings.contains(searchKey(trimmed.substring(0, colon)))) {
     text = trimmed.substring(colon + 1);
@@ -81,6 +81,12 @@ String? _cleanLine(String line, Set<String> headings) {
   }
   return result;
 }
+
+/// O rodapé que o próprio app põe ao enviar a lista: o nome do app e o link para instalar.
+bool _isShareFooter(String line) =>
+    line.contains('://') ||
+    line.toLowerCase().contains('www.') ||
+    searchKey(line).contains('mente alerta');
 
 /// Tira marcadores e numeração do começo, quantas vezes aparecerem ("1. [ ] arroz").
 String _stripMarkers(String text) {

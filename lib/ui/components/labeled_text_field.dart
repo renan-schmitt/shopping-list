@@ -19,6 +19,7 @@ class LabeledTextField extends StatelessWidget {
     this.labelColor,
     this.uppercaseLabel = true,
     this.placeholder,
+    this.showCursorIcon = false,
     this.textInputAction = TextInputAction.done,
     this.onSubmitted,
     this.focusNode,
@@ -31,6 +32,9 @@ class LabeledTextField extends StatelessWidget {
   final Color? labelColor;
   final bool uppercaseLabel;
   final String? placeholder;
+
+  /// Com o campo vazio, mostra um cursor piscando como ícone, para a pessoa ver onde digitar (2026-12-01).
+  final bool showCursorIcon;
   final TextInputAction textInputAction;
   final VoidCallback? onSubmitted;
   final FocusNode? focusNode;
@@ -91,27 +95,39 @@ class LabeledTextField extends StatelessWidget {
                                 )
                               : const SizedBox.shrink(),
                         ),
-                      TextField(
-                        controller: controller,
-                        focusNode: focusNode,
-                        onChanged: onChanged,
-                        onSubmitted: (_) => onSubmitted?.call(),
-                        style: comic.text.bodyLarge.copyWith(
-                          color: colors.onSurface,
+                      if (showCursorIcon)
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: controller,
+                          builder: (context, value, _) => value.text.isEmpty
+                              ? const IgnorePointer(child: _BlinkingCursor())
+                              : const SizedBox.shrink(),
                         ),
-                        cursorColor: colors.onSurface,
-                        textCapitalization: TextCapitalization.sentences,
-                        autocorrect: false,
-                        enableSuggestions: false,
-                        textInputAction: textInputAction,
-                        minLines: 1,
-                        maxLines: null,
-                        keyboardType: TextInputType.multiline,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.deny('\n'),
-                        ],
-                        decoration: const InputDecoration.collapsed(
-                          hintText: null,
+                      ValueListenableBuilder<TextEditingValue>(
+                        valueListenable: controller,
+                        builder: (context, value, _) => TextField(
+                          controller: controller,
+                          focusNode: focusNode,
+                          onChanged: onChanged,
+                          onSubmitted: (_) => onSubmitted?.call(),
+                          style: comic.text.bodyLarge.copyWith(
+                            color: colors.onSurface,
+                          ),
+                          cursorColor: colors.onSurface,
+                          // Vazio, o cursor é o ícone; o do sistema aparece quando há texto.
+                          showCursor: !showCursorIcon || value.text.isNotEmpty,
+                          textCapitalization: TextCapitalization.sentences,
+                          autocorrect: false,
+                          enableSuggestions: false,
+                          textInputAction: textInputAction,
+                          minLines: 1,
+                          maxLines: null,
+                          keyboardType: TextInputType.multiline,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.deny('\n'),
+                          ],
+                          decoration: const InputDecoration.collapsed(
+                            hintText: null,
+                          ),
                         ),
                       ),
                     ],
@@ -137,6 +153,49 @@ class SyncedTextController extends TextEditingController {
     value = TextEditingValue(
       text: text,
       selection: TextSelection.collapsed(offset: text.length),
+    );
+  }
+}
+
+/// Cursor de texto piscando (uma barra), no começo do campo vazio.
+class _BlinkingCursor extends StatefulWidget {
+  const _BlinkingCursor();
+
+  @override
+  State<_BlinkingCursor> createState() => _BlinkingCursorState();
+}
+
+class _BlinkingCursorState extends State<_BlinkingCursor>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1000),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final comic = context.comic;
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) =>
+          Opacity(opacity: _controller.value < 0.5 ? 1 : 0, child: child),
+      child: Container(
+        width: 3,
+        height: comic.text.bodyLarge.fontSize! * 1.3,
+        color: comic.colors.onSurface,
+      ),
     );
   }
 }

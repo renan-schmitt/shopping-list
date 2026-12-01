@@ -19,8 +19,8 @@ const _rowMinHeight = 72.0;
 
 /// "O que já comprei" (#66, plano §1.5): abre por cima da lista, como o modo de mudar. Topo verde com
 /// "Voltar"; embaixo, o título e as compras da mais recente para a mais antiga, cada uma com a data por
-/// extenso na faixa ("Ontem, 8 produtos") e os produtos. Ao lado de cada produto, **Adicionar** o põe
-/// de volta na lista (2026-11-29); o que já está na lista mostra "Na lista". Na versão grátis, com
+/// extenso na faixa ("Ontem, 8 produtos") e os produtos. Ao lado de cada produto, o **+** o põe de
+/// volta na lista (2026-11-29); o que já está na lista mostra só o ✓ (2026-12-01). Na versão grátis, com
 /// compras de mais de 30 dias, termina com o recado e o botão "Conhecer a versão completa"
 /// ([onFullVersion], #90).
 class HistoryScreen extends ConsumerWidget {
@@ -94,6 +94,15 @@ class HistoryContent extends StatelessWidget {
                     text: strings.historyTitle,
                     style: comic.text.headlineSmall,
                     color: colors.onSurface,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    strings.historyHint,
+                    style: comic.text.bodyMedium.copyWith(
+                      color: colors.onSurface,
+                    ),
                   ),
                 ),
                 switch (state) {
@@ -182,7 +191,7 @@ class _OlderPurchasesNote extends StatelessWidget {
   }
 }
 
-/// Produto comprado: nome (com a quantidade) → ícone → **Adicionar** ([onAdd]) ou "Na lista". Nome
+/// Produto comprado: nome (com a quantidade) → ícone → **+** ([onAdd]) ou ✓. Nome
 /// longo quebra a linha; se o botão não cabe ao lado sem partir palavra, desce para baixo do nome.
 class _PurchasedRow extends StatelessWidget {
   const _PurchasedRow({required this.row, required this.onAdd});
@@ -240,8 +249,9 @@ class _PurchasedRow extends StatelessWidget {
   }
 }
 
-/// **Adicionar** ao lado do produto; com o produto já na lista ([onList]), no lugar do botão, o
-/// "Na lista" com o ✓, que não é botão (estado com ícone e texto, nunca só por cor).
+/// O **+** ao lado do produto, só com o ícone (2026-12-01; o subtítulo da tela explica); com o produto
+/// já na lista ([onList]), no lugar do botão, só o ✓, que não é botão (estado com ícone, nunca só por
+/// cor).
 class _AddAction extends StatelessWidget {
   const _AddAction({required this.onList, required this.onAdd});
 
@@ -251,32 +261,13 @@ class _AddAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final comic = context.comic;
-    final strings = AppStrings.of(context);
     if (!onList) {
-      return SecondaryButton(
-        text: strings.historyAdd,
-        onPressed: onAdd,
-        icon: const StrokeIcon('ic_add'),
-      );
+      return IconOnlyButton(icon: const StrokeIcon('ic_add'), onPressed: onAdd);
     }
-    return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: comic.tokens.minTouchTarget),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 6,
-          children: [
-            AppIcon('ic_check', color: comic.colors.primary, size: 24),
-            Flexible(
-              child: UppercaseText(
-                text: strings.historyOnList,
-                style: comic.text.labelLarge,
-                color: comic.colors.primary,
-              ),
-            ),
-          ],
-        ),
+    return SizedBox.square(
+      dimension: comic.tokens.minTouchTarget,
+      child: Center(
+        child: AppIcon('ic_check', color: comic.colors.primary, size: 32),
       ),
     );
   }

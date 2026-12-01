@@ -23,8 +23,9 @@ enum Feature {
   /// Temas decorativos: cores e estilos de papel. Nunca um tema mais fácil de ler.
   decorativeThemes,
 
+  /// Ainda não implementado
   /// "Quanto gastei" e estatísticas de gastos.
-  spending,
+  // spending,
 
   /// Aviso ao chegar perto do mercado (fase 4).
   nearStoreAlert,
