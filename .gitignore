@@ -48,3 +48,6 @@ DerivedData/
 # macOS
 .DS_Store
 test/ui/failures/
+
+# Cache do deploy do Firebase Hosting
+.firebase/
