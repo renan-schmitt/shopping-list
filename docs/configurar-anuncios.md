@@ -11,17 +11,19 @@ Intersticiais do AdMob nos momentos de pausa, nunca durante a compra; a versão 
 - **Build debug:** sempre os IDs de teste do Google, e cada **minuto** conta como um dia da primeira semana (`DebugAdDays`, em `lib/src/platform/debug_billing_store.dart`; ligado em `lib/main.dart`). Instalado do zero, o aviso aparece depois de 6 minutos (ao reabrir o app) e os anúncios de teste 1 minuto depois do aviso.
 - **Build release:** dias do calendário e os IDs do AdMob (abaixo). Sem eles, usa os IDs de teste: **não publicar assim**.
 
-## No AdMob (uma vez) — pendente
+## No AdMob (uma vez)
+
+**Feito (#142):** app Android e bloco intersticial criados (ID do app `ca-app-pub-8379664365815841~7322288832`, bloco `Intersticial - pausas` `ca-app-pub-8379664365815841/4041519373`), categorias bloqueadas e classificação G só para este app. **Pendente:** passos 2 (conferir o limite de frequência), 6 (mensagens de consentimento) e 7 (site da Play Store), e o app do iPhone (#144).
 
 1. Criar a conta do AdMob (se ainda não houver) e o app Android `br.com.mentealerta.listadecompras`.
 2. **Bloco de anúncios → Intersticial**, com imagem, texto e vídeo. Em **Configurações avançadas → Limite de frequência**: **1 a cada 5 minutos** e **5 por dia**.
 3. Passar os IDs no build do release (não são segredo):
    - **Android:** `admob.appId` em `android/gradle.properties` (ou `~/.gradle/gradle.properties`) e o do bloco no comando:
      ```properties
-     admob.appId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+     admob.appId=ca-app-pub-8379664365815841~7322288832
      ```
      ```sh
-     flutter build appbundle --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
+     flutter build appbundle --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-8379664365815841/4041519373
      ```
    - **iPhone:** o ID do app em `GADApplicationIdentifier`, no `ios/Runner/Info.plist` (hoje o de teste), e o mesmo `--dart-define` no `flutter build ipa`.
 4. **Controles da marca → Classificação de conteúdo:** máximo **G**.

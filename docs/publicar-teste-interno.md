@@ -30,7 +30,7 @@ Sem esse arquivo, o build de release assina com a chave de debug (serve só para
 
 ## Antes de gerar o build
 
-- [ ] IDs reais do AdMob (`admob.appId` e `ADMOB_INTERSTITIAL_ID`): [configurar-anuncios.md](configurar-anuncios.md). Sem eles o app usa os de teste: **não publicar assim**.
+- [ ] IDs reais do AdMob: `admob.appId` já está em `android/gradle.properties` e o `ADMOB_INTERSTITIAL_ID` vai no comando abaixo ([configurar-anuncios.md](configurar-anuncios.md)). Sem eles o app usa os de teste: **não publicar assim**.
 - [ ] Produto da versão completa criado: [configurar-compras.md](configurar-compras.md)
 - [ ] Política de privacidade publicada e ficha da loja preenchida ([ficha-play-store.md](ficha-play-store.md))
 - [ ] Formulário de Segurança dos Dados e classificação de conteúdo
@@ -41,7 +41,7 @@ Sem esse arquivo, o build de release assina com a chave de debug (serve só para
 ## Gerar e conferir
 
 ```sh
-flutter build appbundle --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-XXXX/ZZZZ
+flutter build appbundle --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-8379664365815841/4041519373
 ```
 
 O arquivo sai em `build/app/outputs/bundle/release/app-release.aab`. Para ver com que chave foi assinado:
