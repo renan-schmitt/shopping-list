@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Auto Backup no Android 12+ (plano §1.8): salva no Google Drive da pessoa, sem login no app.
+    Só entra o que está listado aqui; qualquer outro arquivo fica de fora.
+    Os nomes vêm de AppDatabase.databaseName (lib/src/data/database/app_database.dart) e do arquivo de
+    preferências do shared_preferences.
+    Sem exigir criptografia: quem não tem bloqueio de tela ficaria sem backup (#73).
+    Mudou algo aqui? Mude também backup_rules.xml (Android 8 a 11).
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="shopping-list.sqlite" />
+        <include domain="file" path="shopping-list.sqlite-wal" />
+        <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="shopping-list.sqlite" />
+        <include domain="file" path="shopping-list.sqlite-wal" />
+        <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+    </device-transfer>
+</data-extraction-rules>

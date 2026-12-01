@@ -1,28 +1,49 @@
-# Gradle e Kotlin
-.gradle/
-build/
-.kotlin/
-!gradle/wrapper/gradle-wrapper.jar
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+*.log
+.fvm/
+flutter_*.log
+devtools_options.yaml
 
 # Android
-local.properties
+android/.gradle/
+android/captures/
+android/local.properties
+android/gradlew
+android/gradlew.bat
+android/gradle/wrapper/gradle-wrapper.jar
+android/**/GeneratedPluginRegistrant.*
+android/key.properties
+*.jks
+*.keystore
 *.apk
 *.aab
-captures/
 .externalNativeBuild/
 .cxx/
+
+# iOS / Xcode
+ios/Flutter/ephemeral/
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/Generated.xcconfig
+ios/Flutter/.last_build_id
+ios/Pods/
+ios/.symlinks/
+ios/Runner/GeneratedPluginRegistrant.*
+xcuserdata/
+DerivedData/
+*.xcworkspace/xcuserdata/
 
 # IDEs
 .idea/
 *.iml
 .vscode/
 
-# Xcode / iOS
-xcuserdata/
-DerivedData/
-*.xcworkspace/xcuserdata/
-Pods/
-
 # macOS
 .DS_Store
-

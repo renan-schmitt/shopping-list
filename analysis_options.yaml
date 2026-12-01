@@ -1,0 +1,25 @@
+# Regras de análise (o ktlint + detekt do app Kotlin). Sem baseline: aviso se corrige no código.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - lib/l10n/app_strings*.dart
+    - build/**
+    - android/**
+    - ios/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_print
+    - prefer_single_quotes
+    - require_trailing_commas
+    - unawaited_futures
+    - prefer_final_locals
+    - prefer_const_declarations
+    - sort_child_properties_last
+    - use_super_parameters

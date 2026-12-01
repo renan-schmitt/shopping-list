@@ -88,10 +88,10 @@ O que precisa existir na primeira versão publicada.
 - [x] Letras grandes por padrão (nome do produto ~28sp, linhas ≥ 72dp) e respeito ao tamanho de fonte do sistema — 2026-11-22, #71: fonte até 200% sem texto cortado; palavra que não cabe quebra com hífen, na separação de sílabas do português ("DESNA-TADO"), em vez de partir em qualquer letra
 - [x] Áreas de toque ≥ 64dp
 - [x] Alto contraste; estado nunca indicado só por cor
-- [x] Compatível com TalkBack — 2026-11-22, #71: na linha da lista, além de riscar, as ações "Mudar" (abre a edição) e "Tirar da lista" (com aviso e "Ops, voltar"), sem passar pelo "Alterar a lista"; quem enxerga não vê diferença (o motivo da #121 era o toque acidental, que não existe num menu de ações). Campo vazio lê o exemplo depois do rótulo. Teste manual sem falhas em 2026-11-22 ([roteiro](teste-usuarios/talkback.md))
+- [ ] ~~Compatível com TalkBack~~ — **retirado em 2026-12-01 (migração para Flutter): o app não dá suporte a leitor de tela (TalkBack e VoiceOver).** Era: 2026-11-22, #71: na linha da lista, além de riscar, as ações "Mudar" (abre a edição) e "Tirar da lista" (com aviso e "Ops, voltar"), sem passar pelo "Alterar a lista"; quem enxerga não vê diferença (o motivo da #121 era o toque acidental, que não existe num menu de ações). Campo vazio lê o exemplo depois do rótulo. Teste manual sem falhas em 2026-11-22 ([roteiro](teste-usuarios/talkback.md))
 - [x] Tela não apaga enquanto a pessoa está comprando (após riscar o primeiro produto)
 
-Checks automáticos (#71): `ScreensAccessibilityTest` confere, em todas as telas e estados, com fonte em 100% e 200%, que todo tocável tem nome e 64dp, que nenhum texto é cortado nem palavra partida sem hífen e que só campo de texto tem descrição própria. Substitui o Accessibility Test Framework, que não roda no Robolectric. Os testes rodam em pt-BR, como o celular.
+Checks automáticos do app em Kotlin (#71, retirados em 2026-12-01 junto com o leitor de tela): `ScreensAccessibilityTest` confere, em todas as telas e estados, com fonte em 100% e 200%, que todo tocável tem nome e 64dp, que nenhum texto é cortado nem palavra partida sem hífen e que só campo de texto tem descrição própria. Substitui o Accessibility Test Framework, que não roda no Robolectric. Os testes rodam em pt-BR, como o celular.
 
 ### 1.8 Segurança dos dados
 - [x] Android Auto Backup ativado (salva no Google Drive do celular, sem login no app) — 2026-11-22, #73: só o banco e as preferências entram no backup e na troca de celular; sem exigir bloqueio de tela (quem não tem ficaria sem backup)
@@ -282,71 +282,81 @@ Se a escuta não reabrir bem, revemos a escolha do reconhecedor.
 
 ### 4.1 Decisão
 
-**Kotlin Multiplatform (KMP) + Jetpack Compose no Android.**
+**Flutter (Dart), um só código para Android e iPhone.**
 
-Critério principal: **qualidade**. O código será escrito pelo Claude, então a familiaridade do time com a linguagem não pesa.
+**Revisto em 2026-12-01:** o app saiu de Kotlin Multiplatform + Jetpack Compose para Flutter, com o layout e a usabilidade idênticos aos da versão em Kotlin (comparados por screenshot). A versão Kotlin ficou guardada na branch `backup/kmp-compose`.
 
 **Por quê:**
-- **Melhor qualidade no Android:** acesso direto e sem ponte a tudo que o app precisa (widget com Glance, reconhecimento de voz, TTS, WorkManager, geofence, Auto Backup, Play Billing).
-- **Acessibilidade de primeira:** o Compose tem suporte nativo a TalkBack, escala de fonte e semântica, e testes automáticos de acessibilidade.
-- **iPhone sem reescrever a lógica:** catálogo, normalização, banco, histórico e modelos de previsão ficam no módulo compartilhado (`shared`), em Kotlin, e rodam também no iOS.
-- **Código gerado por IA mais seguro:** tipagem forte e compilador rigoroso pegam erros cedo; testes unitários rodam rápido no módulo compartilhado.
+- **Android e iPhone juntos, já:** a interface e a lógica são as mesmas nas duas plataformas, sem a interface em SwiftUI da fase 5.
+- **Uma linguagem só:** domínio, dados e interface em Dart, com testes rápidos.
+- O estilo quadrinhos (contorno grosso, sombra sólida, retícula, letra com contorno) é desenhado por nós em Flutter, sem depender de componentes nativos.
 
-**Descartados:**
-- *React Native + Expo:* mais rápido para o MVP, mas widget, voz e geofence dependem de módulos de terceiros ou de código nativo próprio — pior para qualidade.
-- *Flutter:* bom, mas plugins de voz/geofence com qualidade variável e a UI não usa componentes nativos do sistema.
+**Decisões da migração (2026-12-01):**
+- **Sai:** o suporte a leitor de tela (TalkBack e VoiceOver: rótulos, ações e avisos lidos) e a leitura em voz alta pelo app. O resto da acessibilidade fica: área de toque grande, letra grande até 200%, contraste e estado nunca só por cor (§1.7).
+- **Fica:** ditado de produtos pelo microfone, compartilhar a lista, colar uma lista, compra da versão completa e anúncios.
+- **Banco novo:** o app Kotlin ainda não tinha pessoas usando; o banco começa do zero (não migra o do Room).
+
+**Antes (Kotlin Multiplatform + Jetpack Compose), decidido em 2026-11 e substituído:** acesso direto ao Android e lógica compartilhada com o iPhone no módulo `shared`. Descartados na época: React Native + Expo e Flutter.
 
 ### 4.2 Arquitetura
 
 ```
 shopping-list/
-├── shared/                 # Kotlin Multiplatform (Android + iOS)
-│   ├── domain/             # Item, Lista, Compra, Categoria, regras de negócio
-│   ├── catalog/            # Catálogo embarcado, sinônimos, ícones
-│   ├── normalization/      # Acentos, plural pt-BR, sinônimos, busca aproximada
-│   ├── prediction/         # Intervalo médio entre compras, sugestões
-│   ├── data/               # Banco (Room KMP), repositórios
-│   └── di/                 # Módulo Koin do shared
-├── androidApp/             # Jetpack Compose, Material 3, integrações Android
-└── iosApp/                 # Fase 5
+├── lib/
+│   ├── main.dart, app.dart       # Abertura e raiz do app
+│   ├── src/                      # Sem Flutter de UI: regras, dados e integrações
+│   │   ├── domain/               # Item, Lista, Compra, regras de negócio e casos de uso
+│   │   ├── catalog/              # Modelo do catálogo, índice e busca (embedded_catalog.g.dart é gerado)
+│   │   ├── normalization/        # Acentos, plural pt-BR, sinônimos, busca aproximada, leitura do texto
+│   │   ├── prediction/           # Intervalo entre compras, sugestões
+│   │   ├── premium/, ads/, voice/# Interfaces da compra, dos anúncios e da voz
+│   │   ├── data/                 # Banco (Drift), preferências, repositórios
+│   │   ├── platform/             # Loja (in_app_purchase), AdMob e voz (speech_to_text)
+│   │   └── di/                   # Provedores do Riverpod
+│   ├── ui/                       # Telas (theme, components, list, add, edit, history, full_version, settings)
+│   └── l10n/                     # Textos (app_pt.arb) e as classes geradas
+├── tool/                         # Catálogo e ícones: validar, gerar, baixar (Dart)
+├── catalog/                      # Planilha mestre e SVG dos ícones
+├── assets/                       # Fontes, ícones dos botões e imagens
+├── test/                         # Testes e screenshots de referência (test/ui/goldens/)
+├── android/, ios/                # Projetos de cada plataforma
 ```
 
-- Padrão: camadas (UI → ViewModel → casos de uso → repositório), com estado exposto via `StateFlow`.
-- Integrações de plataforma (voz, notificações, localização) atrás de interfaces no `shared`, implementadas em cada plataforma.
-- **Injeção de dependências (2026-11-11, #7):** Koin. O `shared` expõe o `sharedModule` (pacote `di`: repositórios como `single`, casos de uso como `factory`); cada plataforma soma o seu módulo (no Android, `appModule` com os ViewModels) ao subir o app. Interfaces ficam no pacote de quem usa; implementações em `data` ou na plataforma.
+- Padrão: camadas (UI → view model → casos de uso → repositório), com estado exposto por `Notifier`/`Stream` do Riverpod.
+- Integrações de plataforma (voz, anúncios, loja) atrás de interfaces em `src`, implementadas em `src/platform` e ligadas na abertura do app (`main.dart`).
+- **Injeção de dependências (2026-12-01):** Riverpod (antes, Koin). Repositórios são provedores que vivem o app todo; casos de uso são montados a cada leitura (`src/di/providers.dart`). Os testes trocam os provedores por fakes. Interfaces ficam no pacote de quem usa; implementações em `data` ou `platform`.
 - **Modelo de domínio (2026-11-12, #35):** o produto canônico e a seção são os tipos do catálogo (`CatalogProduct`, `CatalogSection`); o domínio guarda só o `id` deles, que é o que vai para o banco (um `id` antigo leva ao produto que o absorveu). O item da lista (`ListItem`) guarda o nome que a pessoa usou, o produto (nulo se desconhecido), a seção (no próprio item, porque a pessoa pode trocar), quantidade e detalhe opcionais e se está riscado. A compra (`Purchase`) guarda a data e uma cópia dos itens comprados. Ids de item e de compra são UUID (o "Ops, voltar" devolve o mesmo item; a sincronização da fase 3 não depende de id do banco). Quantidade em `Double` com uma das unidades do §1.2; "2 leites" é 2 unidades.
 - **Idioma do código (2026-11-11, #119):** nomes em inglês (classes, funções, variáveis, parâmetros, arquivos, pastas, recursos e testes). Comentários, KDoc, commits e documentos em português; texto exibido segue o [guia de linguagem](guia-de-linguagem.md). O pacote e o applicationId continuam `br.com.mentealerta.listadecompras` (identidade do app na Play Store).
 - **Traduções (2026-11-11, #120):** o MVP é só pt-BR, mas o código fica pronto para outros idiomas:
-  - Todo texto exibido fica em `androidApp/src/main/res/values/strings.xml` (`values/` é o pt-BR, declarado em `res/resources.properties`); nunca fixo no código. A lista de idiomas do app é gerada pelo Android (`generateLocaleConfig`).
-  - Plural com `<plurals>` ("Falta 1" / "Faltam 5"); frases com marcadores (`%1$s`), nunca montadas por concatenação.
-  - O `shared` devolve dados (ids, números, datas), nunca frase pronta; quem monta o texto é a UI.
+  - Todo texto exibido fica em `lib/l10n/app_pt.arb` (pt-BR, com `flutter gen-l10n`); nunca fixo no código. Outro idioma ganha um `app_<idioma>.arb`.
+  - Plural com ICU (`{count, plural, one{Falta {count}} other{Faltam {count}}}`); frases com marcadores (`{name}`), nunca montadas por concatenação.
+  - O que fica em `src` devolve dados (ids, números, datas), nunca frase pronta; quem monta o texto é a UI.
   - Caixa alta, datas e números seguem o idioma do aparelho, sem pt-BR fixo.
-  - O que depende do idioma no `shared` (plural da normalização, voz) recebe o idioma por parâmetro ou interface.
+  - O que depende do idioma em `src` (plural da normalização, voz) recebe o idioma por parâmetro ou interface.
   - Catálogo: os ids são neutros; `name` e os termos são pt-BR. Outro idioma ganha arquivos próprios com os mesmos ids.
   - O [guia de linguagem](guia-de-linguagem.md) vale para o pt-BR; cada idioma novo precisa do seu guia.
-  - Textos ficam em recursos do Android, não em Compose Multiplatform Resources; rever na fase 5, se o iPhone usar Compose.
 
 ### 4.3 Componentes
 
 | Necessidade | Escolha | Observação |
 |---|---|---|
-| Linguagem | Kotlin 2.x | |
-| UI Android | Jetpack Compose + Material 3 | Tema próprio com fontes grandes e alto contraste |
-| Banco local | Room 3 (KMP, `androidx.room3`) + `BundledSQLiteDriver` (2026-11-12, #37) | Mesma versão do SQLite no Android e no iOS. Room 3 em vez do 2.8: é a linha feita para KMP, só com coroutines, e evita migrar todos os imports depois. Schema de cada versão em `shared/schemas/` (no git); migration nunca apaga os dados da pessoa |
-| Busca e normalização | Código Kotlin próprio no `shared` | Coluna normalizada (sem acento, singular) + sinônimos + Levenshtein. O catálogo (~1.500 itens) cabe em memória — não precisa de FTS |
-| Catálogo | Código Kotlin gerado no build a partir da planilha mestre (2026-11-11, #21) | Facilita a curadoria; processo na seção 3.5. Sem leitura de arquivo nem parse ao abrir o app, igual no Android e no iOS. O build valida a planilha e falha se houver erro ([catalog/README.md](../catalog/README.md)). JSON e SQLite descartados: exigiriam leitura diferente por plataforma |
-| Preferências | DataStore (KMP) | |
-| Assincronia | Coroutines + Flow | |
-| Injeção de dependências | Koin | Suporta KMP |
-| Navegação | Navigation Compose | Poucas telas |
+| Linguagem | Dart 3 / Flutter | Um código para Android e iPhone (2026-12-01) |
+| Interface | Flutter, tema próprio (`ui/theme`) | Estilo quadrinhos desenhado por nós; fontes grandes e alto contraste |
+| Banco local | Drift (SQLite) + SQLite embarcado pelo pacote `sqlite3` (2026-12-01) | Mesma versão do SQLite no Android e no iPhone. Banco novo (sem migrar o do Room). Migration nunca apaga os dados da pessoa; mudou tabela, suba o `schemaVersion` e escreva a migração com teste |
+| Busca e normalização | Código Dart próprio em `src/normalization` e `src/catalog` | Coluna normalizada (sem acento, singular) + sinônimos + Levenshtein. O catálogo (~1.500 itens) cabe em memória — não precisa de FTS |
+| Catálogo | Código Dart gerado a partir da planilha mestre (`dart tool/generate_catalog.dart`), guardado no git (2026-12-01; antes, Kotlin gerado no build, #21) | Facilita a curadoria; processo na seção 3.5. Sem leitura de arquivo nem parse ao abrir o app. A ferramenta valida a planilha e falha se houver erro ([catalog/README.md](../catalog/README.md)); um teste confere que o código gerado está em dia |
+| Preferências | `shared_preferences` | |
+| Assincronia | `Future` + `Stream` (com `rxdart` para combinar fluxos) | |
+| Injeção de dependências | Riverpod | Também guarda o estado das telas |
+| Navegação | Sem biblioteca: as telas abrem por cima da lista, por estado | Poucas telas; o "voltar" do celular passa por um registro próprio (`BackHandler`) |
 | Ícones | Microsoft Fluent Emoji Color (MIT) + complemento próprio | Detalhes na seção 4.4 |
-| Voz → texto | `SpeechRecognizer` do Android (pt-BR, offline quando disponível) | |
-| Texto → voz | `TextToSpeech` do Android | |
-| Notificações | WorkManager + notificações locais | Sem servidor |
+| Voz → texto | `speech_to_text` (pt-BR; `SpeechRecognizer` no Android, Apple Speech no iPhone) | O texto reconhecido nunca vai para log |
+| Texto → voz | Fora do app (2026-12-01) | |
+| Notificações | Notificações locais (`flutter_local_notifications` + `workmanager`, fase 4) | Sem servidor |
 | Widget | Jetpack Glance | |
 | Localização (fase 4) | Google Play Services Geofencing | Depende da análise da seção 3.1 |
 | Backup | Android Auto Backup | |
-| Compras no app | Google Play Billing (Billing Library), direto (2026-11-24, #86) | Como no app Mente Alerta: sem serviço de terceiros (só o Google vê a compra), só o produto no Play Console, loja falsa no build debug. A lógica (guardar a compra, confirmar à loja, pendente, restaurar) fica no `shared` atrás da interface `BillingStore`; o iPhone (fase 5) implementa a mesma interface com StoreKit. Sem servidor, a compra não é conferida fora do celular. RevenueCat descartado por ora: reavaliar na fase 3, com a assinatura do Plano Família e o servidor. Passo a passo: [configurar-compras.md](configurar-compras.md) |
+| Compras no app | Google Play Billing (Billing Library), direto (2026-11-24, #86) | Como no app Mente Alerta: sem serviço de terceiros (só o Google vê a compra), só o produto no Play Console, loja falsa no build debug. A lógica (guardar a compra, confirmar à loja, pendente, restaurar) fica em `src/data` atrás da interface `BillingStore` (2026-12-01: o plugin `in_app_purchase` fala com o Google Play e com a App Store). Sem servidor, a compra não é conferida fora do celular. RevenueCat descartado por ora: reavaliar na fase 3, com a assinatura do Plano Família e o servidor. Passo a passo: [configurar-compras.md](configurar-compras.md) |
 | Anúncios | Google Mobile Ads (AdMob) + UMP | Intersticiais nos momentos da seção 3.7, nunca durante a compra |
 | Sincronização (fase 3) | Firebase ou Supabase com autenticação anônima | A decidir na fase 3 |
 | Crashes | Firebase Crashlytics + Play Console Android Vitals | Detalhes na seção 4.5 |
@@ -381,7 +391,7 @@ shopping-list/
 
 **Ícones próprios de Limpeza, Higiene e farmácia e Outros (2026-11-22, #129):** 9 ícones em `catalog/own-icons/`, no mesmo estilo e sem marca, os últimos da fila de prioridade 1: frasco de álcool, palha de aço, pano de prato dobrado, caixa de papel-alumínio com o rolo, pilha de guardanapos, dentadura, frasco de fitas de glicemia, frasco âmbar de remédio e botijão de gás. Cobrem 21 produtos, 12 como aproximado: álcool em gel usa o frasco de álcool; pano de chão, pano multiuso e flanela, o pano de prato; filme plástico e papel-manteiga, o papel-alumínio; lenço de papel, o guardanapo; soro fisiológico, água oxigenada, antisséptico e soro de reidratação, o frasco de remédio (o xarope é o fiel). Fixador e limpador de dentadura usam a própria dentadura, como aproximado. Com esta leva, a prioridade 1 da fila acaba.
 
-**Cobertura real do catálogo v1 (2026-11-22, #23)**, página [prototipos/icones.html](prototipos/icones.html), agora gerada por `./gradlew :shared:generateIconsPage` a partir de `catalog/`:
+**Cobertura real do catálogo v1 (2026-11-22, #23)**, página [prototipos/icones.html](prototipos/icones.html), agora gerada por `dart tool/generate_icons_page.dart` a partir de `catalog/`:
 - **662 produtos ativos:** **184 com ícone fiel** (28%; 141 Fluent e 43 próprios), **239 aproximados** (36%; 213 Fluent e 26 próprios) e **239 sem ícone** (36%), que usam o ícone da seção.
 - As lacunas se concentram na Mercearia (57: temperos, molhos, misturas e salgadinhos), no Hortifrúti (53, quase só frutas e legumes regionais), em Higiene e farmácia (29) e na Limpeza (26: panos, rodo e utensílios). Padaria, Açougue e Bebidas têm poucas.
 - **Fila do complemento próprio:** [`catalog/own-icons-queue.csv`](../catalog/own-icons-queue.csv). Cada linha é um desenho, que pode cobrir vários produtos (ex.: um pote de tempero serve para pimenta-do-reino, colorau, cominho e outros cinco). Os 239 produtos sem ícone viram **141 desenhos**:
@@ -435,18 +445,18 @@ shopping-list/
 
 | Tipo | Ferramenta | O que cobre |
 |---|---|---|
-| Unitários | `kotlin.test` + Turbine | Normalização, busca, previsão, regras da lista |
-| Interface | Compose UI Test | Fluxos: adicionar, riscar, Terminei, jogar fora, voltar |
-| Screenshots | Roborazzi | Cada tela com fonte do sistema em 100%, 150% e 200%, claro e escuro |
-| Acessibilidade | Checks próprios no Compose UI Test (`AccessibilityChecks`; o Accessibility Test Framework não roda no Robolectric) e `ContrastTest` | Área de toque, contraste, rótulos para TalkBack, texto cortado (#71) |
-| Estilo/estática | ktlint + detekt | Formatação (estilo `intellij_idea`, regras de Compose) e análise estática, sem baseline; `./gradlew lint`. detekt 2.0 (alpha), o único compatível com Kotlin 2.4 (2026-11-11) |
-| CI | GitHub Actions | Build, testes e lint a cada push |
+| Unitários | `flutter_test` | Normalização, busca, previsão, regras da lista e dados (SQLite em memória) |
+| Interface | `flutter_test` (widget tests) | Fluxos: adicionar, riscar, Terminei, jogar fora, voltar |
+| Screenshots | Golden tests (`matchesGoldenFile`) | Cada tela com fonte do sistema em 100%, 150% e 200%, claro e escuro; referências em `test/ui/goldens/`. Gravar: `flutter test --update-goldens test/ui` |
+| Acessibilidade | Área de toque mínima, contraste, escala de fonte até 200% e estado nunca só por cor | Sem leitor de tela (2026-12-01) |
+| Estilo/estática | `flutter analyze` (`flutter_lints` + regras extras em `analysis_options.yaml`) | Sem baseline: aviso se corrige no código |
+| CI | GitHub Actions | Catálogo em dia, análise, testes e build a cada push |
 
 ### 4.7 Plataforma
 
 - **minSdk 26 (Android 8.0):** cobre a grande maioria dos aparelhos em uso, inclusive celulares mais antigos comuns nesse público.
 - **targetSdk:** sempre a versão mais recente exigida pela Play Store.
-- **iOS (fase 5):** a lógica vem do `shared`. A interface será decidida na época entre **SwiftUI nativo** (melhor qualidade e acessibilidade no iPhone) e **Compose Multiplatform** (reaproveita a UI do Android). Recomendação atual: SwiftUI.
+- **iOS (2026-12-01):** o mesmo código do Android; iOS 17 ou mais novo (bundle id `br.com.mentealerta.listadecompras`). Falta o que é só do iPhone: receber lista pelo "Compartilhar" do WhatsApp (precisa de uma extensão de compartilhamento) e a conta da App Store para testar a compra.
 
 ### 4.8 Identidade visual
 

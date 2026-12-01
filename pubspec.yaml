@@ -1,0 +1,82 @@
+name: lista_de_compras
+description: "Lista de compras para pessoas 60+, da família Mente Alerta"
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  flutter_riverpod: ^3.5.0
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  shared_preferences: ^2.5.6
+  flutter_svg: ^2.5.1
+  speech_to_text: ^7.5.0
+  in_app_purchase: ^3.3.1
+  google_mobile_ads: ^9.2.0
+  share_plus: ^13.3.1
+  wakelock_plus: ^1.8.2
+  receive_sharing_intent: ^1.9.0
+  intl: ^0.20.3
+  uuid: ^4.6.0
+  equatable: ^3.0.0
+  rxdart: ^0.28.0
+  flutter_native_splash: ^2.4.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.35.3
+  build_runner: ^2.17.1
+  flutter_launcher_icons: ^0.14.4
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/icons/
+    - assets/images/
+    - catalog/fluent-svg/
+    - catalog/own-icons/
+
+  fonts:
+    - family: Bangers
+      fonts:
+        - asset: assets/fonts/Bangers-Regular.ttf
+    - family: LexendDeca
+      fonts:
+        - asset: assets/fonts/LexendDeca-Bold.ttf
+          weight: 700
+
+# Ícone do app: a arte da família Mente Alerta sobre o azul-petróleo da borda (plano §4.8, #10).
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/images/icon_1024.png
+  remove_alpha_ios: true
+  min_sdk_android: 26
+  adaptive_icon_background: "#02979F"
+  adaptive_icon_foreground: assets/images/ic_launcher_foreground.png
+
+# Tela de abertura (#74): o ícone do app no círculo azul-petróleo, sobre o fundo do app (creme ou escuro).
+flutter_native_splash:
+  color: "#F4E7C2"
+  color_dark: "#14120F"
+  image: assets/images/ic_launcher_foreground.png
+  android_12:
+    color: "#F4E7C2"
+    color_dark: "#14120F"
+    image: assets/images/ic_launcher_foreground.png
+    icon_background_color: "#02979F"
+    icon_background_color_dark: "#02979F"

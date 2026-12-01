@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nome do app na tela do celular e na tela de compartilhar -->
+    <string name="app_name">Lista de Compras</string>
+</resources>

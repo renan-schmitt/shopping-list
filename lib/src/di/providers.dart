@@ -1,0 +1,325 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lista_de_compras/src/ads/ads.dart';
+import 'package:lista_de_compras/src/catalog/catalog_index.dart';
+import 'package:lista_de_compras/src/catalog/catalog_repository.dart';
+import 'package:lista_de_compras/src/core/clock.dart';
+import 'package:lista_de_compras/src/data/database/app_database.dart';
+import 'package:lista_de_compras/src/data/drift_learned_repositories.dart';
+import 'package:lista_de_compras/src/data/drift_purchase_history_repository.dart';
+import 'package:lista_de_compras/src/data/drift_shopping_list_repository.dart';
+import 'package:lista_de_compras/src/data/preferences/preferences_stores.dart';
+import 'package:lista_de_compras/src/data/store_premium_repository.dart';
+import 'package:lista_de_compras/src/domain/add_items.dart';
+import 'package:lista_de_compras/src/domain/ads_use_cases.dart';
+import 'package:lista_de_compras/src/domain/calendar.dart';
+import 'package:lista_de_compras/src/domain/find_same_item.dart';
+import 'package:lista_de_compras/src/domain/learn_preferred_term.dart';
+import 'package:lista_de_compras/src/domain/list_actions.dart';
+import 'package:lista_de_compras/src/domain/observe_products.dart';
+import 'package:lista_de_compras/src/domain/parse_speech.dart';
+import 'package:lista_de_compras/src/domain/remember_section.dart';
+import 'package:lista_de_compras/src/domain/rename_item.dart';
+import 'package:lista_de_compras/src/domain/repositories.dart';
+import 'package:lista_de_compras/src/domain/search_products.dart';
+import 'package:lista_de_compras/src/domain/suggestions.dart';
+import 'package:lista_de_compras/src/domain/undo.dart';
+import 'package:lista_de_compras/src/normalization/item_text_parser.dart';
+import 'package:lista_de_compras/src/premium/billing_store.dart';
+import 'package:lista_de_compras/src/premium/premium_repository.dart';
+import 'package:lista_de_compras/src/voice/voice.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+// Dependências do app (plano §4.2): repositórios como provedores que vivem o app todo, casos de uso
+// montados a cada leitura. As integrações do celular (loja, anúncio, voz) e as preferências são
+// trocadas na abertura do app (main.dart) e nos testes.
+
+/// Preferências simples, carregadas antes de o app abrir.
+final appPreferencesProvider = Provider<SharedPreferencesWithCache>(
+  (ref) => throw UnimplementedError(
+    'appPreferencesProvider precisa ser trocado na abertura do app',
+  ),
+);
+
+/// A loja do celular (Google Play ou App Store).
+final billingStoreProvider = Provider<BillingStore>(
+  (ref) => throw UnimplementedError(
+    'billingStoreProvider precisa ser trocado na abertura do app',
+  ),
+);
+
+/// O anúncio de tela cheia da plataforma.
+final interstitialAdsProvider = Provider<InterstitialAds>(
+  (ref) => throw UnimplementedError(
+    'interstitialAdsProvider precisa ser trocado na abertura do app',
+  ),
+);
+
+/// O reconhecedor de voz da plataforma.
+final voiceRecognizerProvider = Provider<VoiceRecognizer>(
+  (ref) => throw UnimplementedError(
+    'voiceRecognizerProvider precisa ser trocado na abertura do app',
+  ),
+);
+
+final clockProvider = Provider<Clock>((ref) => const SystemClock());
+
+final dayZoneProvider = Provider<DayZone>((ref) => const SystemDayZone());
+
+final adDaysProvider = Provider<AdDays>(
+  (ref) => CalendarAdDays(ref.watch(dayZoneProvider)),
+);
+
+final appDatabaseProvider = Provider<AppDatabase>((ref) {
+  final database = AppDatabase();
+  ref.onDispose(database.close);
+  return database;
+});
+
+final catalogRepositoryProvider = Provider<CatalogRepository>(
+  (ref) => CatalogRepository(),
+);
+
+final catalogIndexProvider = Provider<CatalogIndex>(
+  (ref) => ref.watch(catalogRepositoryProvider).index(),
+);
+
+final shoppingListRepositoryProvider = Provider<ShoppingListRepository>(
+  (ref) => DriftShoppingListRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(catalogIndexProvider),
+    ref.watch(clockProvider),
+  ),
+);
+
+final purchaseHistoryRepositoryProvider = Provider<PurchaseHistoryRepository>(
+  (ref) => DriftPurchaseHistoryRepository(ref.watch(appDatabaseProvider)),
+);
+
+final preferredTermRepositoryProvider = Provider<PreferredTermRepository>(
+  (ref) => DriftPreferredTermRepository(ref.watch(appDatabaseProvider)),
+);
+
+final sectionChoiceRepositoryProvider = Provider<SectionChoiceRepository>(
+  (ref) => DriftSectionChoiceRepository(ref.watch(appDatabaseProvider)),
+);
+
+final suggestionDismissalRepositoryProvider =
+    Provider<SuggestionDismissalRepository>(
+      (ref) =>
+          DriftSuggestionDismissalRepository(ref.watch(appDatabaseProvider)),
+    );
+
+final undoStackProvider = Provider<UndoStack>((ref) => UndoStack());
+
+final voicePreferencesProvider = Provider<VoicePreferences>(
+  (ref) => SharedVoicePreferences(ref.watch(appPreferencesProvider)),
+);
+
+final adPreferencesProvider = Provider<AdPreferences>(
+  (ref) => SharedAdPreferences(ref.watch(appPreferencesProvider)),
+);
+
+final itemTextParserProvider = Provider<ItemTextParser>(
+  (ref) => ItemTextParser(ref.watch(catalogIndexProvider)),
+);
+
+/// Escopo próprio do provedor: a versão completa vale enquanto o app estiver aberto.
+final premiumRepositoryProvider = Provider<PremiumRepository>(
+  (ref) => StorePremiumRepository(
+    ref.watch(billingStoreProvider),
+    ref.watch(appPreferencesProvider),
+  ),
+);
+
+// Casos de uso
+
+final observeListUseCaseProvider = Provider(
+  (ref) => ObserveListUseCase(ref.watch(shoppingListRepositoryProvider)),
+);
+
+final observeFeaturesUseCaseProvider = Provider(
+  (ref) => ObserveFeaturesUseCase(ref.watch(premiumRepositoryProvider)),
+);
+
+final observePremiumUseCaseProvider = Provider(
+  (ref) => ObservePremiumUseCase(ref.watch(premiumRepositoryProvider)),
+);
+
+final observePurchaseHistoryUseCaseProvider = Provider(
+  (ref) => ObservePurchaseHistoryUseCase(
+    ref.watch(purchaseHistoryRepositoryProvider),
+    ref.watch(observeFeaturesUseCaseProvider),
+    ref.watch(clockProvider),
+    ref.watch(dayZoneProvider),
+  ),
+);
+
+final observeOverdueProductsUseCaseProvider = Provider(
+  (ref) => ObserveOverdueProductsUseCase(
+    ref.watch(purchaseHistoryRepositoryProvider),
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(suggestionDismissalRepositoryProvider),
+    ref.watch(catalogIndexProvider),
+    ref.watch(clockProvider),
+    ref.watch(dayZoneProvider),
+  ),
+);
+
+final observeUsualProductsUseCaseProvider = Provider(
+  (ref) => ObserveUsualProductsUseCase(
+    ref.watch(purchaseHistoryRepositoryProvider),
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(preferredTermRepositoryProvider),
+    ref.watch(catalogIndexProvider),
+    ref.watch(clockProvider),
+    ref.watch(dayZoneProvider),
+  ),
+);
+
+final rememberSectionUseCaseProvider = Provider(
+  (ref) => RememberSectionUseCase(
+    ref.watch(catalogIndexProvider),
+    ref.watch(sectionChoiceRepositoryProvider),
+  ),
+);
+
+final learnPreferredTermUseCaseProvider = Provider(
+  (ref) => LearnPreferredTermUseCase(
+    ref.watch(catalogIndexProvider),
+    ref.watch(preferredTermRepositoryProvider),
+  ),
+);
+
+final acceptSuggestionUseCaseProvider = Provider(
+  (ref) => AcceptSuggestionUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(rememberSectionUseCaseProvider),
+    ref.watch(catalogIndexProvider),
+  ),
+);
+
+final addPurchasedItemUseCaseProvider = Provider(
+  (ref) => AddPurchasedItemUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(observeListUseCaseProvider),
+    ref.watch(rememberSectionUseCaseProvider),
+    ref.watch(catalogIndexProvider),
+  ),
+);
+
+final dismissSuggestionUseCaseProvider = Provider(
+  (ref) => DismissSuggestionUseCase(
+    ref.watch(suggestionDismissalRepositoryProvider),
+    ref.watch(clockProvider),
+  ),
+);
+
+final addItemsUseCaseProvider = Provider(
+  (ref) => AddItemsUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(learnPreferredTermUseCaseProvider),
+    ref.watch(rememberSectionUseCaseProvider),
+  ),
+);
+
+final findSameItemUseCaseProvider = Provider(
+  (ref) => FindSameItemUseCase(ref.watch(shoppingListRepositoryProvider)),
+);
+
+final searchProductsUseCaseProvider = Provider(
+  (ref) => SearchProductsUseCase(
+    ref.watch(catalogIndexProvider),
+    ref.watch(itemTextParserProvider),
+    ref.watch(preferredTermRepositoryProvider),
+  ),
+);
+
+final parseSpeechUseCaseProvider = Provider(
+  (ref) => ParseSpeechUseCase(ref.watch(itemTextParserProvider)),
+);
+
+final parsePastedListUseCaseProvider = Provider(
+  (ref) => ParsePastedListUseCase(
+    ref.watch(itemTextParserProvider),
+    ref.watch(catalogIndexProvider),
+  ),
+);
+
+final setItemCheckedUseCaseProvider = Provider(
+  (ref) => SetItemCheckedUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(undoStackProvider),
+  ),
+);
+
+final editItemUseCaseProvider = Provider(
+  (ref) => EditItemUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(undoStackProvider),
+    ref.watch(learnPreferredTermUseCaseProvider),
+    ref.watch(rememberSectionUseCaseProvider),
+  ),
+);
+
+final renameItemUseCaseProvider = Provider(
+  (ref) => RenameItemUseCase(ref.watch(itemTextParserProvider)),
+);
+
+final removeItemUseCaseProvider = Provider(
+  (ref) => RemoveItemUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(undoStackProvider),
+  ),
+);
+
+final clearListUseCaseProvider = Provider(
+  (ref) => ClearListUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(undoStackProvider),
+  ),
+);
+
+final finishShoppingUseCaseProvider = Provider(
+  (ref) => FinishShoppingUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(undoStackProvider),
+  ),
+);
+
+final undoLastActionUseCaseProvider = Provider(
+  (ref) => UndoLastActionUseCase(
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(undoStackProvider),
+  ),
+);
+
+final getPremiumPriceUseCaseProvider = Provider(
+  (ref) => GetPremiumPriceUseCase(ref.watch(premiumRepositoryProvider)),
+);
+
+final buyPremiumUseCaseProvider = Provider(
+  (ref) => BuyPremiumUseCase(ref.watch(premiumRepositoryProvider)),
+);
+
+final restorePremiumUseCaseProvider = Provider(
+  (ref) => RestorePremiumUseCase(ref.watch(premiumRepositoryProvider)),
+);
+
+final adsUseCasesProvider = Provider(
+  (ref) => AdsUseCases(
+    ref.watch(adPreferencesProvider),
+    ref.watch(observeFeaturesUseCaseProvider),
+    ref.watch(shoppingListRepositoryProvider),
+    ref.watch(interstitialAdsProvider),
+    ref.watch(clockProvider),
+    ref.watch(adDaysProvider),
+  ),
+);
+
+final observePersonalizedAdsUseCaseProvider = Provider(
+  (ref) => ObservePersonalizedAdsUseCase(ref.watch(adPreferencesProvider)),
+);
+
+final setPersonalizedAdsUseCaseProvider = Provider(
+  (ref) => SetPersonalizedAdsUseCase(ref.watch(adPreferencesProvider)),
+);

@@ -1,0 +1,462 @@
+{
+  "@@locale": "pt",
+  "appName": "Lista de Compras",
+  "backToList": "Voltar",
+  "undo": "Desfazer",
+  "noticeDismiss": "Certo",
+  "listTitle": "Lista de Compras",
+  "appFamilyName": "Mente Alerta",
+  "listEmpty": "Toque em <b>Adicionar</b> para começar sua lista.",
+  "listBoughtSection": "Já peguei",
+  "listAdd": "Adicionar",
+  "listFinish": "Terminei",
+  "listRemaining": "{count, plural, one{Falta {count}} other{Faltam {count}}}",
+  "@listRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listNothingRemaining": "Não falta nada",
+  "listFinishedBought": "{count, plural, one{Pronto! {count} produto comprado.} other{Pronto! {count} produtos comprados.}}",
+  "@listFinishedBought": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listFinishedRemaining": "{count, plural, one{Ficou {count} na lista para a próxima vez.} other{Ficaram {count} na lista para a próxima vez.}}",
+  "@listFinishedRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listFinished": "{bought} {remaining}",
+  "@listFinished": {
+    "placeholders": {
+      "bought": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "listChange": "Alterar a lista",
+  "listHistory": "O que já comprei",
+  "listFullVersion": "Versão completa",
+  "listSettings": "Ajustes",
+  "weekNotice": "A partir de amanhã, o app continua de graça, com alguns anúncios. Se preferir sem anúncios, tem a versão completa.",
+  "weekNoticeFullVersion": "Conhecer a versão completa",
+  "suggestionQuestion": "{days, plural, one{Faz {days} dia que você comprou {name}. Está faltando?} other{Faz {days} dias que você comprou {name}. Está faltando?}}",
+  "@suggestionQuestion": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestionAccept": "Sim, pôr na lista",
+  "suggestionDismiss": "Não",
+  "listShare": "Enviar",
+  "shareListTitle": "*Lista de compras*",
+  "shareListSection": "*{name}*",
+  "@shareListSection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareListItem": "- {name}",
+  "@shareListItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareListItemWithQuantity": "- {name} ({quantity})",
+  "@shareListItemWithQuantity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "listChangeHint": "Toque no produto que quer mudar.",
+  "listClear": "Jogar a lista fora",
+  "listClearQuestion": "Jogar a lista fora?",
+  "listClearCount": "{count, plural, one{O produto será tirado.} other{Os {count} produtos serão tirados.}}",
+  "@listClearCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listClearYes": "Sim, jogar fora",
+  "listClearNo": "Não",
+  "listCleared": "A lista foi jogada fora.",
+  "listItemRemoved": "{name} saiu da lista.",
+  "@listItemRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listItemNameWithDetail": "{name} {detail}",
+  "@listItemNameWithDetail": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "addSearchLabel": "Digite ou fale o que quer comprar.",
+  "addFound": "Adicionar na lista de compras",
+  "addAddedTitle": "Adicionados",
+  "addUsualTitle": "Você costuma comprar",
+  "addNothingFound": "Não achei esse produto. Pode pôr assim mesmo:",
+  "addUnknown": "Pôr “{text}” na lista",
+  "@addUnknown": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdded": "Adicionado: {name}.",
+  "@addAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAlreadyThere": "{name} já está na lista. Quer mais um?",
+  "@addAlreadyThere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addMoreOne": "Sim, mais um",
+  "addKeepAsIs": "Não",
+  "addAddedAgain": "Adicionado de novo: {name}.",
+  "@addAddedAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addSpeak": "Falar",
+  "addSpeakHint": "Segure para falar.",
+  "addVoiceNotice": "Para você falar os produtos, o app precisa usar o microfone. Para entender o que você fala, o celular pode enviar o som ao Google.",
+  "addVoiceNoticeYes": "Usar o microfone",
+  "addVoiceNoticeNo": "Escrever",
+  "addVoiceListening": "Estou ouvindo. Pode falar.",
+  "addVoiceDone": "Terminei",
+  "addVoiceNotUnderstood": "Não entendi. Pode falar de novo?",
+  "addVoiceNoInternet": "Sem internet, não consigo ouvir agora. Você pode escrever.",
+  "addVoiceNoMicrophone": "Sem o microfone, não consigo ouvir. Você pode escrever.",
+  "addVoiceHold": "Segure o botão enquanto fala.",
+  "addVoiceDownloading": "Estou baixando a voz para ouvir sem internet. Você pode escrever enquanto isso.",
+  "addVoiceUnavailable": "Não deu certo ouvir agora. Você pode escrever.",
+  "addAlreadyOnList": "{name} já estava na lista.",
+  "@addAlreadyOnList": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAlreadyOnListMany": "{count, plural, one{{count} produto já estava na lista.} other{{count} produtos já estavam na lista.}}",
+  "@addAlreadyOnListMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addAddedMany": "{count, plural, one{Adicionado: {count} produto.} other{Adicionados: {count} produtos.}}",
+  "@addAddedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addPasteHint": "Copiou uma lista no WhatsApp?",
+  "addPaste": "Colar a lista",
+  "addPasteNothing": "Não achei produtos no texto copiado.",
+  "addSharedNothing": "Não achei produtos na mensagem.",
+  "reviewTitle": "Lista recebida",
+  "reviewHint": "Toque no produto para mudar. Toque na lixeira para tirar o que não quer.",
+  "reviewAlreadyOnList": "{name} já está na lista.",
+  "@reviewAlreadyOnList": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewAlreadyOnListMany": "{count, plural, one{{count} produto já está na lista.} other{{count} produtos já estão na lista.}}",
+  "@reviewAlreadyOnListMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewConfirm": "{count, plural, one{Pôr {count} produto na lista} other{Pôr {count} produtos na lista}}",
+  "@reviewConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewDismiss": "Deixa pra lá",
+  "reviewEditBack": "Voltar para a lista recebida",
+  "editNameLabel": "Nome",
+  "editQuantityLabel": "Quantidade",
+  "editLess": "Menos",
+  "editMore": "Mais",
+  "editDetailLabel": "Detalhe",
+  "editDetailHint": "Ex.: desnatado, da marca X",
+  "editRemove": "Tirar da lista",
+  "editSectionLabel": "Seção",
+  "editSectionChange": "Mudar de seção",
+  "editSectionTitle": "Em qual seção fica?",
+  "editSectionCurrent": "Está aqui",
+  "editSectionBack": "Voltar para o produto",
+  "quantityHalf": "½",
+  "quantityUnit": "{count, plural, one{{number}} other{{number}}}",
+  "@quantityUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityKilogram": "{count, plural, one{{number} kg} other{{number} kg}}",
+  "@quantityKilogram": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityGram": "{count, plural, one{{number} g} other{{number} g}}",
+  "@quantityGram": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityLiter": "{count, plural, one{{number} litro} other{{number} litros}}",
+  "@quantityLiter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityDozen": "{count, plural, one{{number} dúzia} other{{number} dúzias}}",
+  "@quantityDozen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityOneHalfDozen": "meia dúzia",
+  "quantityHalfDozen": "{count, plural, one{{number} meia dúzia} other{{number} meias dúzias}}",
+  "@quantityHalfDozen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityPackage": "{count, plural, one{{number} pacote} other{{number} pacotes}}",
+  "@quantityPackage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityBox": "{count, plural, one{{number} caixa} other{{number} caixas}}",
+  "@quantityBox": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityCan": "{count, plural, one{{number} lata} other{{number} latas}}",
+  "@quantityCan": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityBottle": "{count, plural, one{{number} garrafa} other{{number} garrafas}}",
+  "@quantityBottle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityBunch": "{count, plural, one{{number} maço} other{{number} maços}}",
+  "@quantityBunch": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityTray": "{count, plural, one{{number} bandeja} other{{number} bandejas}}",
+  "@quantityTray": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quantityJar": "{count, plural, one{{number} pote} other{{number} potes}}",
+  "@quantityJar": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "historyTitle": "O que já comprei",
+  "historyToday": "Hoje",
+  "historyYesterday": "Ontem",
+  "historyDaysAgo": "{count, plural, one{Há {count} dia} other{Há {count} dias}}",
+  "@historyDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyProductCount": "{count, plural, one{{count} produto} other{{count} produtos}}",
+  "@historyProductCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyPurchaseTitle": "{days}, {products}",
+  "@historyPurchaseTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "products": {
+        "type": "String"
+      }
+    }
+  },
+  "historyEmpty": "Aqui aparecem as compras de quando você toca em <b>Terminei</b>.",
+  "historyOlderNote": "As compras de mais de 30 dias continuam guardadas. Com a versão completa, você vê todas.",
+  "historyFullVersion": "Conhecer a versão completa",
+  "historyAdd": "Adicionar",
+  "historyOnList": "Na lista",
+  "fullVersionTitle": "Versão completa",
+  "fullVersionIntro": "Pague uma vez e use para sempre.",
+  "fullVersionPrice": "Por {price}, uma vez só.",
+  "@fullVersionPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fullVersionIncludes": "O que vem",
+  "fullVersionFeatureNoAds": "Sem anúncios",
+  "fullVersionFeatureFullHistory": "Guardar todas as minhas listas de compras",
+  "fullVersionFeatureReminders": "Lembretes fora do app",
+  "fullVersionFeatureUsualItems": "Minhas compras de sempre",
+  "fullVersionFeatureShortcut": "Atalho na tela do celular",
+  "fullVersionFeatureSectionOrder": "As seções na ordem do seu mercado",
+  "fullVersionFeatureThemes": "Cores e estilos de papel",
+  "fullVersionFeatureSpending": "Quanto gastei",
+  "fullVersionFeatureMore": "E o que entrar depois",
+  "fullVersionFreeNote": "Fazer a lista e usar no mercado continua de graça.",
+  "fullVersionBuy": "Comprar a versão completa",
+  "fullVersionRestore": "Já comprei",
+  "fullVersionThanks": "Você tem a versão completa. Obrigado!",
+  "fullVersionPending": "Quando o pagamento for confirmado, a versão completa é liberada sozinha.",
+  "fullVersionUnavailable": "Não consegui falar com a loja. Confira a internet e tente de novo.",
+  "fullVersionFailed": "Não deu certo. Tente de novo mais tarde.",
+  "fullVersionNothingToRestore": "Não achei a compra nesta conta do Google.",
+  "settingsTitle": "Ajustes",
+  "settingsPersonalizedAds": "Anúncios do meu interesse",
+  "settingsPersonalizedAdsOff": "Desligada, os anúncios continuam, mas não são escolhidos para você.",
+  "settingsPersonalizedAdsPrivacy": "Sua lista nunca vai para os anúncios."
+}

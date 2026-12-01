@@ -84,22 +84,22 @@ Regras:
 
 ## Geração do catálogo embarcado
 
-O build transforma estes CSV em código Kotlin (`EmbeddedCatalog`, no pacote `catalog` do `shared`) e valida todas as regras acima. Só entram no app as seções, os produtos `active` e os termos que entram pela tabela acima; os `retired` ficam só como `id` reservado e `replaced_by`.
+A ferramenta em `tool/` transforma estes CSV em código Dart (`embeddedCatalog`, em `lib/src/catalog/embedded_catalog.g.dart`) e valida todas as regras acima. Só entram no app as seções, os produtos `active` e os termos que entram pela tabela acima; os `retired` ficam só como `id` reservado e `replaced_by`.
 
-- Gerar e validar: `./gradlew :shared:generateCatalog` (também roda em toda compilação do `shared` e no `check`)
-- Código gerado em `shared/build/generated/catalog/`, fora do git: a mesma planilha gera sempre o mesmo arquivo
-- Se houver erro, o build falha e lista cada um com arquivo, linha e motivo
-- O script fica em `build-logic/` (plugin `listadecompras.catalog`), com testes em `build-logic/src/test/`
+- Gerar e validar: `dart tool/generate_catalog.dart` (com `--check`, só confere se o arquivo gerado está em dia; o teste `test/catalog/embedded_catalog_test.dart` e a CI fazem isso). Use `dart tool/...` e não `dart run tool/...`: o `dart run` num projeto com bibliotecas nativas espera a compilação delas.
+- O código gerado vai para o git: a mesma planilha gera sempre o mesmo arquivo. Mexeu na planilha? Rode o gerador e comite os dois.
+- Se houver erro, o comando falha e lista cada um com arquivo, linha e motivo
+- O código fica em `tool/catalog/` (validador, gerador, leitor de CSV)
 
 ### Ícones
 
-- `fluent-svg/`: SVG da variação Color dos ícones do [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licença MIT, em [`docs/licencas/MIT-FluentEmoji.txt`](../docs/licencas/MIT-FluentEmoji.txt)) usados pelas seções e pelos produtos `active`. Ficam no git: o build não depende da internet, e os mesmos SVG servem para o iPhone.
+- `fluent-svg/`: SVG da variação Color dos ícones do [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licença MIT, em [`docs/licencas/MIT-FluentEmoji.txt`](../docs/licencas/MIT-FluentEmoji.txt)) usados pelas seções e pelos produtos `active`. Ficam no git: o build não depende da internet.
 - `fluent-icons.txt`: todas as pastas do Fluent com SVG Color, para conferir nomes sem internet.
 - `own-icons/`: SVG do complemento próprio; `own:<id>` exige o arquivo `own-icons/<id>.svg` (ver [`own-icons/README.md`](own-icons/README.md)).
-- Usou um ícone Fluent novo na planilha? Rode `./gradlew :shared:downloadFluentIcons`. A tarefa baixa os SVG que faltam, apaga os que ninguém usa e regrava `fluent-icons.txt`, sempre do mesmo commit do Fluent (`FLUENT_COMMIT`, em `build-logic/.../catalog/FluentIcons.kt`). Ícone com tom de pele usa o tom padrão. Sem isso, o build falha dizendo qual SVG falta.
-- No build do app, cada SVG vira um VectorDrawable (`catalog_fluent_red_apple`, `catalog_own_<id>`), gerado em `androidApp/build/generated/`, fora do git. Os filtros do Fluent (desfoque e sombra) não existem no VectorDrawable e são descartados; a diferença no ícone é mínima.
-- No app, `CatalogProduct.iconRes(section)` devolve o ícone do produto ou, sem ícone próprio, o da seção.
-- Para conferir todos os ícones convertidos: screenshot `androidApp/src/test/screenshots/catalog_icons.png`.
+- Usou um ícone Fluent novo na planilha? Rode `dart tool/download_fluent_icons.dart`. O comando baixa os SVG que faltam, apaga os que ninguém usa e regrava `fluent-icons.txt`, sempre do mesmo commit do Fluent (`fluentCommit`, em `tool/catalog/fluent_icons.dart`). Ícone com tom de pele usa o tom padrão. Sem isso, a validação falha dizendo qual SVG falta.
+- No app, os SVG de `catalog/fluent-svg/` e `catalog/own-icons/` são assets do Flutter, desenhados pelo `flutter_svg` (`CatalogIconImage`). Os filtros do Fluent (desfoque e sombra) não são desenhados; a diferença no ícone é mínima.
+- No app, `CatalogIndex.icon(productId, sectionId)` devolve o ícone do produto ou, sem ícone próprio, o da seção.
+- Para conferir todos os ícones: página [`docs/prototipos/icones.html`](../docs/prototipos/icones.html).
 
 ### `own-icons-queue.csv` — fila do complemento próprio
 
@@ -117,4 +117,4 @@ Regras:
 
 - Um produto aparece em no máximo um desenho e não pode ter ícone fiel.
 - Desenho pronto sai da fila: ao criar `own-icons/<id>.svg` e ligar os produtos na planilha, apague a linha.
-- `./gradlew :shared:generateIconsPage` confere a fila e regrava a página [`docs/prototipos/icones.html`](../docs/prototipos/icones.html) com a cobertura de ícones. Roda à mão, depois de mexer em ícones ou na fila; a página não se edita à mão.
+- `dart tool/generate_icons_page.dart` confere a fila e regrava a página [`docs/prototipos/icones.html`](../docs/prototipos/icones.html) com a cobertura de ícones. Roda à mão, depois de mexer em ícones ou na fila; a página não se edita à mão.

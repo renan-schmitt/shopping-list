@@ -1,4 +1,4 @@
-# CI: build completo (Android, iOS e testes), screenshots Roborazzi e lint a cada push.
+# CI: catálogo em dia, análise, testes (com os screenshots) e build do Android a cada push.
 name: CI
 
 on:
@@ -14,8 +14,8 @@ permissions:
 
 jobs:
   build:
-    # macOS: o build compila os alvos iOS do shared, e as referências do
-    # Roborazzi foram gravadas num Mac (Apple Silicon), igual a este runner.
+    # macOS: os screenshots de referência (golden) foram gravados num Mac (Apple Silicon), igual a
+    # este runner.
     runs-on: macos-latest
     timeout-minutes: 60
 
@@ -29,23 +29,32 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Configurar o Gradle (cache e validação do wrapper)
-        uses: gradle/actions/setup-gradle@v5
+      - name: Instalar o Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
 
-      # build = compilação, testes (shared, androidApp, build-logic), catálogo e lint.
-      # O verifyRoborazziDebug compara os screenshots com as referências do git.
-      - name: Build, testes, screenshots e lint
-        run: ./gradlew build :androidApp:verifyRoborazziDebug --continue
+      - name: Baixar as dependências
+        run: flutter pub get
 
-      - name: Guardar relatórios em caso de falha
+      - name: Conferir o catálogo embarcado
+        run: dart tool/generate_catalog.dart --check
+
+      - name: Analisar o código
+        run: flutter analyze
+
+      # Inclui os screenshots (golden tests): comparam com as referências do git.
+      - name: Testes
+        run: flutter test
+
+      - name: Build do Android
+        run: flutter build apk --debug
+
+      - name: Guardar as diferenças de screenshot em caso de falha
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: relatorios
-          path: |
-            **/build/reports/
-            **/build/test-results/
-            androidApp/build/outputs/roborazzi/
-            androidApp/src/test/screenshots/*_compare.png
-            androidApp/src/test/screenshots/*_actual.png
+          path: test/**/failures/
           if-no-files-found: ignore
