@@ -9,24 +9,25 @@ enum Feature {
   fullHistory,
 
   /// Lembretes fora do app: lista grande, produto atrasado.
-  reminders,
+  // reminders,
 
   /// "Os de sempre": pôr os produtos fixos na lista com um toque.
-  usualItems,
+  // usualItems,
 
   /// Atalho na tela do celular (widget).
-  homeScreenShortcut,
+  // homeScreenShortcut,
 
   /// Ordem das seções do meu mercado.
   sectionOrder,
 
+  /// Ainda não implementado
   /// Temas decorativos: cores e estilos de papel. Nunca um tema mais fácil de ler.
-  decorativeThemes,
+  // decorativeThemes,
 
   /// Ainda não implementado
   /// "Quanto gastei" e estatísticas de gastos.
   // spending,
 
   /// Aviso ao chegar perto do mercado (fase 4).
-  nearStoreAlert,
+  // nearStoreAlert,
 }

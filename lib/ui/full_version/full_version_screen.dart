@@ -226,14 +226,14 @@ class _BodyText extends StatelessWidget {
 String? _label(AppStrings strings, Feature feature) => switch (feature) {
   Feature.noAds => strings.fullVersionFeatureNoAds,
   Feature.fullHistory => strings.fullVersionFeatureFullHistory,
-  Feature.reminders => strings.fullVersionFeatureReminders,
-  Feature.usualItems => strings.fullVersionFeatureUsualItems,
-  Feature.homeScreenShortcut => strings.fullVersionFeatureShortcut,
+  // Feature.reminders => strings.fullVersionFeatureReminders,
+  // Feature.usualItems => strings.fullVersionFeatureUsualItems,
+  // Feature.homeScreenShortcut => strings.fullVersionFeatureShortcut,
   Feature.sectionOrder => strings.fullVersionFeatureSectionOrder,
-  Feature.decorativeThemes => strings.fullVersionFeatureThemes,
+  // Feature.decorativeThemes => strings.fullVersionFeatureThemes,
   // Feature.spending => strings.fullVersionFeatureSpending,
   // Fase 4: só entra na tela quando o aviso existir.
-  Feature.nearStoreAlert => null,
+  // Feature.nearStoreAlert => null,
 };
 
 /// O recado do teste: oferece, mostra quantos dias faltam ou diz que acabou.
