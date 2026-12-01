@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -13,7 +14,6 @@ import 'package:lista_de_compras/src/platform/debug_billing_store.dart';
 import 'package:lista_de_compras/src/platform/in_app_billing_store.dart';
 import 'package:lista_de_compras/src/platform/speech_voice_recognizer.dart';
 import 'package:lista_de_compras/src/premium/full_version_trial.dart';
-import 'package:lista_de_compras/ui/list/list_models.dart';
 import 'package:lista_de_compras/ui/list/list_view_model.dart';
 
 /// IDs de teste do Google: anúncios de verdade, sem cobrança nem risco para a conta do AdMob.
@@ -71,12 +71,14 @@ Future<void> main() async {
     ],
   );
   // A abertura fica na tela até a lista carregar, para não aparecer o fundo vazio antes dela (#74).
-  await container
-      .read(listUiStateProvider.future)
-      .timeout(
-        const Duration(seconds: 5),
-        onTimeout: () => const ListLoading(),
-      );
+  // Precisa de um `listen`: com só `read(....future)` e ninguém ouvindo, o Riverpod 3 não entrega o
+  // primeiro valor e a espera ia até o timeout (5 s de abertura no tablet).
+  final loaded = Completer<void>();
+  final subscription = container.listen(listUiStateProvider, (_, next) {
+    if (!next.isLoading && !loaded.isCompleted) loaded.complete();
+  }, fireImmediately: true);
+  await loaded.future.timeout(const Duration(seconds: 5), onTimeout: () {});
+  subscription.close();
   runApp(
     UncontrolledProviderScope(
       container: container,
