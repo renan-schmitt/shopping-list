@@ -422,8 +422,8 @@ shopping-list/
 
 | Camada | Quando | Como | Regras |
 |---|---|---|---|
-| Crashes | MVP | Firebase Crashlytics + Play Console Android Vitals | Sem dados pessoais nos logs |
-| Uso do app | MVP | Firebase Analytics com lista fechada de eventos | Nunca nome de produto; coleta automática de ID de publicidade desligada; opção para desativar nas configurações |
+| Crashes | **Fora da primeira publicação (2026-12-01, #76)**; depois | Firebase Crashlytics + Play Console Android Vitals | Sem dados pessoais nos logs |
+| Uso do app | **Fora da primeira publicação (2026-12-01, #76)**; depois | Firebase Analytics com lista fechada de eventos | Nunca nome de produto; coleta automática de ID de publicidade desligada; opção para desativar nas configurações |
 | Termos desconhecidos | Fase 2 | Envio agregado, sem identificador | Só com consentimento explícito ("Ajudar a melhorar o app"); filtrar termos de saúde (remédios, etc.) |
 | Anúncios (só grátis) | Fase 2 | Google Mobile Ads (AdMob) + UMP | ID de publicidade só para anúncios; personalização desligável nos Ajustes ("Anúncios do meu interesse"); nada da lista vai para o anúncio (seção 3.7). O que entra na política e no formulário: [configurar-anuncios.md](configurar-anuncios.md) (#89) |
 | Conteúdo da lista / histórico | Nunca | — | — |
@@ -437,7 +437,7 @@ shopping-list/
 
 **Obrigações:**
 - Política de privacidade publicada (exigência da Play Store). **Feito em 2026-12-01 (#75):** texto em [politica-de-privacidade.md](politica-de-privacidade.md); página gerada por `dart tool/generate_privacy_page.dart` em `hosting/privacidade/` e publicada no **Firebase Hosting** (projeto `lista-de-compras-mente-alerta`, conta da Josianni; `firebase deploy --only hosting`): https://lista-de-compras-mente-alerta.web.app/privacidade/, como a do Mente Alerta; link no app em **Ajustes** (**Política de privacidade**). Responsável e contato iguais aos do Mente Alerta. Base legal dos anúncios personalizados (legítimo interesse) ainda a validar.
-- Formulário de Segurança dos Dados da Play Store preenchido conforme as camadas acima.
+- Formulário de Segurança dos Dados da Play Store preenchido conforme as camadas acima. **Decidido (2026-12-01, #76):** declara-se só o que o app faz hoje (AdMob, voz e compras da loja; sem Firebase até ele entrar no app) e o cadastro é atualizado quando algo novo for ligado. Respostas campo a campo, textos da ficha e capturas em [ficha-play-store.md](ficha-play-store.md).
 - Informar que o reconhecimento de voz pode enviar áudio ao Google quando o modo offline não estiver disponível (desde 2026-11-22, só quando o app cai no serviço padrão; ver 3.3). É a única exceção à promessa (o app em si nunca envia a lista). O aviso aparece antes do primeiro uso, junto da explicação do microfone (seção 3.3, 2026-11-21, #29).
 - Nomes de produtos podem revelar saúde (dado sensível pela LGPD) — por isso o conteúdo da lista nunca é enviado.
 
@@ -494,7 +494,7 @@ Revisada em 2026-11-24 (#79), à luz do MVP. A tabela diz o que **vai ser** grá
 | Riscar, Terminei, Desfazer | ✅ | ✅ |
 | Alterar a lista: quantidade, detalhe, Tirar da lista, Jogar a lista fora | ✅ | ✅ |
 | Mudar a seção de um produto (o app lembra) | ✅ | ✅ |
-| Letras grandes, alto contraste, TalkBack, tela que não apaga durante a compra | ✅ | ✅ |
+| Letras grandes, alto contraste, tela que não apaga durante a compra | ✅ | ✅ |
 | Modo escuro (segue o celular ou escolhido nos Ajustes) | ✅ | ✅ |
 | Mandar a lista e Colar a lista (WhatsApp), com a conferência "Lista recebida" | ✅ | ✅ |
 | Backup automático (Android Auto Backup) | ✅ | ✅ |

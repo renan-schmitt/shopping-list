@@ -22,12 +22,7 @@ O Android pode guardar uma cópia desses dados no Google Drive da sua conta Goog
 
 ## Falhas e uso do app
 
-Usamos o Firebase, do Google, para saber quando o app trava e quais botões são usados.
-
-- **Falhas:** o relatório traz o modelo do celular, a versão do Android e o ponto do app onde travou. Nunca traz o que está na sua lista.
-- **Uso:** guardamos só uma lista fechada de ações, como "produto adicionado", "produto riscado", "terminei" e "lista enviada". Nunca guardamos nome de produto, e a coleta automática do ID de publicidade fica desligada.
-
-Esses dados não têm o seu nome nem o seu contato.
+O app **não envia** relatórios de falhas nem de uso. Se o celular mandar dados de travamento para a Google Play, é uma escolha dos ajustes do seu celular, e o app não participa.
 
 ## Falar os produtos
 
@@ -59,7 +54,7 @@ A responsável pelo app (controladora, na LGPD) é **Josianni dos Santos Nunes S
 
 ## Seus direitos (LGPD)
 
-Você pode pedir informação, correção ou exclusão dos seus dados. Como o app não guarda dados seus em nenhum servidor nosso, o que existe está no seu celular e você apaga quando quiser. Os dados de falhas, de uso e de anúncios ficam com o Google, que tem a própria [política de privacidade](https://policies.google.com/privacy). Em caso de dúvida, fale conosco.
+Você pode pedir informação, correção ou exclusão dos seus dados. Como o app não guarda dados seus em nenhum servidor nosso, o que existe está no seu celular e você apaga quando quiser. Os dados de anúncios ficam com o Google, que tem a própria [política de privacidade](https://policies.google.com/privacy). Em caso de dúvida, fale conosco.
 
 ## Mudanças
 
