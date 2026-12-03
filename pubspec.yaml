@@ -68,7 +68,7 @@ flutter_launcher_icons:
   image_path: assets/images/icon_1024.png
   remove_alpha_ios: true
   min_sdk_android: 26
-  adaptive_icon_background: "#02979F"
+  adaptive_icon_background: "#0298A1"
   adaptive_icon_foreground: assets/images/ic_launcher_foreground.png
 
 # Tela de abertura (#74): o ícone do app no círculo azul-petróleo, sobre o fundo do app (creme ou escuro).
