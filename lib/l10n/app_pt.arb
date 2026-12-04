@@ -34,6 +34,9 @@
   "listSettings": "Ajustes",
   "weekNotice": "A partir de amanhã, o app continua de graça, com alguns anúncios. Se preferir sem anúncios, tem a versão completa.",
   "weekNoticeFullVersion": "Conhecer a versão completa",
+  "rateAppNotice": "Está gostando do app? Sua avaliação na Play Store ajuda outras pessoas a conhecer o app.",
+  "rateAppNoticeRate": "Avaliar o app",
+  "rateAppNoticeLater": "Agora não",
   "suggestionQuestion": "{days, plural, one{Faz {days} dia que você comprou {name}. Está faltando?} other{Faz {days} dias que você comprou {name}. Está faltando?}}",
   "@suggestionQuestion": {
     "placeholders": {

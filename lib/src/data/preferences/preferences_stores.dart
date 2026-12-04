@@ -1,6 +1,7 @@
 import 'package:lista_de_compras/src/ads/ads.dart';
 import 'package:lista_de_compras/src/appearance/appearance.dart';
 import 'package:lista_de_compras/src/core/mutex.dart';
+import 'package:lista_de_compras/src/rating/rating.dart';
 import 'package:lista_de_compras/src/voice/voice.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -76,6 +77,54 @@ class SharedAdPreferences implements AdPreferences {
     AdMoment.backFromAdd => 'ads_count_back_from_add',
     AdMoment.edit => 'ads_count_edit',
   };
+}
+
+/// [RatingPreferences] nas preferências simples do app (plano §4.3); entram no backup com elas.
+class SharedRatingPreferences implements RatingPreferences {
+  SharedRatingPreferences(this._preferences);
+
+  static const _firstUse = 'rating_first_use';
+  static const _finishedSinceAsked = 'rating_finished_since_asked';
+  static const _lastAskedAt = 'rating_last_asked_at';
+  static const _timesAsked = 'rating_times_asked';
+  static const _rated = 'rating_rated';
+
+  final SharedPreferencesWithCache _preferences;
+  final Mutex _mutex = Mutex();
+
+  @override
+  Future<RatingState> update(RatingState Function(RatingState) transform) =>
+      _mutex.withLock(() async {
+        final updated = transform(_read());
+        await _setInstant(_firstUse, updated.firstUse);
+        await _preferences.setInt(
+          _finishedSinceAsked,
+          updated.finishedSinceAsked,
+        );
+        await _setInstant(_lastAskedAt, updated.lastAskedAt);
+        await _preferences.setInt(_timesAsked, updated.timesAsked);
+        await _preferences.setBool(_rated, updated.rated);
+        return updated;
+      });
+
+  Future<void> _setInstant(String key, DateTime? value) => value == null
+      ? _preferences.remove(key)
+      : _preferences.setInt(key, value.millisecondsSinceEpoch);
+
+  DateTime? _instant(String key) {
+    final millis = _preferences.getInt(key);
+    return millis == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(millis, isUtc: true);
+  }
+
+  RatingState _read() => RatingState(
+    firstUse: _instant(_firstUse),
+    finishedSinceAsked: _preferences.getInt(_finishedSinceAsked) ?? 0,
+    lastAskedAt: _instant(_lastAskedAt),
+    timesAsked: _preferences.getInt(_timesAsked) ?? 0,
+    rated: _preferences.getBool(_rated) ?? false,
+  );
 }
 
 /// [VoicePreferences] nas preferências simples do app (plano §4.3).

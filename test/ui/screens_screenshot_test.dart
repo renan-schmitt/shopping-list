@@ -150,6 +150,27 @@ void main() {
         matchesGoldenFile('goldens/notice_light_$suffix.png'),
       );
     });
+    testWidgets('pedido de avaliação $suffix', (tester) async {
+      await pumpScreen(
+        tester,
+        Center(
+          child: UndoNotice(
+            message:
+                'Está gostando do app? Sua avaliação na Play Store ajuda '
+                'outras pessoas a conhecer o app.',
+            actionText: 'Avaliar o app',
+            dismissText: 'Agora não',
+            onUndo: () {},
+            onDismiss: () {},
+          ),
+        ),
+        fontScale: font,
+      );
+      await expectLater(
+        find.byType(UndoNotice),
+        matchesGoldenFile('goldens/rating_notice_light_$suffix.png'),
+      );
+    });
   }
 
   testWidgets('versão completa, teste em andamento', (tester) async {

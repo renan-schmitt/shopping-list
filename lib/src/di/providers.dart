@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_de_compras/src/ads/ads.dart';
 import 'package:lista_de_compras/src/appearance/appearance.dart';
 import 'package:lista_de_compras/src/catalog/catalog_index.dart';
 import 'package:lista_de_compras/src/catalog/catalog_repository.dart';
+import 'package:lista_de_compras/src/core/app_links.dart';
 import 'package:lista_de_compras/src/core/clock.dart';
 import 'package:lista_de_compras/src/data/database/app_database.dart';
 import 'package:lista_de_compras/src/data/drift_learned_repositories.dart';
@@ -22,6 +24,7 @@ import 'package:lista_de_compras/src/domain/parse_speech.dart';
 import 'package:lista_de_compras/src/domain/remember_section.dart';
 import 'package:lista_de_compras/src/domain/rename_item.dart';
 import 'package:lista_de_compras/src/domain/repositories.dart';
+import 'package:lista_de_compras/src/domain/rating_use_cases.dart';
 import 'package:lista_de_compras/src/domain/search_products.dart';
 import 'package:lista_de_compras/src/domain/suggestions.dart';
 import 'package:lista_de_compras/src/domain/undo.dart';
@@ -31,6 +34,7 @@ import 'package:lista_de_compras/src/premium/full_version_trial.dart';
 import 'package:lista_de_compras/src/premium/premium_access.dart';
 import 'package:lista_de_compras/src/premium/premium_repository.dart';
 import 'package:lista_de_compras/src/privacy/privacy_policy.dart';
+import 'package:lista_de_compras/src/rating/rating.dart';
 import 'package:lista_de_compras/src/voice/voice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -129,6 +133,16 @@ final voicePreferencesProvider = Provider<VoicePreferences>(
 
 final adPreferencesProvider = Provider<AdPreferences>(
   (ref) => SharedAdPreferences(ref.watch(appPreferencesProvider)),
+);
+
+final ratingPreferencesProvider = Provider<RatingPreferences>(
+  (ref) => SharedRatingPreferences(ref.watch(appPreferencesProvider)),
+);
+
+/// Página do app na loja deste celular, para o pedido de avaliação; só no Android por enquanto (o app
+/// ainda não está na App Store).
+final storeRatingUrlProvider = Provider<String?>(
+  (ref) => defaultTargetPlatform == TargetPlatform.android ? appStoreUrl : null,
 );
 
 final itemTextParserProvider = Provider<ItemTextParser>(
@@ -376,6 +390,16 @@ final adsUseCasesProvider = Provider(
     ref.watch(interstitialAdsProvider),
     ref.watch(clockProvider),
     ref.watch(adDaysProvider),
+  ),
+);
+
+final ratingUseCasesProvider = Provider(
+  (ref) => RatingUseCases(
+    ref.watch(ratingPreferencesProvider),
+    ref.watch(externalLinksProvider),
+    ref.watch(clockProvider),
+    ref.watch(adDaysProvider),
+    ref.watch(storeRatingUrlProvider),
   ),
 );
 

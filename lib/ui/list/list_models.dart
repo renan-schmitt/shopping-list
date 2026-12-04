@@ -102,7 +102,8 @@ class SuggestionUi extends Equatable {
   List<Object?> get props => [product, name, days, icon];
 }
 
-/// Aviso no meio da tela: com "Desfazer" depois de uma ação, ou o do fim da primeira semana.
+/// Aviso no meio da tela: com "Desfazer" depois de uma ação, o do fim da primeira semana ou o pedido
+/// de avaliação.
 sealed class ListNotice extends Equatable {
   const ListNotice();
 }
@@ -140,6 +141,15 @@ class RemovedNotice extends ListNotice {
 /// anúncios…", com **Conhecer a versão completa** no lugar do "Desfazer".
 class WeekEndingNotice extends ListNotice {
   const WeekEndingNotice();
+
+  @override
+  List<Object?> get props => const [];
+}
+
+/// Pedido de avaliação na loja (plano §3.10), depois do **Certo** do Terminei: **Avaliar o app** no
+/// lugar do "Desfazer" e **Agora não** no lugar do **Certo**.
+class RatingNotice extends ListNotice {
+  const RatingNotice();
 
   @override
   List<Object?> get props => const [];

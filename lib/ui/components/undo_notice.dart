@@ -26,12 +26,14 @@ class _Notice {
   _Notice(
     this.message,
     this.actionText,
+    this.dismissText,
     this.closesOnOutsideTap,
     this.completer,
   );
 
   final String message;
   final String? actionText;
+  final String? dismissText;
   final bool closesOnOutsideTap;
   final Completer<NoticeResult> completer;
   Timer? timer;
@@ -56,12 +58,13 @@ class NoticeController extends ChangeNotifier {
     closesOnOutsideTap: true,
   );
 
-  /// Mostra o aviso com [actionText] (`null`: **Desfazer**) e **Certo**. Sem [timeout], fica até a
-  /// pessoa tocar num botão ou outro aviso tomar o lugar. Com [closesOnOutsideTap], tocar fora da caixa
-  /// vale como **Certo**.
+  /// Mostra o aviso com [actionText] (`null`: **Desfazer**) e [dismissText] (`null`: **Certo**). Sem
+  /// [timeout], fica até a pessoa tocar num botão ou outro aviso tomar o lugar. Com
+  /// [closesOnOutsideTap], tocar fora da caixa vale como **Certo**.
   Future<NoticeResult> show({
     required String message,
     String? actionText,
+    String? dismissText,
     Duration? timeout,
     bool closesOnOutsideTap = false,
   }) {
@@ -69,6 +72,7 @@ class NoticeController extends ChangeNotifier {
     final notice = _Notice(
       message,
       actionText,
+      dismissText,
       closesOnOutsideTap,
       Completer<NoticeResult>(),
     );
@@ -143,6 +147,7 @@ class UndoNoticeHost extends StatelessWidget {
           child: UndoNotice(
             message: notice.message,
             actionText: notice.actionText,
+            dismissText: notice.dismissText,
             onUndo: controller._performAction,
             onDismiss: controller._dismissByPerson,
           ),
@@ -154,18 +159,20 @@ class UndoNoticeHost extends StatelessWidget {
 
 /// A mensagem fica em caixa normal (pode ter mais de uma linha, guia, princípio 9) e os botões vão
 /// embaixo dela, um embaixo do outro e em largura total: [actionText] (por padrão **Desfazer**) e
-/// **Certo**.
+/// [dismissText] (por padrão **Certo**).
 class UndoNotice extends StatelessWidget {
   const UndoNotice({
     required this.message,
     required this.onUndo,
     required this.onDismiss,
     this.actionText,
+    this.dismissText,
     super.key,
   });
 
   final String message;
   final String? actionText;
+  final String? dismissText;
   final VoidCallback onUndo;
   final VoidCallback onDismiss;
 
@@ -201,7 +208,10 @@ class UndoNotice extends StatelessWidget {
                 text: actionText ?? strings.undo,
                 onPressed: onUndo,
               ),
-              PrimaryButton(text: strings.noticeDismiss, onPressed: onDismiss),
+              PrimaryButton(
+                text: dismissText ?? strings.noticeDismiss,
+                onPressed: onDismiss,
+              ),
             ],
           ),
         ),

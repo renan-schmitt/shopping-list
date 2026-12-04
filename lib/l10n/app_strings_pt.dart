@@ -87,6 +87,16 @@ class AppStringsPt extends AppStrings {
   String get weekNoticeFullVersion => 'Conhecer a versão completa';
 
   @override
+  String get rateAppNotice =>
+      'Está gostando do app? Sua avaliação na Play Store ajuda outras pessoas a conhecer o app.';
+
+  @override
+  String get rateAppNoticeRate => 'Avaliar o app';
+
+  @override
+  String get rateAppNoticeLater => 'Agora não';
+
+  @override
   String suggestionQuestion(int days, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       days,

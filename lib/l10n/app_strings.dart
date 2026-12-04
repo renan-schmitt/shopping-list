@@ -214,6 +214,24 @@ abstract class AppStrings {
   /// **'Conhecer a versão completa'**
   String get weekNoticeFullVersion;
 
+  /// No description provided for @rateAppNotice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Está gostando do app? Sua avaliação na Play Store ajuda outras pessoas a conhecer o app.'**
+  String get rateAppNotice;
+
+  /// No description provided for @rateAppNoticeRate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliar o app'**
+  String get rateAppNoticeRate;
+
+  /// No description provided for @rateAppNoticeLater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agora não'**
+  String get rateAppNoticeLater;
+
   /// No description provided for @suggestionQuestion.
   ///
   /// In pt, this message translates to:

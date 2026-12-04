@@ -276,6 +276,13 @@ Se a escuta não reabrir bem, revemos a escolha do reconhecedor.
   - Por tarefa: ✅ sozinha / 🟡 com ajuda / ❌; nota final de 1 a 5 com carinhas (sem SUS). Problema em 2 ou mais pessoas é corrigido antes do lançamento.
 - **Sessões (2026-11-29):** o registro da primeira sessão saiu do repositório; as decisões tiradas dela continuam nas seções 1.1 e 3.3 e no guia de linguagem. Novos testes com pessoas só acontecem quando o dono do produto pedir: até lá, nada de planejar sessão nem esperar retorno de teste.
 
+### 3.10 Pedido de avaliação na loja
+- **Decidido (2026-12-04):** de vez em quando, o app pede para a pessoa avaliar o app na Play Store.
+- **Como:** aviso do próprio app, no meio da tela e no estilo dele (o mesmo do fim da primeira semana): "Está gostando do app? Sua avaliação na Play Store ajuda outras pessoas a conhecer o app." · **Avaliar o app** · **Agora não**. **Avaliar o app** abre a página do app na Play Store, onde a pessoa dá as estrelas e pode escrever um comentário. O quadro de estrelas do Google (In-App Review) foi descartado: letra e estrelas pequenas para 60+, visual fora do estilo, e o Google decide sozinho se ele aparece, sem o app saber.
+- **Quando:** depois do **Terminei**, quando a pessoa toca **Certo** no aviso "Pronto!" (nunca no **Desfazer** nem quando o aviso some sozinho). Nessa vez não vem anúncio.
+- **Regras:** só com **14 dias** de uso e **3 compras terminadas** (Terminei sem Desfazer; o aviso que some sozinho também conta a compra). Depois de **Agora não**, volta só passados **60 dias** e mais 3 compras; no máximo **3 vezes** no total. Depois de **Avaliar o app**, nunca mais. Vale na versão grátis e na completa. Os dias contam como os dos anúncios: no build debug, um minuto vale um dia.
+- **Implementação:** regras em `RatingUseCases` (`lib/src/domain/rating_use_cases.dart`), estado nas preferências simples (chaves `rating_*`). Só no Android por enquanto; no iPhone (fase 5), trocar o texto e o endereço para a App Store.
+
 ---
 
 ## 4. Tecnologia (decidido)

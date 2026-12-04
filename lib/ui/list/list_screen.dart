@@ -110,16 +110,23 @@ class _ListScreenState extends ConsumerState<ListScreen> {
   void _dismissNotice() => _notices.dismissCurrent();
 
   /// Mostra o [notice] do view model (tirar da lista, "Terminei", jogar a lista fora, fim da primeira
-  /// semana) e, quando ele sai da tela, diz como saiu. O do fim da primeira semana fica até a pessoa
-  /// tocar num botão; **Conhecer a versão completa** abre a tela da versão completa.
+  /// semana, pedido de avaliação) e, quando ele sai da tela, diz como saiu. O do fim da primeira semana
+  /// e o pedido de avaliação ficam até a pessoa tocar num botão; **Conhecer a versão completa** abre a
+  /// tela da versão completa.
   Future<void> _showNotice(ListNotice notice) async {
     final strings = AppStrings.of(context);
-    final result = notice is WeekEndingNotice
-        ? await _notices.show(
-            message: strings.weekNotice,
-            actionText: strings.weekNoticeFullVersion,
-          )
-        : await _notices.showUndo(_noticeMessage(strings, notice));
+    final result = switch (notice) {
+      WeekEndingNotice() => await _notices.show(
+        message: strings.weekNotice,
+        actionText: strings.weekNoticeFullVersion,
+      ),
+      RatingNotice() => await _notices.show(
+        message: strings.rateAppNotice,
+        actionText: strings.rateAppNoticeRate,
+        dismissText: strings.rateAppNoticeLater,
+      ),
+      _ => await _notices.showUndo(_noticeMessage(strings, notice)),
+    };
     await _viewModel.onNoticeClosed(notice, result);
     if (notice is WeekEndingNotice &&
         result == NoticeResult.action &&
@@ -134,6 +141,7 @@ class _ListScreenState extends ConsumerState<ListScreen> {
       switch (notice) {
         ClearedNotice() => strings.listCleared,
         WeekEndingNotice() => strings.weekNotice,
+        RatingNotice() => strings.rateAppNotice,
         RemovedNotice(:final name) => strings.listItemRemoved(
           _capitalized(name),
         ),

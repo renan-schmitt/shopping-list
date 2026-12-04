@@ -102,6 +102,9 @@ final suggestionProvider = Provider<SuggestionUi?>((ref) {
 /// ao sair da edição com algo mudado, a cada 3 vezes; depois de **Certo** ou **Desfazer** no aviso do
 /// "Terminei" e do "Jogar a lista fora" (nunca quando o aviso some sozinho). Ao abrir o app, o aviso do
 /// fim da primeira semana, uma vez só.
+///
+/// Pedido de avaliação na loja (plano §3.10), pelos `RatingUseCases`: o aviso do Terminei que sai sem
+/// **Desfazer** conta a compra; no **Certo**, se for a vez, o pedido aparece no lugar do anúncio.
 class ListViewModel extends Notifier<ListNotice?> {
   /// Aviso "Feijão saiu da lista." da edição que caiu na vez do anúncio: ele vem depois do aviso.
   ListNotice? _adAfterNotice;
@@ -159,6 +162,7 @@ class ListViewModel extends Notifier<ListNotice?> {
 
   /// O app abriu ou voltou para a frente: na vez, mostra o aviso do fim da primeira semana.
   Future<void> onAppOpened() async {
+    await ref.read(ratingUseCasesProvider).onAppOpened();
     final ads = ref.read(adsUseCasesProvider);
     if (await ads.onAppOpened()) {
       await ads.onWeekNoticeShown();
@@ -192,11 +196,26 @@ class ListViewModel extends Notifier<ListNotice?> {
 
   /// O aviso [notice] saiu da tela: **Desfazer** desfaz a última ação. Depois de **Certo** ou
   /// **Desfazer** no aviso do "Terminei" e do "Jogar a lista fora", pode vir um anúncio; quando o aviso
-  /// some sozinho, nunca (a pessoa pode já ter guardado o celular).
+  /// some sozinho, nunca (a pessoa pode já ter guardado o celular). No **Certo** do "Terminei", o
+  /// pedido de avaliação, quando é a vez, toma o lugar do anúncio. **Avaliar o app** abre a loja.
   Future<void> onNoticeClosed(ListNotice notice, NoticeResult result) async {
     if (state == notice) state = null;
     final afterAd = identical(notice, _adAfterNotice);
     if (afterAd) _adAfterNotice = null;
+    if (notice is RatingNotice) {
+      if (result == NoticeResult.action) {
+        await ref.read(ratingUseCasesProvider).rate();
+      }
+      return;
+    }
+    if (notice is FinishedNotice && result != NoticeResult.action) {
+      final rating = ref.read(ratingUseCasesProvider);
+      if (await rating.onFinished() && result == NoticeResult.dismissed) {
+        await rating.onAsked();
+        state = const RatingNotice();
+        return;
+      }
+    }
     final wantsAd =
         result != NoticeResult.closed &&
         (notice is FinishedNotice || notice is ClearedNotice || afterAd);
