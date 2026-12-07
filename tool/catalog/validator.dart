@@ -1,16 +1,12 @@
 import 'csv.dart';
 
-const fluentPrefix = 'fluent:';
-const ownPrefix = 'own:';
-
-/// Conteúdo dos arquivos da planilha mestre (`catalog/`) e o que existe de ícones.
+/// Conteúdo dos arquivos da planilha mestre (`catalog/`) e os ícones Fluent das seções.
 class CatalogSource {
   const CatalogSource({
     required this.sectionsCsv,
     required this.productsCsv,
     required this.termsCsv,
     required this.fluentIcons,
-    required this.ownIcons,
     required this.fluentSvgs,
   });
 
@@ -20,9 +16,6 @@ class CatalogSource {
 
   /// Pastas do Fluent Emoji que têm SVG da variação Color.
   final Set<String> fluentIcons;
-
-  /// `id` dos ícones do complemento próprio.
-  final Set<String> ownIcons;
 
   /// Pastas do Fluent Emoji com o SVG já baixado em `catalog/fluent-svg/`.
   final Set<String> fluentSvgs;
@@ -38,25 +31,12 @@ class Section {
 }
 
 class Product {
-  const Product(
-    this.id,
-    this.name,
-    this.sectionId,
-    this.order,
-    this.icon,
-    this.iconFit,
-  );
+  const Product(this.id, this.name, this.sectionId, this.order);
 
   final String id;
   final String name;
   final String sectionId;
   final int order;
-
-  /// `fluent:<pasta>` ou `own:<id>`; `null` usa o ícone da seção.
-  final String? icon;
-
-  /// `exact` ou `approx`; `null` quando não há ícone.
-  final String? iconFit;
 }
 
 class Term {
@@ -113,7 +93,7 @@ const _sections = 'sections.csv';
 const _products = 'products.csv';
 const _terms = 'terms.csv';
 const _otherSection = 'other';
-const _downloadHint = 'rode dart run tool/download_fluent_icons.dart';
+const _downloadHint = 'rode dart tool/download_fluent_icons.dart';
 
 const sectionColumns = ['id', 'name', 'order', 'fluent_icon'];
 const productColumns = [
@@ -121,8 +101,6 @@ const productColumns = [
   'name',
   'section',
   'order',
-  'icon',
-  'icon_fit',
   'status',
   'replaced_by',
   'notes',
@@ -138,7 +116,6 @@ const _termColumns = [
 ];
 
 final _idPattern = RegExp(r'^[a-z][a-z0-9_]*$');
-const _iconFits = {'exact', 'approx'};
 const _productStatuses = {'active', 'retired'};
 const _termStatuses = {'to_confirm', 'confirmed', 'rejected'};
 const _ambiguousValues = {'yes', 'no'};
@@ -157,12 +134,7 @@ ValidationResult validateCatalog(CatalogSource source) {
     ..addAll(termTable.errors);
 
   final sections = _validateSections(sectionTable.rows, source, errors);
-  final products = _validateProducts(
-    productTable.rows,
-    sections,
-    source,
-    errors,
-  );
+  final products = _validateProducts(productTable.rows, sections, errors);
   final terms = _validateTerms(termTable.rows, products, errors);
 
   if (errors.isNotEmpty) return Invalid(errors);
@@ -243,7 +215,6 @@ class _ProductRow {
 List<_ProductRow> _validateProducts(
   List<CsvRow> rows,
   List<Section> sections,
-  CatalogSource source,
   List<String> errors,
 ) {
   final sectionIds = sections.map((section) => section.id).toSet();
@@ -273,17 +244,6 @@ List<_ProductRow> _validateProducts(
         );
       }
     }
-    final icon = row['icon'].isEmpty ? null : row['icon'];
-    final iconFit = row['icon_fit'].isEmpty ? null : row['icon_fit'];
-    _checkProductIcon(icon, iconFit, where, source, errors);
-    if (status == 'active' && icon != null && icon.startsWith(fluentPrefix)) {
-      _checkFluentSvg(
-        icon.substring(fluentPrefix.length),
-        where,
-        source,
-        errors,
-      );
-    }
     if (!_productStatuses.contains(status)) {
       errors.add('$where: status "$status" deve ser active ou retired');
     }
@@ -291,7 +251,7 @@ List<_ProductRow> _validateProducts(
       products.add(
         _ProductRow(
           row.line,
-          Product(id, row['name'], section, order, icon, iconFit),
+          Product(id, row['name'], section, order),
           status,
           row['replaced_by'].isEmpty ? null : row['replaced_by'],
         ),
@@ -301,21 +261,6 @@ List<_ProductRow> _validateProducts(
   _checkReplacements(products, errors);
   _checkDuplicateNames(products, errors);
   return products;
-}
-
-void _checkProductIcon(
-  String? icon,
-  String? iconFit,
-  String where,
-  CatalogSource source,
-  List<String> errors,
-) {
-  if (icon != null) _checkIcon(icon, where, source, errors);
-  if (icon == null && iconFit != null) {
-    errors.add('$where: icon_fit preenchido sem ícone');
-  } else if (icon != null && !_iconFits.contains(iconFit)) {
-    errors.add('$where: icon_fit deve ser exact ou approx');
-  }
 }
 
 void _checkReplacements(List<_ProductRow> products, List<String> errors) {
@@ -343,27 +288,6 @@ void _checkDuplicateNames(List<_ProductRow> products, List<String> errors) {
         '$_products:${row.line}: nome "${row.product.name}" já usado por "$previous"',
       );
     }
-  }
-}
-
-void _checkIcon(
-  String icon,
-  String where,
-  CatalogSource source,
-  List<String> errors,
-) {
-  if (icon.startsWith(fluentPrefix)) {
-    final name = icon.substring(fluentPrefix.length);
-    if (!source.fluentIcons.contains(name)) {
-      errors.add('$where: ícone Fluent "$name" não existe na variação Color');
-    }
-  } else if (icon.startsWith(ownPrefix)) {
-    final name = icon.substring(ownPrefix.length);
-    if (!source.ownIcons.contains(name)) {
-      errors.add('$where: ícone próprio "$name" não existe');
-    }
-  } else {
-    errors.add('$where: ícone "$icon" deve começar com fluent: ou own:');
   }
 }
 

@@ -16,7 +16,6 @@ import 'package:lista_de_compras/ui/theme/comic_theme.dart';
 /// Altura mínima da linha (plano §1.7); cresce se o nome quebrar a linha.
 const _rowMinHeight = 72.0;
 const _markSize = 44.0;
-const _iconSize = 48.0;
 const _strikeWidth = 4.0;
 const _dividerWidth = 2.0;
 const _dividerDash = 8.0;
@@ -31,10 +30,7 @@ const _swipeMinDistance = 72.0;
 /// …nem mais que esta fração da largura da linha (nome longo, em várias linhas).
 const _swipeMaxWidthFraction = 0.6;
 
-/// Ícone de produto riscado fica mais apagado, como no protótipo.
-const _checkedIconAlpha = 0.5;
-
-/// Linha do produto (plano §1.1 e §4.8): marca de riscar → nome com detalhe e quantidade → ícone.
+/// Linha do produto (plano §1.1 e §4.8): marca de riscar → nome com detalhe e quantidade.
 ///
 /// Riscado = marca verde com ✓ + traço grosso por cima do nome + texto cinza; o estado nunca fica só
 /// na cor.
@@ -172,11 +168,6 @@ class _ListItemRowState extends State<ListItemRow>
                             QuantityBadge(text: quantity, checked: row.checked),
                         ],
                       ),
-                    ),
-                    CatalogIconImage(
-                      row.icon,
-                      size: _iconSize,
-                      opacity: row.checked ? _checkedIconAlpha : 1,
                     ),
                   ],
                 ),

@@ -4,7 +4,7 @@ import 'package:lista_de_compras/src/normalization/item_text_parser.dart';
 /// Troca o nome do item na edição (#55), sem gravar: quem grava é o `EditItemUseCase`.
 ///
 /// O nome fica como a pessoa escreveu. Se o começo dele é outro produto do catálogo ("leite" → "pão
-/// francês"), o item passa a apontar para esse produto, com o ícone e a seção dele. Se é o mesmo
+/// francês"), o item passa a apontar para esse produto, com a seção dele. Se é o mesmo
 /// produto ou um que o app não conhece, produto e seção ficam como estavam (a seção pode ter sido
 /// escolhida pela pessoa, #56). Nome em branco não muda nada.
 class RenameItemUseCase {

@@ -27,27 +27,19 @@ class AppIcon extends StatelessWidget {
   );
 }
 
-/// Ícone do produto ou da seção do catálogo (plano §4.4), dos SVG de `catalog/`. Decorativo: o nome
-/// do produto vem ao lado.
-class CatalogIconImage extends StatelessWidget {
-  const CatalogIconImage(
-    this.icon, {
-    required this.size,
-    this.opacity = 1,
-    super.key,
-  });
+/// Ícone da seção do catálogo (plano §4.4), dos SVG Fluent de `catalog/fluent-svg/`. Decorativo: o
+/// nome da seção vem ao lado. Os produtos não têm imagem (2026-12-06).
+class SectionIconImage extends StatelessWidget {
+  const SectionIconImage(this.icon, {required this.size, super.key});
 
-  final CatalogIcon icon;
+  /// Pasta do ícone Fluent ([CatalogSection.icon]).
+  final String icon;
   final double size;
-  final double opacity;
 
   @override
-  Widget build(BuildContext context) {
-    final path = switch (icon) {
-      FluentIcon(:final name) => 'catalog/fluent-svg/$name.svg',
-      OwnIcon(:final id) => 'catalog/own-icons/$id.svg',
-    };
-    final image = SvgPicture.asset(path, width: size, height: size);
-    return opacity == 1 ? image : Opacity(opacity: opacity, child: image);
-  }
+  Widget build(BuildContext context) => SvgPicture.asset(
+    'catalog/fluent-svg/$icon.svg',
+    width: size,
+    height: size,
+  );
 }

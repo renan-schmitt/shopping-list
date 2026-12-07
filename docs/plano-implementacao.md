@@ -18,7 +18,7 @@ O que precisa existir na primeira versão publicada.
 
 ### 1.1 Lista
 - [ ] Lista única, com aparência de folha de papel
-- [ ] Linha do produto: marca de riscar → nome → ícone no fim da linha
+- [ ] Linha do produto: marca de riscar → nome (sem imagem do produto desde 2026-12-06, §4.4)
 - [ ] Quantidade opcional ("2 leites", "1 kg de carne moída"): só aparece se a pessoa informou, em letra menor
 - [ ] Detalhe livre junto ao nome ("leite **desnatado**", "café da marca X")
 - [ ] Edição simples do produto: nome, botões grandes − / + para quantidade (fundo verde), campo de detalhe (sem teclado numérico nem lista de unidades) e **Tirar da lista** em destaque, com lixeira. Abre pelo modo **Alterar a lista**, não pelo toque na lista (2026-11-22, retorno do primeiro uso)
@@ -46,13 +46,13 @@ O que precisa existir na primeira versão publicada.
 - [ ] Digitando, com busca aproximada ("maca" encontra "maçã")
 - [ ] Falando — inclusive vários itens de uma vez ("arroz, feijão e dois litros de leite")
 - [x] Escolhendo de sugestões (mais comprados / sugestões do histórico) — 2026-11-25, #65: na tela de adicionar, com o campo vazio, **Você costuma comprar** (só o título, sem número nos produtos) entre "Colar a lista" e "Adicionados", no mesmo cartão das opções da busca. Entram os produtos de costume pela regra do §3.4 (3 compras, intervalo de 2 dias ou mais, até 3× o intervalo sem comprar), mesmo sem estar faltando, fora os que já estão na lista; do mais perto de acabar para o menos, no máximo 8. O "Não" do "Está faltando?" não esconde o produto aqui: na tela de adicionar a pessoa está escolhendo. O nome é o termo preferido da pessoa (#44) ou o da última compra. Um toque põe na lista sem quantidade, na seção do produto (ou na escolhida), com "Adicionado: Café."; o produto sai das sugestões, vai para "Adicionados" e volta se a pessoa tirá-lo da lista
-- [ ] Produto desconhecido é aceito normalmente, com ícone da categoria ou ícone genérico
+- [ ] Produto desconhecido é aceito normalmente, na seção Outros
 - [ ] Separação automática do texto/fala em quantidade + unidade + produto + detalhe ("dois litros de leite", "meio quilo de carne moída", "uma dúzia de ovos")
 - [ ] Unidades reconhecidas: unidade, kg, grama, litro, dúzia, meia dúzia, pacote, caixa, lata, garrafa, maço, bandeja, pote
 - [ ] Números por extenso (um a vinte, meio/meia, dúzia)
 
 ### 1.3 Catálogo e normalização
-- [ ] Catálogo local (~1.500 produtos) com: nome, sinônimos, categoria, ícone, ordem de corredor
+- [ ] Catálogo local (~1.500 produtos) com: nome, sinônimos, categoria, ordem de corredor
 - [ ] Normalização: minúsculas, sem acento, plural → singular, sinônimos (maça = maçã = maçãs)
 - [ ] Regionalismos do Brasil inteiro (aipim/mandioca/macaxeira, mexerica/bergamota/tangerina, pão francês/cacetinho/pão de sal, bolacha/biscoito...)
 - [ ] Produtos regionais (flocão, goma de tapioca, farinha d'água, erva-mate, queijo coalho...)
@@ -371,6 +371,8 @@ shopping-list/
 
 ### 4.4 Ícones
 
+**Revisto (2026-12-06): os produtos não têm mais imagem.** Conversando com vários usuários, a imagem não fazia falta, e o ícone errado confundia: produto sem ícone próprio usava o da seção, e o pão de queijo congelado aparecia com um gelo, o pão de alho com uma carne. Saiu de todas as telas: lista, **Alterar a lista**, **O que já comprei**, opções e conferência do **Adicionar**, **Você costuma comprar**, sugestão do topo e edição. As seções continuam com o ícone Fluent ao lado do nome na edição (seção atual e **Mudar de seção**). Saíram também a coluna de ícone da planilha (`icon`, `icon_fit`), os ícones próprios (`catalog/own-icons/`), a fila (`own-icons-queue.csv`), os SVG Fluent dos produtos, a página de cobertura e o gerador dela; o app fica cerca de 2,8 MB menor. Tudo fica no histórico do git. O que vem abaixo é o registro do que valia até aqui.
+
 **Problema:** emojis padrão cobrem frutas, verduras e comida pronta, mas não os básicos brasileiros em embalagem (arroz em pacote, feijão, óleo, açúcar, farinha, café em pacote, leite de caixinha, sabão em pó, desinfetante). Para o público 60+, o ícone deve parecer o produto na prateleira — e **sempre acompanha o nome, nunca o substitui**.
 
 **Decisão:**
@@ -478,7 +480,7 @@ Decidida em 2026-11-10 a partir do protótipo [prototipos/cores-destaque.html](p
 | Fontes | **Bangers** só no logo, títulos de seção e botões principais; **Lexend Deca** (negrito) na lista e textos, com espaçamento entre letras um pouco maior (+0,04em) — feita para leitura fácil. Escolhida em 2026-11-10 no protótipo [prototipos/espacamento-letras.html](prototipos/espacamento-letras.html); descartadas Comic Neue, Atkinson Hyperlegible e Lexend Exa ([prototipos/fonte-lista.html](prototipos/fonte-lista.html)) |
 | Caixa alta | Liberada em **textos curtos** — logo, títulos, botões, rótulos, avisos de poucas palavras e **nomes da lista** (como no protótipo) — para manter a cara de quadrinhos; o app não tem textos longos. Legibilidade a confirmar na fase 0 (ver 3.9). Texto escrito em caixa normal e maiúsculas aplicadas pelo estilo, para o TalkBack ler direito. Decidido em 2026-11-10 (#2) |
 | Tamanho | Nome do produto ~28sp, linhas ≥ 72dp, botões principais ~88dp |
-| Linha do produto | Marca de riscar → nome → ícone no fim da linha; quantidade só se informada, em letra menor. Ícones grandes, sempre ao lado do texto e nunca por cima dele. Nome com muitas palavras **quebra a linha** (sem cortar com reticências); a linha cresce em altura |
+| Linha do produto | Marca de riscar → nome (a imagem do produto no fim da linha saiu em 2026-12-06, §4.4); quantidade só se informada, em letra menor. Ícones grandes, sempre ao lado do texto e nunca por cima dele. Nome com muitas palavras **quebra a linha** (sem cortar com reticências); a linha cresce em altura |
 | Item riscado | Traço grosso por cima + texto cinza + marca preenchida com ✓ (estado nunca só por cor) |
 | Logo | "Lista de Compras" em Bangers, branco com contorno preto, com "Mente Alerta" pequeno acima. **Na lista vazia (2026-11-23):** a arte do ícone do app (cantos arredondados, contorno e sombra de quadrinhos) e "Mente Alerta" em verde-folha logo acima do título **Lista de Compras** |
 | Ícone do app | Arte da família Mente Alerta: casal 60+ com carrinho e prancheta de lista ([identidade/icone-original.png](identidade/icone-original.png)). **Decidido (2026-11-22, #10):** a arte inteira vale também no celular, sem versão simplificada. Ícone adaptativo com fundo azul-petróleo `#02979F` e a arte na área visível (72 de 108dp): no círculo, rostos, prancheta e carrinho ficam inteiros. Os cantos brancos da arte foram pintados com a cor da borda; na Play Store vai [identidade/icone-play-store.png](identidade/icone-play-store.png) (512 px, quadrado cheio). Sem versão de uma cor (ícone temático do Android 13+): a ilustração não vira silhueta, e o celular mostra o ícone colorido. Se no teste com pessoas 60+ o ícone não for reconhecido a 48 px, volta a ideia da versão simplificada ([prototipos/icone-tamanhos.html](prototipos/icone-tamanhos.html)). O logo fica para outra issue |
@@ -495,7 +497,7 @@ Revisada em 2026-11-24 (#79), à luz do MVP. A tabela diz o que **vai ser** grá
 
 | Funcionalidade | Grátis | Versão completa |
 |---|:---:|:---:|
-| Lista única, por seção na ordem do mercado, com ícones | ✅ | ✅ |
+| Lista única, por seção na ordem do mercado | ✅ | ✅ |
 | Adicionar digitando, falando e por sugestão | ✅ | ✅ |
 | Nomes do jeito da pessoa: sinônimos, regionalismos, busca aproximada | ✅ | ✅ |
 | Riscar, Terminei, Desfazer | ✅ | ✅ |

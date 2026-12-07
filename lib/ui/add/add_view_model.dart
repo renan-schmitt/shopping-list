@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lista_de_compras/src/catalog/catalog_model.dart';
 import 'package:lista_de_compras/src/core/mutex.dart';
 import 'package:lista_de_compras/src/di/providers.dart';
 import 'package:lista_de_compras/src/domain/ids.dart';
@@ -79,12 +78,7 @@ class AddViewModel extends Notifier<AddUiState> {
           .watch(observeUsualProductsUseCaseProvider)()
           .map(
             (products) => [
-              for (final product in products)
-                UsualUi(
-                  product,
-                  product.name,
-                  iconForProduct(index, product.pattern.productId),
-                ),
+              for (final product in products) UsualUi(product, product.name),
             ],
           ),
       put: (usual) => _addMutex.withLock(() async {
@@ -111,7 +105,6 @@ class AddViewModel extends Notifier<AddUiState> {
 
   /// "Adicionados" (#122): o que entrou desde que a tela abriu, como está na lista agora.
   Stream<List<ListRowUi>> get added {
-    final index = ref.read(catalogIndexProvider);
     return Rx.combineLatest2(
       ref.read(observeListUseCaseProvider)(),
       _addedIds,
@@ -122,7 +115,7 @@ class AddViewModel extends Notifier<AddUiState> {
         };
         return [
           for (final id in ids)
-            if (items[id.value] case final item?) item.toRow(index),
+            if (items[id.value] case final item?) item.toRow(),
         ];
       },
     );
@@ -407,17 +400,11 @@ class AddViewModel extends Notifier<AddUiState> {
   }
 
   AddOptionUi _toOption(ParsedItem item) {
-    final index = ref.read(catalogIndexProvider);
-    final product = item.match?.product;
     return AddOptionUi(
       item: item,
       name: item.name,
       detail: item.detail,
       quantity: item.quantity,
-      icon: index.icon(
-        product?.id,
-        product?.sectionId ?? CatalogSection.otherId,
-      ),
     );
   }
 }
@@ -682,7 +669,6 @@ class PasteReview {
       detail: detail,
       quantity: quantity,
       canDecrease: item.toListItem().canDecreaseQuantity,
-      icon: _model._toOption(item).icon,
     );
   }
 

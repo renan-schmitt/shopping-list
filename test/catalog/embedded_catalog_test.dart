@@ -49,20 +49,10 @@ void main() {
     },
   );
 
-  test('todo ícone do catálogo tem o SVG no repositório', () {
+  test('todo ícone de seção tem o SVG no repositório', () {
     final fluent = svgNames(files.fluentSvgDir);
-    final own = svgNames(files.ownIconsDir);
-    final icons = [
-      ...embeddedCatalog.sections.map((section) => section.icon),
-      ...embeddedCatalog.products.map((product) => product.icon).nonNulls,
-    ];
-    for (final icon in icons) {
-      switch (icon) {
-        case FluentIcon(:final name):
-          expect(fluent, contains(name));
-        case OwnIcon(:final id):
-          expect(own, contains(id));
-      }
+    for (final section in embeddedCatalog.sections) {
+      expect(fluent, contains(section.icon));
     }
   });
 }

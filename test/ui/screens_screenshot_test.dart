@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lista_de_compras/src/appearance/appearance.dart';
-import 'package:lista_de_compras/src/catalog/catalog_model.dart';
 import 'package:lista_de_compras/src/domain/quantity.dart';
 import 'package:lista_de_compras/src/premium/full_version_trial.dart';
 import 'package:lista_de_compras/ui/components/undo_notice.dart';
@@ -20,25 +19,19 @@ import 'screenshot_support.dart';
 /// Screenshots das telas de edição, histórico, versão completa, ajustes, aviso e confirmação, com a
 /// fonte em 100% e 200%. Gravar: `flutter test --update-goldens test/ui`.
 void main() {
-  const milk = FluentIcon('Glass of milk');
   final editing = EditEditing(
     name: 'Leite',
     detail: 'desnatado',
     quantity: Quantity(2, QuantityUnit.liter),
     canDecrease: true,
-    icon: milk,
     section: const EditSectionUi(
       'deli_dairy',
       'Frios e laticínios',
-      FluentIcon('Cheese wedge'),
+      'Cheese wedge',
     ),
     sections: const [
-      EditSectionUi('produce', 'Hortifrúti', FluentIcon('Leafy green')),
-      EditSectionUi(
-        'deli_dairy',
-        'Frios e laticínios',
-        FluentIcon('Cheese wedge'),
-      ),
+      EditSectionUi('produce', 'Hortifrúti', 'Leafy green'),
+      EditSectionUi('deli_dairy', 'Frios e laticínios', 'Cheese wedge'),
     ],
   );
 
@@ -47,21 +40,15 @@ void main() {
       PurchasedRowUi(
         name: 'Leite',
         quantity: Quantity(2, QuantityUnit.liter),
-        icon: milk,
         onList: true,
       ),
       const PurchasedRowUi(
         name: 'Biscoito de polvilho salgado da padaria da esquina',
         quantity: null,
-        icon: FluentIcon('Rice cracker'),
       ),
     ]),
     PurchaseUi('b', 12, [
-      PurchasedRowUi(
-        name: 'Banana',
-        quantity: Quantity(6),
-        icon: const FluentIcon('Banana'),
-      ),
+      PurchasedRowUi(name: 'Banana', quantity: Quantity(6)),
     ]),
   ], hasOlder: true);
 

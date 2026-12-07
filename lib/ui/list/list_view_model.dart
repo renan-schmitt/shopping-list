@@ -10,14 +10,13 @@ import 'package:rxdart/rxdart.dart';
 /// O que a lista mostra, atualizado a cada mudança no banco. As seções mostram só o que falta; os
 /// riscados descem para "Já peguei", no fim (#121, plano §1.1).
 final listUiStateProvider = StreamProvider<ListUiState>((ref) {
-  final index = ref.watch(catalogIndexProvider);
   return ref.watch(observeListUseCaseProvider)().map((sections) {
     if (sections.isEmpty) return const ListEmpty();
     final pending = <SectionUi>[];
     for (final section in sections) {
       final rows = section.items
           .where((item) => !item.checked)
-          .map((item) => item.toRow(index))
+          .map((item) => item.toRow())
           .toList();
       if (rows.isNotEmpty) {
         pending.add(SectionUi(section.section.id, section.section.name, rows));
@@ -26,7 +25,7 @@ final listUiStateProvider = StreamProvider<ListUiState>((ref) {
     final bought = [
       for (final section in sections)
         for (final item in section.items)
-          if (item.checked) item.toRow(index),
+          if (item.checked) item.toRow(),
     ];
     return ListContentState(
       bought.isEmpty ? pending : [...pending, SectionUi.bought(bought)],
@@ -81,14 +80,12 @@ final _overdueProvider = StreamProvider(
 final suggestionProvider = Provider<SuggestionUi?>((ref) {
   final overdue = ref.watch(_overdueProvider).value ?? const [];
   final answered = ref.watch(answeredSuggestionsProvider);
-  final index = ref.watch(catalogIndexProvider);
   for (final product in overdue) {
     if (answered.contains(product.pattern.key)) continue;
     return SuggestionUi(
       product,
       product.pattern.name,
       product.daysSinceLastPurchase,
-      iconForProduct(index, product.pattern.productId),
     );
   }
   return null;

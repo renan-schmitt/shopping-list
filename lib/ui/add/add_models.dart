@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-import 'package:lista_de_compras/src/catalog/catalog_model.dart';
 import 'package:lista_de_compras/src/domain/observe_products.dart';
 import 'package:lista_de_compras/src/domain/quantity.dart';
 import 'package:lista_de_compras/src/normalization/item_text_parser.dart';
@@ -235,14 +234,13 @@ class RepeatedUi extends Equatable {
 
 /// Produto de "Você costuma comprar" (#65): um toque põe na lista, com o [name] que a pessoa usa.
 class UsualUi extends Equatable {
-  const UsualUi(this.product, this.name, this.icon);
+  const UsualUi(this.product, this.name);
 
   final UsualProduct product;
   final String name;
-  final CatalogIcon icon;
 
   @override
-  List<Object?> get props => [product, name, icon];
+  List<Object?> get props => [product, name];
 }
 
 /// Opção da busca: um toque põe o [item] na lista.
@@ -250,7 +248,6 @@ class AddOptionUi extends Equatable {
   const AddOptionUi({
     required this.item,
     required this.name,
-    required this.icon,
     this.detail,
     this.quantity,
   });
@@ -259,8 +256,7 @@ class AddOptionUi extends Equatable {
   final String name;
   final String? detail;
   final Quantity? quantity;
-  final CatalogIcon icon;
 
   @override
-  List<Object?> get props => [item, name, detail, quantity, icon];
+  List<Object?> get props => [item, name, detail, quantity];
 }

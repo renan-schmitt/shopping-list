@@ -1,663 +1,663 @@
-id,name,section,order,icon,icon_fit,status,replaced_by,notes
-banana,Banana,produce,10,fluent:Banana,exact,active,,
-plantain,Banana-da-terra,produce,20,fluent:Banana,approx,active,,Mesma banana do ícone; a da terra é maior
-apple,Maçã,produce,30,fluent:Red apple,exact,active,,
-green_apple,Maçã verde,produce,40,fluent:Green apple,exact,active,,
-orange,Laranja,produce,50,fluent:Tangerine,exact,active,,Mesmo ícone da mexerica
-tangerine,Mexerica,produce,60,fluent:Tangerine,exact,active,,
-lime,Limão,produce,70,fluent:Lime,exact,active,,
-lemon,Limão-siciliano,produce,80,fluent:Lemon,exact,active,,
-sweet_lime,Lima-da-pérsia,produce,90,fluent:Lime,approx,active,,Limão no lugar da lima
-grape,Uva,produce,100,fluent:Grapes,exact,active,,
-papaya,Mamão,produce,110,own:papaya,exact,active,,
-melon,Melão,produce,120,fluent:Melon,exact,active,,
-watermelon,Melancia,produce,130,fluent:Watermelon,exact,active,,
-pineapple,Abacaxi,produce,140,fluent:Pineapple,exact,active,,
-mango,Manga,produce,150,fluent:Mango,exact,active,,
-pear,Pera,produce,160,fluent:Pear,exact,active,,
-peach,Pêssego,produce,170,fluent:Peach,exact,active,,
-nectarine,Nectarina,produce,180,fluent:Peach,approx,active,,Pêssego no lugar da nectarina
-plum,Ameixa,produce,190,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-strawberry,Morango,produce,200,fluent:Strawberry,exact,active,,
-avocado,Abacate,produce,210,fluent:Avocado,exact,active,,
-guava,Goiaba,produce,220,own:guava,exact,active,,
-passion_fruit,Maracujá,produce,230,own:passion_fruit,exact,active,,
-kiwi,Kiwi,produce,240,fluent:Kiwi fruit,exact,active,,
-coconut,Coco,produce,250,fluent:Coconut,exact,active,,
-green_coconut,Coco verde,produce,260,fluent:Coconut,approx,active,,Coco seco no lugar do verde
-persimmon,Caqui,produce,270,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cherry,Cereja,produce,280,fluent:Cherries,exact,active,,
-blueberry,Mirtilo,produce,290,fluent:Blueberries,exact,active,,
-blackberry,Amora,produce,300,fluent:Blueberries,approx,active,,Mirtilo no lugar da amora
-raspberry,Framboesa,produce,310,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-fig,Figo,produce,320,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pomegranate,Romã,produce,330,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-lychee,Lichia,produce,340,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-physalis,Physalis,produce,350,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-starfruit,Carambola,produce,360,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pitaya,Pitaia,produce,370,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-tamarind,Tamarindo,produce,380,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-jackfruit,Jaca,produce,390,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cashew_fruit,Caju,produce,400,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-acerola,Acerola,produce,410,fluent:Cherries,approx,active,,Cereja no lugar da acerola
-pitanga,Pitanga,produce,420,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-jabuticaba,Jabuticaba,produce,430,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-custard_apple,Fruta-do-conde,produce,440,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-soursop,Graviola,produce,450,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-acai,Açaí,produce,460,,,active,,Sem ícone Fluent; candidata ao complemento próprio; a polpa congelada fica em Congelados
-cupuacu,Cupuaçu,produce,470,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-caja,Cajá,produce,480,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-seriguela,Seriguela,produce,490,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-umbu,Umbu,produce,500,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pitomba,Pitomba,produce,505,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Nordeste
-pequi,Pequi,produce,510,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-bacuri,Bacuri,produce,520,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-mangaba,Mangaba,produce,530,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sapodilla,Sapoti,produce,535,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Nordeste
-buriti,Buriti,produce,540,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-tucuma,Tucumã,produce,550,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-peach_palm,Pupunha,produce,560,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pinhao,Pinhão,produce,565,fluent:Chestnut,approx,active,,Castanha no lugar do pinhão; regional do Sul
-tomato,Tomate,produce,570,fluent:Tomato,exact,active,,
-cherry_tomato,Tomate-cereja,produce,580,fluent:Tomato,approx,active,,Tomate grande no lugar do pequeno
-potato,Batata,produce,590,fluent:Potato,exact,active,,
-sweet_potato,Batata-doce,produce,600,own:sweet_potato,exact,active,,
-cassava,Mandioca,produce,610,own:cassava,exact,active,,
-arracacha,Mandioquinha,produce,620,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-taro,Inhame,produce,630,,,active,,Sem ícone Fluent; candidata ao complemento próprio; no Nordeste inhame é o cará do Sudeste
-yam,Cará,produce,640,,,active,,Sem ícone Fluent; candidata ao complemento próprio; no Nordeste é chamado de inhame
-carrot,Cenoura,produce,650,fluent:Carrot,exact,active,,
-beet,Beterraba,produce,660,own:beet,exact,active,,
-radish,Rabanete,produce,670,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-turnip,Nabo,produce,680,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-onion,Cebola,produce,690,fluent:Onion,exact,active,,
-red_onion,Cebola roxa,produce,700,fluent:Onion,approx,active,,Cebola amarela no lugar da roxa
-garlic,Alho,produce,710,fluent:Garlic,exact,active,,
-leek,Alho-poró,produce,720,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-ginger,Gengibre,produce,730,fluent:Ginger root,exact,active,,
-bell_pepper,Pimentão,produce,740,fluent:Bell pepper,exact,active,,
-hot_pepper,Pimenta,produce,750,fluent:Hot pepper,exact,active,,Pimenta fresca; a moída fica em Mercearia
-aji_dulce,Pimenta-de-cheiro,produce,760,fluent:Hot pepper,approx,active,,Pimenta comprida no lugar da redonda
-cucumber,Pepino,produce,770,fluent:Cucumber,exact,active,,
-zucchini,Abobrinha,produce,780,own:zucchini,exact,active,,
-pumpkin,Abóbora,produce,790,own:pumpkin,exact,active,,
-chayote,Chuchu,produce,800,own:chayote,exact,active,,
-okra,Quiabo,produce,810,own:okra,exact,active,,
-eggplant,Berinjela,produce,820,fluent:Eggplant,exact,active,,
-scarlet_eggplant,Jiló,produce,830,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-gherkin,Maxixe,produce,840,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-green_bean,Vagem,produce,850,fluent:Pea pod,approx,active,,Ervilha no lugar da vagem
-snow_pea,Ervilha-torta,produce,860,fluent:Pea pod,exact,active,,
-fresh_bean,Feijão-verde,produce,870,fluent:Beans,approx,active,,Feijão seco no lugar do verde
-corn,Milho,produce,880,fluent:Ear of corn,exact,active,,
-broccoli,Brócolis,produce,890,fluent:Broccoli,exact,active,,
-cauliflower,Couve-flor,produce,900,own:cauliflower,exact,active,,
-brussels_sprout,Couve-de-bruxelas,produce,910,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cabbage,Repolho,produce,920,own:cabbage,exact,active,,
-red_cabbage,Repolho roxo,produce,930,own:cabbage,approx,active,,Repolho verde no lugar do roxo
-celery,Salsão,produce,940,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-fennel,Erva-doce,produce,950,,,active,,Sem ícone Fluent; candidata ao complemento próprio; a semente fica em Mercearia
-asparagus,Aspargo,produce,960,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-artichoke,Alcachofra,produce,970,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-mushroom,Cogumelo,produce,980,fluent:Brown mushroom,exact,active,,
-lettuce,Alface,produce,990,own:lettuce_head,exact,active,,
-collard_greens,Couve,produce,1000,fluent:Leafy green,approx,active,,Folha genérica
-arugula,Rúcula,produce,1010,fluent:Leafy green,approx,active,,Folha genérica
-watercress,Agrião,produce,1020,fluent:Leafy green,approx,active,,Folha genérica
-spinach,Espinafre,produce,1030,fluent:Leafy green,approx,active,,Folha genérica
-chicory,Chicória,produce,1040,fluent:Leafy green,approx,active,,Folha genérica
-almeirao,Almeirão,produce,1050,fluent:Leafy green,approx,active,,Folha genérica
-napa_cabbage,Acelga,produce,1060,fluent:Leafy green,approx,active,,Folha genérica; no Brasil acelga é a couve-chinesa
-mustard_greens,Mostarda em folha,produce,1070,fluent:Leafy green,approx,active,,Folha genérica
-taioba,Taioba,produce,1080,fluent:Leafy green,approx,active,,Folha genérica
-ora_pro_nobis,Ora-pro-nóbis,produce,1090,fluent:Leafy green,approx,active,,Folha genérica
-roselle,Vinagreira,produce,1100,fluent:Leafy green,approx,active,,Folha genérica
-jambu,Jambu,produce,1110,fluent:Herb,approx,active,,Raminho genérico
-bean_sprout,Broto de feijão,produce,1120,fluent:Seedling,approx,active,,Muda no lugar do broto
-cheiro_verde,Cheiro-verde,produce,1130,fluent:Herb,approx,active,,Raminho genérico no lugar do maço
-parsley,Salsinha,produce,1140,fluent:Herb,approx,active,,Raminho genérico
-green_onion,Cebolinha,produce,1150,fluent:Herb,approx,active,,Raminho genérico
-cilantro,Coentro,produce,1160,fluent:Herb,approx,active,,Raminho genérico
-culantro,Chicória-do-pará,produce,1170,fluent:Herb,approx,active,,Raminho genérico
-basil,Manjericão,produce,1180,fluent:Herb,approx,active,,Raminho genérico
-mint,Hortelã,produce,1190,fluent:Herb,approx,active,,Raminho genérico
-rosemary,Alecrim,produce,1200,fluent:Herb,approx,active,,Raminho genérico
-thyme,Tomilho,produce,1210,fluent:Herb,approx,active,,Raminho genérico
-sage,Sálvia,produce,1220,fluent:Herb,approx,active,,Raminho genérico
-dill,Endro,produce,1230,fluent:Herb,approx,active,,Raminho genérico
-lemongrass,Capim-santo,produce,1240,fluent:Herb,approx,active,,Raminho genérico
-french_bread,Pão francês,bakery,10,own:french_bread,exact,active,,
-sliced_bread,Pão de forma,bakery,20,fluent:Bread,exact,active,,
-whole_wheat_bread,Pão integral,bakery,30,fluent:Bread,approx,active,,Pão de forma genérico
-italian_bread,Pão italiano,bakery,40,fluent:Bread,approx,active,,Pão de forma no lugar do pão redondo
-homemade_bread,Pão caseiro,bakery,50,fluent:Bread,exact,active,,
-milk_bread_roll,Bisnaguinha,bakery,60,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-baguette,Baguete,bakery,70,fluent:Baguette bread,exact,active,,
-pita_bread,Pão sírio,bakery,80,fluent:Flatbread,exact,active,,
-cheese_bread,Pão de queijo,bakery,90,own:cheese_bread,exact,active,,
-sweet_bread,Pão doce,bakery,100,fluent:Bread,approx,active,,Pão genérico
-sweet_braided_bread,Rosca,bakery,110,fluent:Bread,approx,active,,Pão genérico no lugar da rosca trançada
-cornbread,Broa,bakery,120,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-corn_bread,Pão de milho,bakery,130,fluent:Bread,approx,active,,Pão genérico
-potato_bread,Pão de batata,bakery,140,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-rye_bread,Pão de centeio,bakery,150,fluent:Bread,approx,active,,Pão genérico
-australian_bread,Pão australiano,bakery,160,fluent:Bread,approx,active,,Pão genérico
-gluten_free_bread,Pão sem glúten,bakery,170,fluent:Bread,approx,active,,Pão genérico
-hamburger_bun,Pão de hambúrguer,bakery,180,fluent:Hamburger,approx,active,,Sanduíche pronto no lugar do pão
-hot_dog_bun,Pão de cachorro-quente,bakery,190,fluent:Hot dog,approx,active,,Sanduíche pronto no lugar do pão
-croissant,Croissant,bakery,200,fluent:Croissant,exact,active,,
-cream_donut,Sonho,bakery,210,fluent:Doughnut,approx,active,,Rosquinha no lugar do sonho recheado
-cuca,Cuca,bakery,220,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Sul
-cake,Bolo,bakery,230,fluent:Shortcake,approx,active,,Fatia de bolo com morango
-cornmeal_cake,Bolo de fubá,bakery,240,fluent:Shortcake,approx,active,,Fatia de bolo genérica
-carrot_cake,Bolo de cenoura,bakery,250,fluent:Shortcake,approx,active,,Fatia de bolo genérica
-chocolate_cake,Bolo de chocolate,bakery,260,fluent:Shortcake,approx,active,,Fatia de bolo genérica
-corn_cake,Bolo de milho,bakery,270,fluent:Shortcake,approx,active,,Fatia de bolo genérica
-pamonha,Pamonha,bakery,275,fluent:Ear of corn,approx,active,,Espiga no lugar da pamonha
-cassava_cake,Bolo de mandioca,bakery,280,fluent:Shortcake,approx,active,,Fatia de bolo genérica
-birthday_cake,Bolo de aniversário,bakery,290,fluent:Birthday cake,exact,active,,
-honey_cake,Pão de mel,bakery,300,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-panettone,Panetone,bakery,310,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pudding,Pudim,bakery,320,fluent:Custard,exact,active,,
-savory_pie,Torta salgada,bakery,330,fluent:Pie,approx,active,,Torta genérica
-sweet_pie,Torta doce,bakery,340,fluent:Pie,exact,active,,
-empada,Empada,bakery,350,fluent:Pie,approx,active,,Torta no lugar da empadinha
-coxinha,Coxinha,bakery,360,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-esfiha,Esfiha,bakery,370,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sandwich,Sanduíche natural,bakery,380,fluent:Sandwich,exact,active,,
-ground_beef,Carne moída,meat,10,own:ground_beef,exact,active,,
-beef_steak,Bife,meat,20,fluent:Cut of meat,exact,active,,
-picanha,Picanha,meat,30,fluent:Cut of meat,exact,active,,
-top_sirloin,Alcatra,meat,40,fluent:Cut of meat,exact,active,,
-sirloin_steak,Contrafilé,meat,50,fluent:Cut of meat,exact,active,,
-tenderloin,Filé mignon,meat,60,fluent:Cut of meat,exact,active,,
-tri_tip,Maminha,meat,70,fluent:Cut of meat,approx,active,,Bife genérico
-flank_steak,Fraldinha,meat,80,fluent:Cut of meat,approx,active,,Bife genérico
-knuckle,Patinho,meat,90,fluent:Cut of meat,approx,active,,Bife genérico
-topside,Coxão mole,meat,100,fluent:Cut of meat,approx,active,,Bife genérico
-silverside,Coxão duro,meat,110,fluent:Cut of meat,approx,active,,Bife genérico
-eye_round,Lagarto,meat,120,fluent:Cut of meat,approx,active,,Bife genérico
-chuck,Acém,meat,130,fluent:Cut of meat,approx,active,,Bife genérico
-shoulder_clod,Paleta,meat,140,fluent:Cut of meat,approx,active,,Bife genérico
-beef_shank,Músculo,meat,150,fluent:Cut of meat,approx,active,,Bife genérico
-hump,Cupim,meat,160,fluent:Cut of meat,approx,active,,Bife genérico
-beef_ribs,Costela,meat,170,fluent:Meat on bone,approx,active,,Carne no osso genérica
-oxtail,Rabada,meat,180,fluent:Meat on bone,approx,active,,Carne no osso genérica
-cow_foot,Mocotó,meat,190,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-beef_liver,Fígado,meat,200,own:liver,exact,active,,
-tripe,Dobradinha,meat,210,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sun_dried_beef,Carne de sol,meat,220,own:dried_beef,approx,active,,Manta de carne-seca no lugar da carne de sol
-dried_beef,Carne-seca,meat,230,own:dried_beef,exact,active,,
-jerked_beef,Charque,meat,240,own:dried_beef,exact,active,,
-goat_meat,Carne de bode,meat,250,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Nordeste
-lamb,Carne de carneiro,meat,260,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pork_loin,Lombo,meat,270,fluent:Cut of meat,approx,active,,Bife genérico
-pork_chop,Bisteca,meat,280,fluent:Cut of meat,approx,active,,Bife genérico
-pork_ribs,Costela de porco,meat,290,fluent:Meat on bone,approx,active,,Carne no osso genérica
-pork_leg,Pernil,meat,300,fluent:Meat on bone,approx,active,,Carne no osso genérica
-pork_belly,Panceta,meat,310,fluent:Bacon,approx,active,,Bacon no lugar da barriga de porco
-pork_fat,Toucinho,meat,320,fluent:Bacon,approx,active,,Bacon no lugar do toucinho
-pork_rind,Torresmo,meat,330,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pork_feet,Pé de porco,meat,340,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pork_ear,Orelha de porco,meat,350,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-feijoada_kit,Kit feijoada,meat,360,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sausage,Linguiça,meat,370,own:sausage,exact,active,,
-tuscan_sausage,Linguiça toscana,meat,380,own:sausage,exact,active,,
-salsichao,Salsichão,meat,385,own:sausage,approx,active,,Linguiça comum; o salsichão é mais grosso; regional do Sul
-calabrese_sausage,Linguiça calabresa,meat,390,own:sausage,approx,active,,Linguiça fresca no lugar da calabresa curva
-chicken_sausage,Linguiça de frango,meat,400,own:sausage,exact,active,,
-paio,Paio,meat,410,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-whole_chicken,Frango,meat,420,own:whole_chicken,exact,active,,
-free_range_chicken,Frango caipira,meat,430,own:whole_chicken,exact,active,,
-chicken_breast,Peito de frango,meat,440,own:chicken_breast_tray,exact,active,,
-chicken_fillet,Filé de frango,meat,450,own:chicken_breast_tray,approx,active,,Peito na bandeja no lugar do filé
-chicken_drumstick,Coxa de frango,meat,460,fluent:Poultry leg,exact,active,,
-chicken_thigh,Sobrecoxa,meat,470,fluent:Poultry leg,approx,active,,Coxa no lugar da sobrecoxa
-chicken_wing,Asa de frango,meat,480,fluent:Poultry leg,approx,active,,Coxa no lugar da asa
-chicken_drumette,Coxinha da asa,meat,490,fluent:Poultry leg,exact,active,,
-chicken_heart,Coração de frango,meat,500,own:chicken_giblets,exact,active,,
-chicken_liver,Fígado de frango,meat,510,own:liver,approx,active,,Fígado de boi no lugar do de frango
-chicken_gizzard,Moela,meat,520,own:chicken_giblets,exact,active,,
-turkey,Peru,meat,530,own:whole_chicken,approx,active,,Frango inteiro no lugar do peru
-garlic_bread,Pão de alho,meat,540,,,active,,"Sem ícone Fluent; candidata ao complemento próprio; fica junto do açougue, para o churrasco"
-fish,Peixe,meat,550,fluent:Fish,exact,active,,
-fish_fillet,Filé de peixe,meat,560,fluent:Fish,approx,active,,Peixe inteiro no lugar do filé
-tilapia,Tilápia,meat,570,fluent:Fish,exact,active,,
-tilapia_fillet,Filé de tilápia,meat,580,fluent:Fish,approx,active,,Peixe inteiro no lugar do filé
-sardine,Sardinha,meat,590,fluent:Fish,exact,active,,
-hake,Pescada,meat,600,fluent:Fish,exact,active,,
-merluza,Merluza,meat,610,fluent:Fish,exact,active,,
-salmon,Salmão,meat,620,fluent:Fish,approx,active,,Peixe genérico; salmão costuma vir em posta ou filé
-cod,Bacalhau,meat,630,fluent:Fish,approx,active,,Peixe inteiro no lugar do bacalhau salgado
-dogfish,Cação,meat,640,fluent:Fish,approx,active,,Peixe genérico
-croaker,Corvina,meat,650,fluent:Fish,exact,active,,
-snook,Robalo,meat,660,fluent:Fish,exact,active,,
-tambaqui,Tambaqui,meat,670,fluent:Fish,exact,active,,Regional do Norte
-pirarucu,Pirarucu,meat,680,fluent:Fish,approx,active,,Peixe genérico; regional do Norte
-pintado,Pintado,meat,690,fluent:Fish,exact,active,,
-mullet,Tainha,meat,695,fluent:Fish,exact,active,,Regional do Sul e do Sudeste
-peacock_bass,Tucunaré,meat,700,fluent:Fish,exact,active,,
-shrimp,Camarão,meat,710,fluent:Shrimp,exact,active,,
-squid,Lula,meat,720,fluent:Squid,exact,active,,
-octopus,Polvo,meat,730,fluent:Octopus,exact,active,,
-crab,Caranguejo,meat,740,fluent:Crab,exact,active,,
-blue_crab,Siri,meat,750,fluent:Crab,approx,active,,Caranguejo no lugar do siri
-lobster,Lagosta,meat,760,fluent:Lobster,exact,active,,
-oyster,Ostra,meat,770,fluent:Oyster,exact,active,,
-mussel,Mexilhão,meat,780,fluent:Oyster,approx,active,,Ostra no lugar do mexilhão
-milk,Leite,deli_dairy,10,own:milk_carton,exact,active,,
-skim_milk,Leite desnatado,deli_dairy,20,own:milk_carton,exact,active,,
-semi_skimmed_milk,Leite semidesnatado,deli_dairy,30,own:milk_carton,exact,active,,
-lactose_free_milk,Leite sem lactose,deli_dairy,40,own:milk_carton,exact,active,,
-fermented_milk,Leite fermentado,deli_dairy,50,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-dairy_drink,Bebida láctea,deli_dairy,60,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-yogurt,Iogurte,deli_dairy,70,own:yogurt_cup,exact,active,,
-plain_yogurt,Iogurte natural,deli_dairy,80,own:yogurt_cup,exact,active,,
-greek_yogurt,Iogurte grego,deli_dairy,90,own:yogurt_cup,exact,active,,
-petit_suisse,Petit suisse,deli_dairy,100,own:yogurt_cup,approx,active,,Pote de iogurte no lugar dos potinhos
-curd,Coalhada,deli_dairy,110,own:yogurt_cup,approx,active,,Pote de iogurte no lugar do pote de coalhada
-butter,Manteiga,deli_dairy,120,fluent:Butter,exact,active,,
-clarified_butter,Manteiga de garrafa,deli_dairy,130,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Nordeste
-margarine,Margarina,deli_dairy,140,own:margarine_tub,exact,active,,
-fresh_cream,Creme de leite fresco,deli_dairy,150,own:cream_box,approx,active,,Caixinha no lugar do frasco do creme fresco
-cream_cheese_spread,Requeijão,deli_dairy,160,own:cream_cheese_cup,exact,active,,
-cream_cheese,Cream cheese,deli_dairy,170,own:cream_cheese_cup,approx,active,,Copo de requeijão no lugar do pote de cream cheese
-cheese,Queijo,deli_dairy,180,fluent:Cheese wedge,exact,active,,
-mozzarella,Muçarela,deli_dairy,190,fluent:Cheese wedge,approx,active,,Queijo amarelo genérico
-prato_cheese,Queijo prato,deli_dairy,200,fluent:Cheese wedge,exact,active,,
-minas_cheese,Queijo minas,deli_dairy,210,own:minas_cheese,exact,active,,
-cured_minas_cheese,Queijo minas padrão,deli_dairy,220,fluent:Cheese wedge,exact,active,,
-coalho_cheese,Queijo coalho,deli_dairy,230,own:coalho_cheese,exact,active,,Espeto de queijo coalho tostado
-colonial_cheese,Queijo colonial,deli_dairy,235,fluent:Cheese wedge,exact,active,,Regional do Sul
-parmesan,Parmesão,deli_dairy,240,fluent:Cheese wedge,exact,active,,
-grated_cheese,Queijo ralado,deli_dairy,250,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-provolone,Provolone,deli_dairy,260,fluent:Cheese wedge,approx,active,,Queijo genérico
-gorgonzola,Gorgonzola,deli_dairy,270,fluent:Cheese wedge,approx,active,,Queijo genérico
-gouda,Queijo gouda,deli_dairy,280,fluent:Cheese wedge,exact,active,,
-brie,Queijo brie,deli_dairy,290,fluent:Cheese wedge,approx,active,,Queijo genérico
-canastra_cheese,Queijo canastra,deli_dairy,300,fluent:Cheese wedge,exact,active,,
-reino_cheese,Queijo do reino,deli_dairy,310,fluent:Cheese wedge,approx,active,,Queijo genérico
-butter_cheese,Queijo manteiga,deli_dairy,320,fluent:Cheese wedge,approx,active,,Queijo genérico; regional do Nordeste
-ricotta,Ricota,deli_dairy,330,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cottage_cheese,Queijo cottage,deli_dairy,340,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-egg,Ovo,deli_dairy,350,fluent:Egg,exact,active,,
-free_range_egg,Ovo caipira,deli_dairy,360,fluent:Egg,exact,active,,
-quail_egg,Ovo de codorna,deli_dairy,370,fluent:Egg,approx,active,,Ovo de galinha no lugar do de codorna
-ham,Presunto,deli_dairy,380,own:ham,exact,active,,
-ham_product,Apresuntado,deli_dairy,390,own:ham,approx,active,,Presunto no lugar do apresuntado
-mortadella,Mortadela,deli_dairy,400,own:mortadella,exact,active,,
-salami,Salame,deli_dairy,410,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-colonial_salami,Salame colonial,deli_dairy,415,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Sul
-turkey_breast,Peito de peru,deli_dairy,420,own:ham,approx,active,,Presunto no lugar do peito de peru
-hot_dog_sausage,Salsicha,deli_dairy,430,own:hot_dog_sausages,exact,active,,
-bacon,Bacon,deli_dairy,440,fluent:Bacon,exact,active,,
-coppa,Copa,deli_dairy,450,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-canadian_bacon,Lombo canadense,deli_dairy,460,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pate,Patê,deli_dairy,470,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pastry_dough,Massa de pastel,deli_dairy,480,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-fresh_pasta,Macarrão fresco,deli_dairy,490,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-tofu,Tofu,deli_dairy,500,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cooking_oil,Óleo,pantry,620,own:cooking_oil,exact,active,,
-tapioca_starch,Goma de tapioca,pantry,340,own:tapioca_starch,exact,active,,
-massa_puba,Massa puba,pantry,345,,,active,,Sem ícone Fluent; candidata ao complemento próprio; mandioca fermentada do Norte e do Nordeste
-laundry_powder,Sabão em pó,cleaning,10,own:laundry_powder_box,exact,active,,
-liquid_laundry_detergent,Sabão líquido,cleaning,20,own:fabric_softener_bottle,approx,active,,Frasco de amaciante no lugar do sabão líquido
-laundry_bar_soap,Sabão em barra,cleaning,30,fluent:Soap,exact,active,,
-coconut_soap,Sabão de coco,cleaning,40,fluent:Soap,exact,active,,
-fabric_softener,Amaciante,cleaning,50,own:fabric_softener_bottle,exact,active,,
-stain_remover,Tira-manchas,cleaning,60,own:laundry_powder_box,approx,active,,Caixa de sabão em pó no lugar do tira-manchas
-bleach,Água sanitária,cleaning,70,own:bleach_jug,exact,active,,
-non_chlorine_bleach,Alvejante sem cloro,cleaning,80,own:bleach_jug,approx,active,,Galão de água sanitária no lugar do alvejante
-ironing_aid,Passa-roupa,cleaning,90,,,active,,Sem ícone Fluent; candidata ao complemento próprio; facilitador de passar roupa
-dish_detergent,Detergente,cleaning,100,own:dish_detergent_bottle,exact,active,,
-disinfectant,Desinfetante,cleaning,110,own:disinfectant_bottle,exact,active,,
-multipurpose_cleaner,Limpador multiuso,cleaning,120,own:dish_detergent_bottle,approx,active,,Frasco de detergente no lugar do multiuso
-cleaning_alcohol,Álcool,cleaning,130,own:alcohol_bottle,exact,active,,Álcool líquido de limpeza; o álcool em gel fica em higiene
-glass_cleaner,Limpa-vidros,cleaning,140,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-bathroom_cleaner,Limpador de banheiro,cleaning,150,own:disinfectant_bottle,approx,active,,Frasco de desinfetante no lugar do limpador
-degreaser,Desengordurante,cleaning,160,own:dish_detergent_bottle,approx,active,,Frasco de detergente no lugar do desengordurante
-scouring_cleaner,Saponáceo,cleaning,170,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-floor_wax,Cera para piso,cleaning,180,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-furniture_polish,Lustra-móveis,cleaning,190,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-toilet_bowl_block,Pedra sanitária,cleaning,200,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-air_freshener,Aromatizador de ambiente,cleaning,210,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-caustic_soda,Soda cáustica,cleaning,220,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-mothballs,Naftalina,cleaning,230,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-insecticide,Inseticida,cleaning,240,fluent:Mosquito,approx,active,,Mosquito no lugar do spray
-plugin_repellent,Repelente de tomada,cleaning,250,fluent:Mosquito,approx,active,,Mosquito no lugar do aparelho
-rat_poison,Veneno para rato,cleaning,260,fluent:Mouse trap,approx,active,,Ratoeira no lugar do veneno
-mouse_trap,Ratoeira,cleaning,270,fluent:Mouse trap,exact,active,,
-sponge,Esponja,cleaning,280,fluent:Sponge,exact,active,,
-steel_wool,Palha de aço,cleaning,290,own:steel_wool,exact,active,,
-scrub_brush,Escova de limpeza,cleaning,300,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-floor_cloth,Pano de chão,cleaning,310,own:cleaning_cloth,approx,active,,Pano dobrado no lugar do pano de chão
-dish_towel,Pano de prato,cleaning,320,own:cleaning_cloth,exact,active,,
-cleaning_wipe,Pano multiuso,cleaning,330,own:cleaning_cloth,approx,active,,Pano dobrado no lugar do pano multiuso
-flannel,Flanela,cleaning,340,own:cleaning_cloth,approx,active,,Pano dobrado no lugar da flanela
-broom,Vassoura,cleaning,350,fluent:Broom,exact,active,,
-squeegee,Rodo,cleaning,360,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-mop,Esfregão,cleaning,370,,,active,,Sem ícone Fluent; candidata ao complemento próprio; também chamado de mop
-dustpan,Pá de lixo,cleaning,380,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-bucket,Balde,cleaning,390,fluent:Bucket,exact,active,,
-cleaning_gloves,Luva de limpeza,cleaning,400,fluent:Gloves,approx,active,,Luva de frio no lugar da de borracha
-plunger,Desentupidor,cleaning,410,fluent:Plunger,exact,active,,
-trash_bag,Saco de lixo,cleaning,420,own:trash_bag_roll,exact,active,,
-trash_can,Lixeira,cleaning,430,fluent:Wastebasket,exact,active,,
-clothespin,Prendedor de roupa,cleaning,440,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-clothesline,Varal,cleaning,450,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-paper_towel,Papel-toalha,cleaning,460,own:paper_towel_roll,exact,active,,
-napkin,Guardanapo,cleaning,470,own:paper_napkin,exact,active,,
-aluminum_foil,Papel-alumínio,cleaning,480,own:foil_roll,exact,active,,
-plastic_wrap,Filme plástico,cleaning,490,own:foil_roll,approx,active,,Rolo de papel-alumínio no lugar do filme plástico
-parchment_paper,Papel-manteiga,cleaning,500,own:foil_roll,approx,active,,Rolo de papel-alumínio no lugar do papel-manteiga
-food_bag,Saco para alimentos,cleaning,510,,,active,,Sem ícone Fluent; candidata ao complemento próprio; saco plástico de guardar comida e congelar
-toilet_paper,Papel higiênico,personal_care,10,fluent:Roll of paper,exact,active,,
-wet_wipes,Lenço umedecido,personal_care,20,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-tissues,Lenço de papel,personal_care,30,own:paper_napkin,approx,active,,Guardanapo no lugar do lenço de papel
-bath_soap,Sabonete,personal_care,40,fluent:Soap,exact,active,,
-liquid_soap,Sabonete líquido,personal_care,50,fluent:Lotion bottle,approx,active,,Frasco genérico
-shampoo,Xampu,personal_care,60,fluent:Lotion bottle,approx,active,,Frasco genérico
-conditioner,Condicionador,personal_care,70,fluent:Lotion bottle,approx,active,,Frasco genérico
-hair_cream,Creme de cabelo,personal_care,80,fluent:Lotion bottle,approx,active,,Frasco genérico
-hair_dye,Tintura de cabelo,personal_care,90,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-comb,Pente,personal_care,100,fluent:Hair pick,approx,active,,Garfo de cabelo no lugar do pente
-hairbrush,Escova de cabelo,personal_care,110,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-hair_tie,Elástico de cabelo,personal_care,120,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-toothpaste,Creme dental,personal_care,130,own:toothpaste_tube,exact,active,,
-toothbrush,Escova de dente,personal_care,140,fluent:Toothbrush,exact,active,,
-dental_floss,Fio dental,personal_care,150,fluent:Thread,approx,active,,Carretel de linha no lugar do fio
-mouthwash,Enxaguante bucal,personal_care,160,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-denture_adhesive,Fixador de dentadura,personal_care,170,own:denture,approx,active,,Dentadura no lugar do fixador
-denture_cleaner,Limpador de dentadura,personal_care,180,own:denture,approx,active,,Dentadura no lugar do limpador
-deodorant,Desodorante,personal_care,190,own:deodorant,exact,active,,
-body_lotion,Hidratante,personal_care,200,fluent:Lotion bottle,exact,active,,
-sunscreen,Protetor solar,personal_care,210,fluent:Lotion bottle,approx,active,,Frasco genérico
-insect_repellent,Repelente,personal_care,220,fluent:Mosquito,approx,active,,Mosquito no lugar do frasco
-razor,Aparelho de barbear,personal_care,230,fluent:Razor,exact,active,,
-shaving_cream,Espuma de barbear,personal_care,240,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cotton_swab,Cotonete,personal_care,250,,,active,,Sem ícone Fluent; candidata ao complemento próprio; nome de marca que virou nome do produto
-cotton,Algodão,personal_care,260,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-nail_clipper,Cortador de unha,personal_care,270,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-nail_polish,Esmalte,personal_care,280,fluent:Nail polish,exact,active,,
-nail_polish_remover,Acetona,personal_care,290,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-lipstick,Batom,personal_care,300,fluent:Lipstick,exact,active,,
-perfume,Perfume,personal_care,310,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-talcum,Talco,personal_care,320,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sanitary_pad,Absorvente,personal_care,330,own:sanitary_pad,exact,active,,
-adult_diaper,Fralda geriátrica,personal_care,340,own:diaper,exact,active,,
-baby_diaper,Fralda infantil,personal_care,350,own:diaper,approx,active,,Mesma fralda da geriátrica
-baby_bottle,Mamadeira,personal_care,360,fluent:Baby bottle,exact,active,,
-hand_sanitizer,Álcool em gel,personal_care,370,own:alcohol_bottle,approx,active,,Frasco de álcool no lugar do frasco de gel
-condom,Preservativo,personal_care,380,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-bandage,Curativo,personal_care,390,fluent:Adhesive bandage,exact,active,,
-gauze,Gaze,personal_care,400,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-medical_tape,Esparadrapo,personal_care,410,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-elastic_bandage,Atadura,personal_care,420,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-hydrogen_peroxide,Água oxigenada,personal_care,430,own:medicine_bottle,approx,active,,Frasco de remédio genérico
-antiseptic,Antisséptico,personal_care,440,own:medicine_bottle,approx,active,,Frasco de remédio genérico
-saline,Soro fisiológico,personal_care,450,own:medicine_bottle,approx,active,,Frasco de remédio genérico
-rehydration_salts,Soro de reidratação,personal_care,460,own:medicine_bottle,approx,active,,Frasco de remédio genérico
-thermometer,Termômetro,personal_care,470,fluent:Thermometer,exact,active,,
-face_mask,Máscara descartável,personal_care,480,fluent:Face with medical mask,approx,active,,Rosto com máscara no lugar da máscara
-eye_drops,Colírio,personal_care,490,own:eye_drops,exact,active,,
-medicine,Remédio,personal_care,500,fluent:Pill,exact,active,,
-vitamin,Vitamina,personal_care,510,fluent:Pill,approx,active,,Comprimido genérico; não confundir com a bebida
-dipyrone,Dipirona,personal_care,520,fluent:Pill,approx,active,,Comprimido genérico
-paracetamol,Paracetamol,personal_care,530,fluent:Pill,approx,active,,Comprimido genérico
-ibuprofen,Ibuprofeno,personal_care,540,fluent:Pill,approx,active,,Comprimido genérico
-antacid,Antiácido,personal_care,550,fluent:Pill,approx,active,,Comprimido genérico
-dewormer,Vermífugo,personal_care,560,fluent:Pill,approx,active,,Comprimido genérico; também o de pet
-cough_syrup,Xarope,personal_care,570,own:medicine_bottle,exact,active,,
-ointment,Pomada,personal_care,580,own:toothpaste_tube,approx,active,,Tubo de creme dental no lugar da pomada
-throat_lozenge,Pastilha para garganta,personal_care,590,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-syringe,Seringa,personal_care,600,fluent:Syringe,exact,active,,
-glucose_strip,Fita de glicemia,personal_care,610,own:glucose_strip,exact,active,,
-pill_organizer,Porta-comprimidos,personal_care,620,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-hot_water_bottle,Bolsa térmica,personal_care,630,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-reading_glasses,Óculos de leitura,personal_care,640,fluent:Glasses,exact,active,,
-hearing_aid_battery,Pilha de aparelho auditivo,personal_care,650,fluent:Battery,approx,active,,Pilha comum no lugar da pilha-botão
-dog_food,Ração de cachorro,pet,10,fluent:Dog face,approx,active,,Cachorro no lugar do pacote
-wet_dog_food,Sachê de cachorro,pet,20,fluent:Dog face,approx,active,,Cachorro no lugar do sachê
-dog_treat,Petisco de cachorro,pet,30,fluent:Bone,exact,active,,
-dog_bone,Osso para cachorro,pet,40,fluent:Bone,exact,active,,
-cat_food,Ração de gato,pet,50,fluent:Cat face,approx,active,,Gato no lugar do pacote
-wet_cat_food,Sachê de gato,pet,60,fluent:Cat face,approx,active,,Gato no lugar do sachê
-cat_treat,Petisco de gato,pet,70,fluent:Cat face,approx,active,,Gato no lugar do petisco
-cat_litter,Areia de gato,pet,80,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-puppy_pad,Tapete higiênico,pet,90,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-poop_bag,Saquinho para cocô,pet,100,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-bird_seed,Alpiste,pet,110,fluent:Bird,approx,active,,Pássaro no lugar do pacote
-bird_food,Ração de pássaro,pet,120,fluent:Bird,approx,active,,Pássaro no lugar do pacote
-fish_food,Ração de peixe,pet,130,fluent:Tropical fish,approx,active,,Peixe no lugar do pote
-rodent_food,Ração de roedor,pet,140,fluent:Hamster,approx,active,,Hamster no lugar do pacote
-flea_treatment,Antipulgas,pet,150,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pet_shampoo,Xampu de cachorro,pet,160,fluent:Lotion bottle,approx,active,,Frasco genérico
-pet_collar,Coleira,pet,170,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pet_bowl,Comedouro,pet,180,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pet_toy,Brinquedo para pet,pet,190,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-battery,Pilha,other,10,fluent:Battery,exact,active,,
-light_bulb,Lâmpada,other,20,fluent:Light bulb,exact,active,,
-candle,Vela,other,30,fluent:Candle,exact,active,,
-birthday_candle,Vela de aniversário,other,40,fluent:Candle,approx,active,,Vela comum no lugar da de aniversário
-matches,Fósforo,other,50,fluent:Fire,approx,active,,Fogo no lugar da caixa de fósforo
-lighter,Isqueiro,other,60,fluent:Fire,approx,active,,Fogo no lugar do isqueiro
-charcoal,Carvão,other,70,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cooking_gas,Gás de cozinha,other,80,own:cooking_gas,exact,active,,
-extension_cord,Extensão,other,90,fluent:Electric plug,approx,active,,Tomada no lugar da extensão
-plug_adapter,Adaptador de tomada,other,100,fluent:Electric plug,approx,active,,Tomada no lugar do adaptador
-adhesive_tape,Fita adesiva,other,110,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-glue,Cola,other,120,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-scissors,Tesoura,other,130,fluent:Scissors,exact,active,,
-pen,Caneta,other,140,fluent:Pen,exact,active,,
-notebook,Caderno,other,150,fluent:Notebook,exact,active,,
-envelope,Envelope,other,160,fluent:Envelope,exact,active,,
-sewing_thread,Linha de costura,other,170,fluent:Thread,exact,active,,
-sewing_needle,Agulha de costura,other,180,fluent:Sewing needle,exact,active,,
-safety_pin,Alfinete,other,190,fluent:Safety pin,exact,active,,
-disposable_cup,Copo descartável,other,200,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-disposable_plate,Prato descartável,other,210,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-disposable_cutlery,Talher descartável,other,220,fluent:Fork and knife,approx,active,,Talher comum no lugar do descartável
-straw,Canudo,other,230,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-balloon,Balão de festa,other,240,fluent:Balloon,exact,active,,
-gift_wrap,Papel de presente,other,250,fluent:Wrapped gift,approx,active,,Presente embrulhado no lugar do papel
-gift,Presente,other,260,fluent:Wrapped gift,exact,active,,
-flowers,Flores,other,270,fluent:Bouquet,exact,active,,
-potting_soil,Terra para plantas,other,280,fluent:Seedling,approx,active,,Muda no lugar do saco de terra
-reusable_bag,Sacola retornável,other,290,fluent:Shopping bags,approx,active,,Sacolas de compras genéricas
-socks,Meia,other,300,fluent:Socks,exact,active,,
-flip_flops,Chinelo,other,310,fluent:Thong sandal,exact,active,,
-umbrella,Guarda-chuva,other,320,fluent:Umbrella,exact,active,,
-newspaper,Jornal,other,330,fluent:Newspaper,exact,active,,
-phone_credit,Recarga de celular,other,340,fluent:Mobile phone,approx,active,,Celular no lugar da recarga
-rice,Arroz,pantry,10,own:rice_package,exact,active,,
-brown_rice,Arroz integral,pantry,20,own:rice_package,exact,active,,
-parboiled_rice,Arroz parboilizado,pantry,30,own:rice_package,exact,active,,
-beans,Feijão,pantry,40,own:beans_package,exact,active,,
-carioca_beans,Feijão carioca,pantry,50,own:beans_package,exact,active,,
-black_beans,Feijão preto,pantry,60,own:black_beans_package,exact,active,,
-blackeyed_peas,Feijão-fradinho,pantry,70,own:beans_package,approx,active,,Pacote com grão carioca
-cowpea,Feijão-de-corda,pantry,80,own:beans_package,approx,active,,"Pacote com grão carioca; o fresco é o feijão-verde, no Hortifrúti"
-red_beans,Feijão vermelho,pantry,90,own:beans_package,approx,active,,Pacote com grão carioca
-white_beans,Feijão branco,pantry,100,own:beans_package,approx,active,,Pacote com grão carioca
-lentil,Lentilha,pantry,110,fluent:Beans,approx,active,,"Grãos soltos, não o pacote"
-chickpea,Grão-de-bico,pantry,120,fluent:Beans,approx,active,,"Grãos soltos, não o pacote"
-dried_peas,Ervilha seca,pantry,130,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-textured_soy,Proteína de soja,pantry,140,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-oats,Aveia,pantry,150,own:oats_box,exact,active,,
-granola,Granola,pantry,160,fluent:Bowl with spoon,approx,active,,Tigela no lugar do pacote
-breakfast_cereal,Cereal matinal,pantry,170,fluent:Bowl with spoon,approx,active,,Tigela no lugar da caixa
-popcorn_kernels,Milho de pipoca,pantry,180,fluent:Popcorn,approx,active,,"Pipoca pronta, não o grão"
-microwave_popcorn,Pipoca de micro-ondas,pantry,190,fluent:Popcorn,approx,active,,"Pipoca pronta, não o saquinho"
-hominy,Canjica,pantry,200,,,active,,"Sem ícone Fluent; candidata ao complemento próprio; no Nordeste, canjica é o creme de milho (mungunzá é o grão)"
-chia,Chia,pantry,210,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-flaxseed,Linhaça,pantry,220,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-wheat_flour,Farinha de trigo,pantry,230,own:wheat_flour_package,exact,active,,
-cassava_flour,Farinha de mandioca,pantry,240,own:cassava_flour_package,exact,active,,
-farinha_dagua,Farinha d'água,pantry,250,own:cassava_flour_package,approx,active,,Pacote de farinha de mandioca; regional do Norte
-farofa_mix,Farofa pronta,pantry,260,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cornmeal,Fubá,pantry,270,own:cornmeal_package,exact,active,,
-flocao,Flocão,pantry,280,own:cornmeal_package,exact,active,,"Mesmo pacote do fubá; regional do Nordeste, para cuscuz"
-corn_flakes_flour,Farinha de milho,pantry,290,,,active,,"Sem ícone Fluent; candidata ao complemento próprio; a de flocos, para farofa"
-cornstarch,Amido de milho,pantry,300,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-breadcrumbs,Farinha de rosca,pantry,310,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sweet_cassava_starch,Polvilho doce,pantry,320,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sour_cassava_starch,Polvilho azedo,pantry,330,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-granulated_tapioca,Tapioca granulada,pantry,350,own:tapioca_starch,approx,active,,Saco de goma no lugar do pacote de flocos
-sago,Sagu,pantry,360,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-baking_powder,Fermento em pó,pantry,370,own:baking_powder_can,exact,active,,
-dry_yeast,Fermento biológico,pantry,380,own:baking_powder_can,approx,active,,Lata de fermento em pó no lugar do sachê
-cake_mix,Mistura para bolo,pantry,390,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-gelatin,Gelatina,pantry,400,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pudding_mix,Pó para pudim,pantry,410,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-malted_milk_flour,Farinha láctea,pantry,420,own:powdered_milk_can,approx,active,,Lata de leite em pó no lugar da farinha láctea
-pasta,Macarrão,pantry,430,own:pasta_package,exact,active,,
-spaghetti,Espaguete,pantry,440,own:pasta_package,exact,active,,
-fusilli,Macarrão parafuso,pantry,450,own:pasta_package,approx,active,,Pacote de espaguete
-penne,Macarrão penne,pantry,460,own:pasta_package,approx,active,,Pacote de espaguete
-soup_pasta,Macarrão para sopa,pantry,470,own:pasta_package,approx,active,,Pacote de espaguete
-lasagna_sheets,Massa de lasanha,pantry,480,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-instant_noodles,Macarrão instantâneo,pantry,490,fluent:Steaming bowl,approx,active,,Tigela de sopa no lugar do pacotinho
-tomato_sauce,Molho de tomate,pantry,500,own:tomato_sauce,exact,active,,
-tomato_paste,Extrato de tomate,pantry,510,own:tomato_sauce,approx,active,,Caixinha de molho no lugar da latinha ou do sachê
-peeled_tomatoes,Tomate pelado,pantry,520,fluent:Canned food,approx,active,,Lata genérica
-mayonnaise,Maionese,pantry,530,own:sauce_squeeze_bottle,exact,active,,
-ketchup,Ketchup,pantry,540,own:sauce_squeeze_bottle,approx,active,,Bisnaga da maionese; falta a cor do ketchup
-mustard,Mostarda,pantry,550,own:sauce_squeeze_bottle,approx,active,,Bisnaga da maionese; falta a cor da mostarda; a folha fica no Hortifrúti
-soy_sauce,Molho shoyu,pantry,560,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-hot_sauce,Molho de pimenta,pantry,570,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-worcestershire_sauce,Molho inglês,pantry,580,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-vinegar,Vinagre,pantry,590,own:vinegar,exact,active,,
-olive_oil,Azeite,pantry,600,own:olive_oil,exact,active,,
-palm_oil,Azeite de dendê,pantry,610,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-tucupi,Tucupi,pantry,615,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Norte
-lard,Banha,pantry,630,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-coconut_milk,Leite de coco,pantry,640,fluent:Coconut,approx,active,,Coco no lugar do vidrinho
-grated_coconut,Coco ralado,pantry,650,fluent:Coconut,approx,active,,Coco no lugar do pacote
-condensed_milk,Leite condensado,pantry,660,own:condensed_milk_box,exact,active,,
-table_cream,Creme de leite,pantry,670,own:cream_box,exact,active,,O fresco fica em Frios e laticínios
-powdered_milk,Leite em pó,pantry,680,own:powdered_milk_can,exact,active,,
-salt,Sal,pantry,690,fluent:Salt,exact,active,,
-coarse_salt,Sal grosso,pantry,700,fluent:Salt,approx,active,,Saleiro no lugar do pacote
-sugar,Açúcar,pantry,710,own:sugar_package,exact,active,,
-brown_sugar,Açúcar mascavo,pantry,720,own:sugar_package,approx,active,,Pacote de açúcar branco; o mascavo é escuro
-demerara_sugar,Açúcar demerara,pantry,730,own:sugar_package,approx,active,,Pacote de açúcar branco; o demerara é dourado
-sweetener,Adoçante,pantry,740,own:sweetener,exact,active,,
-honey,Mel,pantry,750,fluent:Honey pot,exact,active,,
-cane_syrup,Melado,pantry,755,fluent:Honey pot,approx,active,,Pote de mel no lugar do melado de cana
-rapadura,Rapadura,pantry,760,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-black_pepper,Pimenta-do-reino,pantry,770,own:spice_jar,approx,active,,Pote de tempero genérico; a pimenta fresca fica no Hortifrúti
-seasoning_mix,Tempero pronto,pantry,780,own:bouillon_cube,approx,active,,Caldo em tablete no lugar do tempero pronto
-bouillon_cube,Caldo em tablete,pantry,790,own:bouillon_cube,exact,active,,
-colorau,Colorau,pantry,800,own:spice_jar,approx,active,,Pote de tempero genérico
-turmeric,Açafrão,pantry,810,own:spice_jar,approx,active,,Pote de tempero genérico
-cumin,Cominho,pantry,820,own:spice_jar,approx,active,,Pote de tempero genérico
-paprika,Páprica,pantry,830,own:spice_jar,approx,active,,Pote de tempero genérico
-oregano,Orégano,pantry,840,fluent:Herb,approx,active,,Erva genérica
-bay_leaf,Louro,pantry,850,fluent:Herb,approx,active,,Erva genérica
-cinnamon,Canela,pantry,860,own:spice_jar,approx,active,,Pote de tempero genérico
-clove,Cravo,pantry,870,own:spice_jar,approx,active,,Pote de tempero genérico
-nutmeg,Noz-moscada,pantry,880,own:spice_jar,approx,active,,Pote de tempero genérico
-canned_corn,Milho em lata,pantry,890,fluent:Canned food,exact,active,,
-canned_peas,Ervilha em lata,pantry,900,fluent:Canned food,exact,active,,
-canned_mixed_vegetables,Seleta de legumes,pantry,910,fluent:Canned food,exact,active,,
-canned_tuna,Atum em lata,pantry,920,fluent:Canned food,exact,active,,
-canned_sardine,Sardinha em lata,pantry,930,fluent:Canned food,exact,active,,A fresca fica no Açougue e peixaria
-olives,Azeitona,pantry,940,fluent:Olive,exact,active,,
-heart_of_palm,Palmito,pantry,950,fluent:Jar,approx,active,,Pote genérico
-pickles,Pepino em conserva,pantry,960,fluent:Jar,approx,active,,Pote genérico
-peach_in_syrup,Pêssego em calda,pantry,970,fluent:Canned food,approx,active,,Lata genérica
-coffee,Café,pantry,980,own:coffee_package,exact,active,,
-instant_coffee,Café solúvel,pantry,990,fluent:Hot beverage,approx,active,,"Xícara, não o vidro"
-coffee_capsule,Café em cápsula,pantry,1000,fluent:Hot beverage,approx,active,,"Xícara, não a cápsula"
-coffee_filter,Filtro de café,pantry,1010,own:coffee_filter,exact,active,,
-tea,Chá,pantry,1020,fluent:Teacup without handle,approx,active,,"Xícara, não a caixinha"
-chamomile_tea,Chá de camomila,pantry,1030,fluent:Teacup without handle,approx,active,,"Xícara, não a caixinha"
-boldo_tea,Chá de boldo,pantry,1040,fluent:Teacup without handle,approx,active,,"Xícara, não a caixinha"
-mate_tea,Chá-mate,pantry,1050,fluent:Teacup without handle,approx,active,,"Xícara, não a caixinha"
-yerba_mate,Erva-mate,pantry,1060,fluent:Mate,exact,active,,
-chocolate_drink_mix,Achocolatado,pantry,1070,own:chocolate_drink_mix,exact,active,,
-cocoa_powder,Chocolate em pó,pantry,1080,own:chocolate_drink_mix,approx,active,,Lata de achocolatado
-jam,Geleia,pantry,1090,fluent:Jar,approx,active,,Pote genérico
-peanut_butter,Pasta de amendoim,pantry,1100,fluent:Peanuts,approx,active,,Amendoim no lugar do pote
-doce_de_leite,Doce de leite,pantry,1110,fluent:Jar,approx,active,,Pote genérico
-biscuit,Biscoito,pantry,1120,own:cookie_package,exact,active,,
-cream_cracker,Biscoito cream cracker,pantry,1130,own:cookie_package,exact,active,,
-water_cracker,Biscoito água e sal,pantry,1140,own:cookie_package,exact,active,,
-cornstarch_cookie,Biscoito maisena,pantry,1150,own:cookie_package,approx,active,,Pacote de bolacha salgada
-sandwich_cookie,Biscoito recheado,pantry,1160,own:cookie_package,approx,active,,Pacote de bolacha salgada
-wafer,Biscoito wafer,pantry,1170,own:cookie_package,approx,active,,Pacote de bolacha salgada
-whole_wheat_cookie,Biscoito integral,pantry,1180,own:cookie_package,approx,active,,Pacote de bolacha salgada
-cookie,Cookie,pantry,1190,fluent:Cookie,exact,active,,
-polvilho_biscuit,Biscoito de polvilho,pantry,1200,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-rosquinha,Rosquinha,pantry,1210,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-rice_cracker,Biscoito de arroz,pantry,1220,fluent:Rice cracker,approx,active,,Biscoito japonês no lugar do redondo
-toast,Torrada,pantry,1230,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-cereal_bar,Barra de cereal,pantry,1240,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-chocolate,Chocolate,pantry,1250,fluent:Chocolate bar,exact,active,,
-bonbon,Bombom,pantry,1260,fluent:Chocolate bar,approx,active,,Barra no lugar do bombom
-candy,Bala,pantry,1270,fluent:Candy,exact,active,,
-lollipop,Pirulito,pantry,1280,fluent:Lollipop,exact,active,,
-chewing_gum,Chiclete,pantry,1290,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sprinkles,Granulado,pantry,1300,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-guava_paste,Goiabada,pantry,1310,own:guava,approx,active,,Goiaba no lugar da lata de goiabada
-bananada,Bananada,pantry,1320,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-pacoca,Paçoca,pantry,1330,fluent:Peanuts,approx,active,,Amendoim no lugar do doce
-pe_de_moleque,Pé de moleque,pantry,1340,fluent:Peanuts,approx,active,,Amendoim no lugar do doce
-cocada,Cocada,pantry,1350,fluent:Coconut,approx,active,,Coco no lugar do doce
-potato_chips,Batata chips,pantry,1360,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-straw_potatoes,Batata palha,pantry,1370,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-packaged_snack,Salgadinho de pacote,pantry,1380,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-peanuts,Amendoim,pantry,1390,fluent:Peanuts,exact,active,,
-cashew_nut,Castanha de caju,pantry,1400,fluent:Chestnut,approx,active,,Castanha genérica
-brazil_nut,Castanha-do-pará,pantry,1410,fluent:Chestnut,approx,active,,Castanha genérica
-walnut,Noz,pantry,1420,fluent:Chestnut,approx,active,,Castanha genérica
-almond,Amêndoa,pantry,1430,fluent:Chestnut,approx,active,,Castanha genérica
-raisins,Uva-passa,pantry,1440,fluent:Grapes,approx,active,,Uva fresca no lugar da passa
-prunes,Ameixa seca,pantry,1450,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-instant_soup,Sopa pronta,pantry,1460,fluent:Steaming bowl,approx,active,,Tigela no lugar do pacote
-water,Água,beverages,10,own:water_bottle,exact,active,,
-water_jug,Galão de água,beverages,20,own:water_jug,exact,active,,
-sparkling_water,Água com gás,beverages,30,own:water_bottle,exact,active,,
-tonic_water,Água tônica,beverages,40,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-coconut_water,Água de coco,beverages,50,fluent:Coconut,approx,active,,Coco no lugar da caixinha
-soda,Refrigerante,beverages,60,own:soda_bottle,exact,active,,
-guarana,Guaraná,beverages,70,own:soda_bottle,exact,active,,
-cajuina,Cajuína,beverages,75,,,active,,Sem ícone Fluent; candidata ao complemento próprio; regional do Nordeste
-juice,Suco,beverages,80,fluent:Beverage box,exact,active,,Suco de caixinha
-juice_concentrate,Suco concentrado,beverages,90,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-powdered_drink,Suco em pó,beverages,100,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-iced_tea,Chá gelado,beverages,110,own:soda_bottle,exact,active,,
-chocolate_milk,Achocolatado de caixinha,beverages,120,fluent:Beverage box,approx,active,,Caixinha de suco no lugar da de leite
-soy_drink,Bebida de soja,beverages,130,fluent:Glass of milk,approx,active,,Copo de leite
-plant_milk,Bebida vegetal,beverages,140,fluent:Glass of milk,approx,active,,Copo de leite
-energy_drink,Energético,beverages,150,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-sports_drink,Isotônico,beverages,160,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-beer,Cerveja,beverages,170,fluent:Beer mug,exact,active,,
-non_alcoholic_beer,Cerveja sem álcool,beverages,180,fluent:Beer mug,approx,active,,Mesmo ícone da cerveja
-wine,Vinho,beverages,190,fluent:Wine glass,exact,active,,
-sparkling_wine,Espumante,beverages,200,fluent:Bottle with popping cork,exact,active,,
-cider,Sidra,beverages,210,fluent:Bottle with popping cork,approx,active,,Mesmo ícone do espumante
-cachaca,Cachaça,beverages,220,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-vodka,Vodca,beverages,230,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-whisky,Uísque,beverages,240,fluent:Tumbler glass,exact,active,,
-gin,Gim,beverages,250,fluent:Cocktail glass,approx,active,,Taça de drinque
-cognac,Conhaque,beverages,260,fluent:Tumbler glass,approx,active,,Copo de uísque
-liqueur,Licor,beverages,270,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-ice,Gelo,frozen,10,fluent:Ice,exact,active,,
-ice_cream,Sorvete,frozen,20,fluent:Ice cream,exact,active,,
-popsicle,Picolé,frozen,30,fluent:Ice cream,approx,active,,Taça de sorvete no lugar do picolé
-ice_pop,Geladinho,frozen,40,,,active,,"Sem ícone Fluent; candidata ao complemento próprio; suco congelado no saquinho, com muitos nomes regionais"
-fruit_pulp,Polpa de fruta,frozen,50,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-acai_pulp,Polpa de açaí,frozen,60,,,active,,Sem ícone Fluent; candidata ao complemento próprio; a fruta fica no Hortifrúti
-frozen_pizza,Pizza,frozen,70,fluent:Pizza,exact,active,,
-frozen_lasagna,Lasanha,frozen,80,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-frozen_meal,Prato pronto,frozen,90,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-hamburger,Hambúrguer,frozen,100,fluent:Hamburger,approx,active,,"Sanduíche pronto, não a carne"
-nuggets,Nuggets,frozen,110,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-frozen_fries,Batata frita congelada,frozen,120,fluent:French fries,approx,active,,"Batata frita pronta, não o pacote"
-frozen_cheese_bread,Pão de queijo congelado,frozen,130,,,active,,Sem ícone Fluent; candidata ao complemento próprio; o assado fica na Padaria
-frozen_snacks,Salgado congelado,frozen,140,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-frozen_vegetables,Legumes congelados,frozen,150,,,active,,Sem ícone Fluent; candidata ao complemento próprio
-frozen_cassava,Mandioca congelada,frozen,160,own:cassava,approx,active,,Mandioca no lugar do saco congelado
-frozen_fish,Peixe congelado,frozen,170,fluent:Fish,approx,active,,"Peixe inteiro, não o pacote"
-waffle,Waffle,frozen,180,fluent:Waffle,exact,active,,
+id,name,section,order,status,replaced_by,notes
+banana,Banana,produce,10,active,,
+plantain,Banana-da-terra,produce,20,active,,A banana-da-terra é maior
+apple,Maçã,produce,30,active,,
+green_apple,Maçã verde,produce,40,active,,
+orange,Laranja,produce,50,active,,
+tangerine,Mexerica,produce,60,active,,
+lime,Limão,produce,70,active,,
+lemon,Limão-siciliano,produce,80,active,,
+sweet_lime,Lima-da-pérsia,produce,90,active,,
+grape,Uva,produce,100,active,,
+papaya,Mamão,produce,110,active,,
+melon,Melão,produce,120,active,,
+watermelon,Melancia,produce,130,active,,
+pineapple,Abacaxi,produce,140,active,,
+mango,Manga,produce,150,active,,
+pear,Pera,produce,160,active,,
+peach,Pêssego,produce,170,active,,
+nectarine,Nectarina,produce,180,active,,
+plum,Ameixa,produce,190,active,,
+strawberry,Morango,produce,200,active,,
+avocado,Abacate,produce,210,active,,
+guava,Goiaba,produce,220,active,,
+passion_fruit,Maracujá,produce,230,active,,
+kiwi,Kiwi,produce,240,active,,
+coconut,Coco,produce,250,active,,
+green_coconut,Coco verde,produce,260,active,,
+persimmon,Caqui,produce,270,active,,
+cherry,Cereja,produce,280,active,,
+blueberry,Mirtilo,produce,290,active,,
+blackberry,Amora,produce,300,active,,
+raspberry,Framboesa,produce,310,active,,
+fig,Figo,produce,320,active,,
+pomegranate,Romã,produce,330,active,,
+lychee,Lichia,produce,340,active,,
+physalis,Physalis,produce,350,active,,
+starfruit,Carambola,produce,360,active,,
+pitaya,Pitaia,produce,370,active,,
+tamarind,Tamarindo,produce,380,active,,
+jackfruit,Jaca,produce,390,active,,
+cashew_fruit,Caju,produce,400,active,,
+acerola,Acerola,produce,410,active,,
+pitanga,Pitanga,produce,420,active,,
+jabuticaba,Jabuticaba,produce,430,active,,
+custard_apple,Fruta-do-conde,produce,440,active,,
+soursop,Graviola,produce,450,active,,
+acai,Açaí,produce,460,active,,A polpa congelada fica em Congelados
+cupuacu,Cupuaçu,produce,470,active,,
+caja,Cajá,produce,480,active,,
+seriguela,Seriguela,produce,490,active,,
+umbu,Umbu,produce,500,active,,
+pitomba,Pitomba,produce,505,active,,Regional do Nordeste
+pequi,Pequi,produce,510,active,,
+bacuri,Bacuri,produce,520,active,,
+mangaba,Mangaba,produce,530,active,,
+sapodilla,Sapoti,produce,535,active,,Regional do Nordeste
+buriti,Buriti,produce,540,active,,
+tucuma,Tucumã,produce,550,active,,
+peach_palm,Pupunha,produce,560,active,,
+pinhao,Pinhão,produce,565,active,,Regional do Sul
+tomato,Tomate,produce,570,active,,
+cherry_tomato,Tomate-cereja,produce,580,active,,
+potato,Batata,produce,590,active,,
+sweet_potato,Batata-doce,produce,600,active,,
+cassava,Mandioca,produce,610,active,,
+arracacha,Mandioquinha,produce,620,active,,
+taro,Inhame,produce,630,active,,No Nordeste inhame é o cará do Sudeste
+yam,Cará,produce,640,active,,No Nordeste é chamado de inhame
+carrot,Cenoura,produce,650,active,,
+beet,Beterraba,produce,660,active,,
+radish,Rabanete,produce,670,active,,
+turnip,Nabo,produce,680,active,,
+onion,Cebola,produce,690,active,,
+red_onion,Cebola roxa,produce,700,active,,
+garlic,Alho,produce,710,active,,
+leek,Alho-poró,produce,720,active,,
+ginger,Gengibre,produce,730,active,,
+bell_pepper,Pimentão,produce,740,active,,
+hot_pepper,Pimenta,produce,750,active,,Pimenta fresca; a moída fica em Mercearia
+aji_dulce,Pimenta-de-cheiro,produce,760,active,,
+cucumber,Pepino,produce,770,active,,
+zucchini,Abobrinha,produce,780,active,,
+pumpkin,Abóbora,produce,790,active,,
+chayote,Chuchu,produce,800,active,,
+okra,Quiabo,produce,810,active,,
+eggplant,Berinjela,produce,820,active,,
+scarlet_eggplant,Jiló,produce,830,active,,
+gherkin,Maxixe,produce,840,active,,
+green_bean,Vagem,produce,850,active,,
+snow_pea,Ervilha-torta,produce,860,active,,
+fresh_bean,Feijão-verde,produce,870,active,,
+corn,Milho,produce,880,active,,
+broccoli,Brócolis,produce,890,active,,
+cauliflower,Couve-flor,produce,900,active,,
+brussels_sprout,Couve-de-bruxelas,produce,910,active,,
+cabbage,Repolho,produce,920,active,,
+red_cabbage,Repolho roxo,produce,930,active,,
+celery,Salsão,produce,940,active,,
+fennel,Erva-doce,produce,950,active,,A semente fica em Mercearia
+asparagus,Aspargo,produce,960,active,,
+artichoke,Alcachofra,produce,970,active,,
+mushroom,Cogumelo,produce,980,active,,
+lettuce,Alface,produce,990,active,,
+collard_greens,Couve,produce,1000,active,,
+arugula,Rúcula,produce,1010,active,,
+watercress,Agrião,produce,1020,active,,
+spinach,Espinafre,produce,1030,active,,
+chicory,Chicória,produce,1040,active,,
+almeirao,Almeirão,produce,1050,active,,
+napa_cabbage,Acelga,produce,1060,active,,No Brasil acelga é a couve-chinesa
+mustard_greens,Mostarda em folha,produce,1070,active,,
+taioba,Taioba,produce,1080,active,,
+ora_pro_nobis,Ora-pro-nóbis,produce,1090,active,,
+roselle,Vinagreira,produce,1100,active,,
+jambu,Jambu,produce,1110,active,,
+bean_sprout,Broto de feijão,produce,1120,active,,
+cheiro_verde,Cheiro-verde,produce,1130,active,,
+parsley,Salsinha,produce,1140,active,,
+green_onion,Cebolinha,produce,1150,active,,
+cilantro,Coentro,produce,1160,active,,
+culantro,Chicória-do-pará,produce,1170,active,,
+basil,Manjericão,produce,1180,active,,
+mint,Hortelã,produce,1190,active,,
+rosemary,Alecrim,produce,1200,active,,
+thyme,Tomilho,produce,1210,active,,
+sage,Sálvia,produce,1220,active,,
+dill,Endro,produce,1230,active,,
+lemongrass,Capim-santo,produce,1240,active,,
+french_bread,Pão francês,bakery,10,active,,
+sliced_bread,Pão de forma,bakery,20,active,,
+whole_wheat_bread,Pão integral,bakery,30,active,,
+italian_bread,Pão italiano,bakery,40,active,,
+homemade_bread,Pão caseiro,bakery,50,active,,
+milk_bread_roll,Bisnaguinha,bakery,60,active,,
+baguette,Baguete,bakery,70,active,,
+pita_bread,Pão sírio,bakery,80,active,,
+cheese_bread,Pão de queijo,bakery,90,active,,
+sweet_bread,Pão doce,bakery,100,active,,
+sweet_braided_bread,Rosca,bakery,110,active,,
+cornbread,Broa,bakery,120,active,,
+corn_bread,Pão de milho,bakery,130,active,,
+potato_bread,Pão de batata,bakery,140,active,,
+rye_bread,Pão de centeio,bakery,150,active,,
+australian_bread,Pão australiano,bakery,160,active,,
+gluten_free_bread,Pão sem glúten,bakery,170,active,,
+hamburger_bun,Pão de hambúrguer,bakery,180,active,,
+hot_dog_bun,Pão de cachorro-quente,bakery,190,active,,
+croissant,Croissant,bakery,200,active,,
+cream_donut,Sonho,bakery,210,active,,
+cuca,Cuca,bakery,220,active,,Regional do Sul
+cake,Bolo,bakery,230,active,,
+cornmeal_cake,Bolo de fubá,bakery,240,active,,
+carrot_cake,Bolo de cenoura,bakery,250,active,,
+chocolate_cake,Bolo de chocolate,bakery,260,active,,
+corn_cake,Bolo de milho,bakery,270,active,,
+pamonha,Pamonha,bakery,275,active,,
+cassava_cake,Bolo de mandioca,bakery,280,active,,
+birthday_cake,Bolo de aniversário,bakery,290,active,,
+honey_cake,Pão de mel,bakery,300,active,,
+panettone,Panetone,bakery,310,active,,
+pudding,Pudim,bakery,320,active,,
+savory_pie,Torta salgada,bakery,330,active,,
+sweet_pie,Torta doce,bakery,340,active,,
+empada,Empada,bakery,350,active,,
+coxinha,Coxinha,bakery,360,active,,
+esfiha,Esfiha,bakery,370,active,,
+sandwich,Sanduíche natural,bakery,380,active,,
+ground_beef,Carne moída,meat,10,active,,
+beef_steak,Bife,meat,20,active,,
+picanha,Picanha,meat,30,active,,
+top_sirloin,Alcatra,meat,40,active,,
+sirloin_steak,Contrafilé,meat,50,active,,
+tenderloin,Filé mignon,meat,60,active,,
+tri_tip,Maminha,meat,70,active,,
+flank_steak,Fraldinha,meat,80,active,,
+knuckle,Patinho,meat,90,active,,
+topside,Coxão mole,meat,100,active,,
+silverside,Coxão duro,meat,110,active,,
+eye_round,Lagarto,meat,120,active,,
+chuck,Acém,meat,130,active,,
+shoulder_clod,Paleta,meat,140,active,,
+beef_shank,Músculo,meat,150,active,,
+hump,Cupim,meat,160,active,,
+beef_ribs,Costela,meat,170,active,,
+oxtail,Rabada,meat,180,active,,
+cow_foot,Mocotó,meat,190,active,,
+beef_liver,Fígado,meat,200,active,,
+tripe,Dobradinha,meat,210,active,,
+sun_dried_beef,Carne de sol,meat,220,active,,
+dried_beef,Carne-seca,meat,230,active,,
+jerked_beef,Charque,meat,240,active,,
+goat_meat,Carne de bode,meat,250,active,,Regional do Nordeste
+lamb,Carne de carneiro,meat,260,active,,
+pork_loin,Lombo,meat,270,active,,
+pork_chop,Bisteca,meat,280,active,,
+pork_ribs,Costela de porco,meat,290,active,,
+pork_leg,Pernil,meat,300,active,,
+pork_belly,Panceta,meat,310,active,,
+pork_fat,Toucinho,meat,320,active,,
+pork_rind,Torresmo,meat,330,active,,
+pork_feet,Pé de porco,meat,340,active,,
+pork_ear,Orelha de porco,meat,350,active,,
+feijoada_kit,Kit feijoada,meat,360,active,,
+sausage,Linguiça,meat,370,active,,
+tuscan_sausage,Linguiça toscana,meat,380,active,,
+salsichao,Salsichão,meat,385,active,,O salsichão é mais grosso; regional do Sul
+calabrese_sausage,Linguiça calabresa,meat,390,active,,
+chicken_sausage,Linguiça de frango,meat,400,active,,
+paio,Paio,meat,410,active,,
+whole_chicken,Frango,meat,420,active,,
+free_range_chicken,Frango caipira,meat,430,active,,
+chicken_breast,Peito de frango,meat,440,active,,
+chicken_fillet,Filé de frango,meat,450,active,,
+chicken_drumstick,Coxa de frango,meat,460,active,,
+chicken_thigh,Sobrecoxa,meat,470,active,,
+chicken_wing,Asa de frango,meat,480,active,,
+chicken_drumette,Coxinha da asa,meat,490,active,,
+chicken_heart,Coração de frango,meat,500,active,,
+chicken_liver,Fígado de frango,meat,510,active,,
+chicken_gizzard,Moela,meat,520,active,,
+turkey,Peru,meat,530,active,,
+garlic_bread,Pão de alho,meat,540,active,,"Fica junto do açougue, para o churrasco"
+fish,Peixe,meat,550,active,,
+fish_fillet,Filé de peixe,meat,560,active,,
+tilapia,Tilápia,meat,570,active,,
+tilapia_fillet,Filé de tilápia,meat,580,active,,
+sardine,Sardinha,meat,590,active,,
+hake,Pescada,meat,600,active,,
+merluza,Merluza,meat,610,active,,
+salmon,Salmão,meat,620,active,,Salmão costuma vir em posta ou filé
+cod,Bacalhau,meat,630,active,,
+dogfish,Cação,meat,640,active,,
+croaker,Corvina,meat,650,active,,
+snook,Robalo,meat,660,active,,
+tambaqui,Tambaqui,meat,670,active,,Regional do Norte
+pirarucu,Pirarucu,meat,680,active,,Regional do Norte
+pintado,Pintado,meat,690,active,,
+mullet,Tainha,meat,695,active,,Regional do Sul e do Sudeste
+peacock_bass,Tucunaré,meat,700,active,,
+shrimp,Camarão,meat,710,active,,
+squid,Lula,meat,720,active,,
+octopus,Polvo,meat,730,active,,
+crab,Caranguejo,meat,740,active,,
+blue_crab,Siri,meat,750,active,,
+lobster,Lagosta,meat,760,active,,
+oyster,Ostra,meat,770,active,,
+mussel,Mexilhão,meat,780,active,,
+milk,Leite,deli_dairy,10,active,,
+skim_milk,Leite desnatado,deli_dairy,20,active,,
+semi_skimmed_milk,Leite semidesnatado,deli_dairy,30,active,,
+lactose_free_milk,Leite sem lactose,deli_dairy,40,active,,
+fermented_milk,Leite fermentado,deli_dairy,50,active,,
+dairy_drink,Bebida láctea,deli_dairy,60,active,,
+yogurt,Iogurte,deli_dairy,70,active,,
+plain_yogurt,Iogurte natural,deli_dairy,80,active,,
+greek_yogurt,Iogurte grego,deli_dairy,90,active,,
+petit_suisse,Petit suisse,deli_dairy,100,active,,
+curd,Coalhada,deli_dairy,110,active,,
+butter,Manteiga,deli_dairy,120,active,,
+clarified_butter,Manteiga de garrafa,deli_dairy,130,active,,Regional do Nordeste
+margarine,Margarina,deli_dairy,140,active,,
+fresh_cream,Creme de leite fresco,deli_dairy,150,active,,
+cream_cheese_spread,Requeijão,deli_dairy,160,active,,
+cream_cheese,Cream cheese,deli_dairy,170,active,,
+cheese,Queijo,deli_dairy,180,active,,
+mozzarella,Muçarela,deli_dairy,190,active,,
+prato_cheese,Queijo prato,deli_dairy,200,active,,
+minas_cheese,Queijo minas,deli_dairy,210,active,,
+cured_minas_cheese,Queijo minas padrão,deli_dairy,220,active,,
+coalho_cheese,Queijo coalho,deli_dairy,230,active,,
+colonial_cheese,Queijo colonial,deli_dairy,235,active,,Regional do Sul
+parmesan,Parmesão,deli_dairy,240,active,,
+grated_cheese,Queijo ralado,deli_dairy,250,active,,
+provolone,Provolone,deli_dairy,260,active,,
+gorgonzola,Gorgonzola,deli_dairy,270,active,,
+gouda,Queijo gouda,deli_dairy,280,active,,
+brie,Queijo brie,deli_dairy,290,active,,
+canastra_cheese,Queijo canastra,deli_dairy,300,active,,
+reino_cheese,Queijo do reino,deli_dairy,310,active,,
+butter_cheese,Queijo manteiga,deli_dairy,320,active,,Regional do Nordeste
+ricotta,Ricota,deli_dairy,330,active,,
+cottage_cheese,Queijo cottage,deli_dairy,340,active,,
+egg,Ovo,deli_dairy,350,active,,
+free_range_egg,Ovo caipira,deli_dairy,360,active,,
+quail_egg,Ovo de codorna,deli_dairy,370,active,,
+ham,Presunto,deli_dairy,380,active,,
+ham_product,Apresuntado,deli_dairy,390,active,,
+mortadella,Mortadela,deli_dairy,400,active,,
+salami,Salame,deli_dairy,410,active,,
+colonial_salami,Salame colonial,deli_dairy,415,active,,Regional do Sul
+turkey_breast,Peito de peru,deli_dairy,420,active,,
+hot_dog_sausage,Salsicha,deli_dairy,430,active,,
+bacon,Bacon,deli_dairy,440,active,,
+coppa,Copa,deli_dairy,450,active,,
+canadian_bacon,Lombo canadense,deli_dairy,460,active,,
+pate,Patê,deli_dairy,470,active,,
+pastry_dough,Massa de pastel,deli_dairy,480,active,,
+fresh_pasta,Macarrão fresco,deli_dairy,490,active,,
+tofu,Tofu,deli_dairy,500,active,,
+cooking_oil,Óleo,pantry,620,active,,
+tapioca_starch,Goma de tapioca,pantry,340,active,,
+massa_puba,Massa puba,pantry,345,active,,Mandioca fermentada do Norte e do Nordeste
+laundry_powder,Sabão em pó,cleaning,10,active,,
+liquid_laundry_detergent,Sabão líquido,cleaning,20,active,,
+laundry_bar_soap,Sabão em barra,cleaning,30,active,,
+coconut_soap,Sabão de coco,cleaning,40,active,,
+fabric_softener,Amaciante,cleaning,50,active,,
+stain_remover,Tira-manchas,cleaning,60,active,,
+bleach,Água sanitária,cleaning,70,active,,
+non_chlorine_bleach,Alvejante sem cloro,cleaning,80,active,,
+ironing_aid,Passa-roupa,cleaning,90,active,,Facilitador de passar roupa
+dish_detergent,Detergente,cleaning,100,active,,
+disinfectant,Desinfetante,cleaning,110,active,,
+multipurpose_cleaner,Limpador multiuso,cleaning,120,active,,
+cleaning_alcohol,Álcool,cleaning,130,active,,Álcool líquido de limpeza; o álcool em gel fica em higiene
+glass_cleaner,Limpa-vidros,cleaning,140,active,,
+bathroom_cleaner,Limpador de banheiro,cleaning,150,active,,
+degreaser,Desengordurante,cleaning,160,active,,
+scouring_cleaner,Saponáceo,cleaning,170,active,,
+floor_wax,Cera para piso,cleaning,180,active,,
+furniture_polish,Lustra-móveis,cleaning,190,active,,
+toilet_bowl_block,Pedra sanitária,cleaning,200,active,,
+air_freshener,Aromatizador de ambiente,cleaning,210,active,,
+caustic_soda,Soda cáustica,cleaning,220,active,,
+mothballs,Naftalina,cleaning,230,active,,
+insecticide,Inseticida,cleaning,240,active,,
+plugin_repellent,Repelente de tomada,cleaning,250,active,,
+rat_poison,Veneno para rato,cleaning,260,active,,
+mouse_trap,Ratoeira,cleaning,270,active,,
+sponge,Esponja,cleaning,280,active,,
+steel_wool,Palha de aço,cleaning,290,active,,
+scrub_brush,Escova de limpeza,cleaning,300,active,,
+floor_cloth,Pano de chão,cleaning,310,active,,
+dish_towel,Pano de prato,cleaning,320,active,,
+cleaning_wipe,Pano multiuso,cleaning,330,active,,
+flannel,Flanela,cleaning,340,active,,
+broom,Vassoura,cleaning,350,active,,
+squeegee,Rodo,cleaning,360,active,,
+mop,Esfregão,cleaning,370,active,,Também chamado de mop
+dustpan,Pá de lixo,cleaning,380,active,,
+bucket,Balde,cleaning,390,active,,
+cleaning_gloves,Luva de limpeza,cleaning,400,active,,
+plunger,Desentupidor,cleaning,410,active,,
+trash_bag,Saco de lixo,cleaning,420,active,,
+trash_can,Lixeira,cleaning,430,active,,
+clothespin,Prendedor de roupa,cleaning,440,active,,
+clothesline,Varal,cleaning,450,active,,
+paper_towel,Papel-toalha,cleaning,460,active,,
+napkin,Guardanapo,cleaning,470,active,,
+aluminum_foil,Papel-alumínio,cleaning,480,active,,
+plastic_wrap,Filme plástico,cleaning,490,active,,
+parchment_paper,Papel-manteiga,cleaning,500,active,,
+food_bag,Saco para alimentos,cleaning,510,active,,Saco plástico de guardar comida e congelar
+toilet_paper,Papel higiênico,personal_care,10,active,,
+wet_wipes,Lenço umedecido,personal_care,20,active,,
+tissues,Lenço de papel,personal_care,30,active,,
+bath_soap,Sabonete,personal_care,40,active,,
+liquid_soap,Sabonete líquido,personal_care,50,active,,
+shampoo,Xampu,personal_care,60,active,,
+conditioner,Condicionador,personal_care,70,active,,
+hair_cream,Creme de cabelo,personal_care,80,active,,
+hair_dye,Tintura de cabelo,personal_care,90,active,,
+comb,Pente,personal_care,100,active,,
+hairbrush,Escova de cabelo,personal_care,110,active,,
+hair_tie,Elástico de cabelo,personal_care,120,active,,
+toothpaste,Creme dental,personal_care,130,active,,
+toothbrush,Escova de dente,personal_care,140,active,,
+dental_floss,Fio dental,personal_care,150,active,,
+mouthwash,Enxaguante bucal,personal_care,160,active,,
+denture_adhesive,Fixador de dentadura,personal_care,170,active,,
+denture_cleaner,Limpador de dentadura,personal_care,180,active,,
+deodorant,Desodorante,personal_care,190,active,,
+body_lotion,Hidratante,personal_care,200,active,,
+sunscreen,Protetor solar,personal_care,210,active,,
+insect_repellent,Repelente,personal_care,220,active,,
+razor,Aparelho de barbear,personal_care,230,active,,
+shaving_cream,Espuma de barbear,personal_care,240,active,,
+cotton_swab,Cotonete,personal_care,250,active,,Nome de marca que virou nome do produto
+cotton,Algodão,personal_care,260,active,,
+nail_clipper,Cortador de unha,personal_care,270,active,,
+nail_polish,Esmalte,personal_care,280,active,,
+nail_polish_remover,Acetona,personal_care,290,active,,
+lipstick,Batom,personal_care,300,active,,
+perfume,Perfume,personal_care,310,active,,
+talcum,Talco,personal_care,320,active,,
+sanitary_pad,Absorvente,personal_care,330,active,,
+adult_diaper,Fralda geriátrica,personal_care,340,active,,
+baby_diaper,Fralda infantil,personal_care,350,active,,
+baby_bottle,Mamadeira,personal_care,360,active,,
+hand_sanitizer,Álcool em gel,personal_care,370,active,,
+condom,Preservativo,personal_care,380,active,,
+bandage,Curativo,personal_care,390,active,,
+gauze,Gaze,personal_care,400,active,,
+medical_tape,Esparadrapo,personal_care,410,active,,
+elastic_bandage,Atadura,personal_care,420,active,,
+hydrogen_peroxide,Água oxigenada,personal_care,430,active,,
+antiseptic,Antisséptico,personal_care,440,active,,
+saline,Soro fisiológico,personal_care,450,active,,
+rehydration_salts,Soro de reidratação,personal_care,460,active,,
+thermometer,Termômetro,personal_care,470,active,,
+face_mask,Máscara descartável,personal_care,480,active,,
+eye_drops,Colírio,personal_care,490,active,,
+medicine,Remédio,personal_care,500,active,,
+vitamin,Vitamina,personal_care,510,active,,Não confundir com a bebida
+dipyrone,Dipirona,personal_care,520,active,,
+paracetamol,Paracetamol,personal_care,530,active,,
+ibuprofen,Ibuprofeno,personal_care,540,active,,
+antacid,Antiácido,personal_care,550,active,,
+dewormer,Vermífugo,personal_care,560,active,,Também o de pet
+cough_syrup,Xarope,personal_care,570,active,,
+ointment,Pomada,personal_care,580,active,,
+throat_lozenge,Pastilha para garganta,personal_care,590,active,,
+syringe,Seringa,personal_care,600,active,,
+glucose_strip,Fita de glicemia,personal_care,610,active,,
+pill_organizer,Porta-comprimidos,personal_care,620,active,,
+hot_water_bottle,Bolsa térmica,personal_care,630,active,,
+reading_glasses,Óculos de leitura,personal_care,640,active,,
+hearing_aid_battery,Pilha de aparelho auditivo,personal_care,650,active,,
+dog_food,Ração de cachorro,pet,10,active,,
+wet_dog_food,Sachê de cachorro,pet,20,active,,
+dog_treat,Petisco de cachorro,pet,30,active,,
+dog_bone,Osso para cachorro,pet,40,active,,
+cat_food,Ração de gato,pet,50,active,,
+wet_cat_food,Sachê de gato,pet,60,active,,
+cat_treat,Petisco de gato,pet,70,active,,
+cat_litter,Areia de gato,pet,80,active,,
+puppy_pad,Tapete higiênico,pet,90,active,,
+poop_bag,Saquinho para cocô,pet,100,active,,
+bird_seed,Alpiste,pet,110,active,,
+bird_food,Ração de pássaro,pet,120,active,,
+fish_food,Ração de peixe,pet,130,active,,
+rodent_food,Ração de roedor,pet,140,active,,
+flea_treatment,Antipulgas,pet,150,active,,
+pet_shampoo,Xampu de cachorro,pet,160,active,,
+pet_collar,Coleira,pet,170,active,,
+pet_bowl,Comedouro,pet,180,active,,
+pet_toy,Brinquedo para pet,pet,190,active,,
+battery,Pilha,other,10,active,,
+light_bulb,Lâmpada,other,20,active,,
+candle,Vela,other,30,active,,
+birthday_candle,Vela de aniversário,other,40,active,,
+matches,Fósforo,other,50,active,,
+lighter,Isqueiro,other,60,active,,
+charcoal,Carvão,other,70,active,,
+cooking_gas,Gás de cozinha,other,80,active,,
+extension_cord,Extensão,other,90,active,,
+plug_adapter,Adaptador de tomada,other,100,active,,
+adhesive_tape,Fita adesiva,other,110,active,,
+glue,Cola,other,120,active,,
+scissors,Tesoura,other,130,active,,
+pen,Caneta,other,140,active,,
+notebook,Caderno,other,150,active,,
+envelope,Envelope,other,160,active,,
+sewing_thread,Linha de costura,other,170,active,,
+sewing_needle,Agulha de costura,other,180,active,,
+safety_pin,Alfinete,other,190,active,,
+disposable_cup,Copo descartável,other,200,active,,
+disposable_plate,Prato descartável,other,210,active,,
+disposable_cutlery,Talher descartável,other,220,active,,
+straw,Canudo,other,230,active,,
+balloon,Balão de festa,other,240,active,,
+gift_wrap,Papel de presente,other,250,active,,
+gift,Presente,other,260,active,,
+flowers,Flores,other,270,active,,
+potting_soil,Terra para plantas,other,280,active,,
+reusable_bag,Sacola retornável,other,290,active,,
+socks,Meia,other,300,active,,
+flip_flops,Chinelo,other,310,active,,
+umbrella,Guarda-chuva,other,320,active,,
+newspaper,Jornal,other,330,active,,
+phone_credit,Recarga de celular,other,340,active,,
+rice,Arroz,pantry,10,active,,
+brown_rice,Arroz integral,pantry,20,active,,
+parboiled_rice,Arroz parboilizado,pantry,30,active,,
+beans,Feijão,pantry,40,active,,
+carioca_beans,Feijão carioca,pantry,50,active,,
+black_beans,Feijão preto,pantry,60,active,,
+blackeyed_peas,Feijão-fradinho,pantry,70,active,,
+cowpea,Feijão-de-corda,pantry,80,active,,"O fresco é o feijão-verde, no Hortifrúti"
+red_beans,Feijão vermelho,pantry,90,active,,
+white_beans,Feijão branco,pantry,100,active,,
+lentil,Lentilha,pantry,110,active,,
+chickpea,Grão-de-bico,pantry,120,active,,
+dried_peas,Ervilha seca,pantry,130,active,,
+textured_soy,Proteína de soja,pantry,140,active,,
+oats,Aveia,pantry,150,active,,
+granola,Granola,pantry,160,active,,
+breakfast_cereal,Cereal matinal,pantry,170,active,,
+popcorn_kernels,Milho de pipoca,pantry,180,active,,
+microwave_popcorn,Pipoca de micro-ondas,pantry,190,active,,
+hominy,Canjica,pantry,200,active,,"No Nordeste, canjica é o creme de milho (mungunzá é o grão)"
+chia,Chia,pantry,210,active,,
+flaxseed,Linhaça,pantry,220,active,,
+wheat_flour,Farinha de trigo,pantry,230,active,,
+cassava_flour,Farinha de mandioca,pantry,240,active,,
+farinha_dagua,Farinha d'água,pantry,250,active,,Regional do Norte
+farofa_mix,Farofa pronta,pantry,260,active,,
+cornmeal,Fubá,pantry,270,active,,
+flocao,Flocão,pantry,280,active,,"Regional do Nordeste, para cuscuz"
+corn_flakes_flour,Farinha de milho,pantry,290,active,,"A de flocos, para farofa"
+cornstarch,Amido de milho,pantry,300,active,,
+breadcrumbs,Farinha de rosca,pantry,310,active,,
+sweet_cassava_starch,Polvilho doce,pantry,320,active,,
+sour_cassava_starch,Polvilho azedo,pantry,330,active,,
+granulated_tapioca,Tapioca granulada,pantry,350,active,,
+sago,Sagu,pantry,360,active,,
+baking_powder,Fermento em pó,pantry,370,active,,
+dry_yeast,Fermento biológico,pantry,380,active,,
+cake_mix,Mistura para bolo,pantry,390,active,,
+gelatin,Gelatina,pantry,400,active,,
+pudding_mix,Pó para pudim,pantry,410,active,,
+malted_milk_flour,Farinha láctea,pantry,420,active,,
+pasta,Macarrão,pantry,430,active,,
+spaghetti,Espaguete,pantry,440,active,,
+fusilli,Macarrão parafuso,pantry,450,active,,
+penne,Macarrão penne,pantry,460,active,,
+soup_pasta,Macarrão para sopa,pantry,470,active,,
+lasagna_sheets,Massa de lasanha,pantry,480,active,,
+instant_noodles,Macarrão instantâneo,pantry,490,active,,
+tomato_sauce,Molho de tomate,pantry,500,active,,
+tomato_paste,Extrato de tomate,pantry,510,active,,
+peeled_tomatoes,Tomate pelado,pantry,520,active,,
+mayonnaise,Maionese,pantry,530,active,,
+ketchup,Ketchup,pantry,540,active,,
+mustard,Mostarda,pantry,550,active,,A folha fica no Hortifrúti
+soy_sauce,Molho shoyu,pantry,560,active,,
+hot_sauce,Molho de pimenta,pantry,570,active,,
+worcestershire_sauce,Molho inglês,pantry,580,active,,
+vinegar,Vinagre,pantry,590,active,,
+olive_oil,Azeite,pantry,600,active,,
+palm_oil,Azeite de dendê,pantry,610,active,,
+tucupi,Tucupi,pantry,615,active,,Regional do Norte
+lard,Banha,pantry,630,active,,
+coconut_milk,Leite de coco,pantry,640,active,,
+grated_coconut,Coco ralado,pantry,650,active,,
+condensed_milk,Leite condensado,pantry,660,active,,
+table_cream,Creme de leite,pantry,670,active,,O fresco fica em Frios e laticínios
+powdered_milk,Leite em pó,pantry,680,active,,
+salt,Sal,pantry,690,active,,
+coarse_salt,Sal grosso,pantry,700,active,,
+sugar,Açúcar,pantry,710,active,,
+brown_sugar,Açúcar mascavo,pantry,720,active,,
+demerara_sugar,Açúcar demerara,pantry,730,active,,
+sweetener,Adoçante,pantry,740,active,,
+honey,Mel,pantry,750,active,,
+cane_syrup,Melado,pantry,755,active,,
+rapadura,Rapadura,pantry,760,active,,
+black_pepper,Pimenta-do-reino,pantry,770,active,,A pimenta fresca fica no Hortifrúti
+seasoning_mix,Tempero pronto,pantry,780,active,,
+bouillon_cube,Caldo em tablete,pantry,790,active,,
+colorau,Colorau,pantry,800,active,,
+turmeric,Açafrão,pantry,810,active,,
+cumin,Cominho,pantry,820,active,,
+paprika,Páprica,pantry,830,active,,
+oregano,Orégano,pantry,840,active,,
+bay_leaf,Louro,pantry,850,active,,
+cinnamon,Canela,pantry,860,active,,
+clove,Cravo,pantry,870,active,,
+nutmeg,Noz-moscada,pantry,880,active,,
+canned_corn,Milho em lata,pantry,890,active,,
+canned_peas,Ervilha em lata,pantry,900,active,,
+canned_mixed_vegetables,Seleta de legumes,pantry,910,active,,
+canned_tuna,Atum em lata,pantry,920,active,,
+canned_sardine,Sardinha em lata,pantry,930,active,,A fresca fica no Açougue e peixaria
+olives,Azeitona,pantry,940,active,,
+heart_of_palm,Palmito,pantry,950,active,,
+pickles,Pepino em conserva,pantry,960,active,,
+peach_in_syrup,Pêssego em calda,pantry,970,active,,
+coffee,Café,pantry,980,active,,
+instant_coffee,Café solúvel,pantry,990,active,,
+coffee_capsule,Café em cápsula,pantry,1000,active,,
+coffee_filter,Filtro de café,pantry,1010,active,,
+tea,Chá,pantry,1020,active,,
+chamomile_tea,Chá de camomila,pantry,1030,active,,
+boldo_tea,Chá de boldo,pantry,1040,active,,
+mate_tea,Chá-mate,pantry,1050,active,,
+yerba_mate,Erva-mate,pantry,1060,active,,
+chocolate_drink_mix,Achocolatado,pantry,1070,active,,
+cocoa_powder,Chocolate em pó,pantry,1080,active,,
+jam,Geleia,pantry,1090,active,,
+peanut_butter,Pasta de amendoim,pantry,1100,active,,
+doce_de_leite,Doce de leite,pantry,1110,active,,
+biscuit,Biscoito,pantry,1120,active,,
+cream_cracker,Biscoito cream cracker,pantry,1130,active,,
+water_cracker,Biscoito água e sal,pantry,1140,active,,
+cornstarch_cookie,Biscoito maisena,pantry,1150,active,,
+sandwich_cookie,Biscoito recheado,pantry,1160,active,,
+wafer,Biscoito wafer,pantry,1170,active,,
+whole_wheat_cookie,Biscoito integral,pantry,1180,active,,
+cookie,Cookie,pantry,1190,active,,
+polvilho_biscuit,Biscoito de polvilho,pantry,1200,active,,
+rosquinha,Rosquinha,pantry,1210,active,,
+rice_cracker,Biscoito de arroz,pantry,1220,active,,
+toast,Torrada,pantry,1230,active,,
+cereal_bar,Barra de cereal,pantry,1240,active,,
+chocolate,Chocolate,pantry,1250,active,,
+bonbon,Bombom,pantry,1260,active,,
+candy,Bala,pantry,1270,active,,
+lollipop,Pirulito,pantry,1280,active,,
+chewing_gum,Chiclete,pantry,1290,active,,
+sprinkles,Granulado,pantry,1300,active,,
+guava_paste,Goiabada,pantry,1310,active,,
+bananada,Bananada,pantry,1320,active,,
+pacoca,Paçoca,pantry,1330,active,,
+pe_de_moleque,Pé de moleque,pantry,1340,active,,
+cocada,Cocada,pantry,1350,active,,
+potato_chips,Batata chips,pantry,1360,active,,
+straw_potatoes,Batata palha,pantry,1370,active,,
+packaged_snack,Salgadinho de pacote,pantry,1380,active,,
+peanuts,Amendoim,pantry,1390,active,,
+cashew_nut,Castanha de caju,pantry,1400,active,,
+brazil_nut,Castanha-do-pará,pantry,1410,active,,
+walnut,Noz,pantry,1420,active,,
+almond,Amêndoa,pantry,1430,active,,
+raisins,Uva-passa,pantry,1440,active,,
+prunes,Ameixa seca,pantry,1450,active,,
+instant_soup,Sopa pronta,pantry,1460,active,,
+water,Água,beverages,10,active,,
+water_jug,Galão de água,beverages,20,active,,
+sparkling_water,Água com gás,beverages,30,active,,
+tonic_water,Água tônica,beverages,40,active,,
+coconut_water,Água de coco,beverages,50,active,,
+soda,Refrigerante,beverages,60,active,,
+guarana,Guaraná,beverages,70,active,,
+cajuina,Cajuína,beverages,75,active,,Regional do Nordeste
+juice,Suco,beverages,80,active,,
+juice_concentrate,Suco concentrado,beverages,90,active,,
+powdered_drink,Suco em pó,beverages,100,active,,
+iced_tea,Chá gelado,beverages,110,active,,
+chocolate_milk,Achocolatado de caixinha,beverages,120,active,,
+soy_drink,Bebida de soja,beverages,130,active,,
+plant_milk,Bebida vegetal,beverages,140,active,,
+energy_drink,Energético,beverages,150,active,,
+sports_drink,Isotônico,beverages,160,active,,
+beer,Cerveja,beverages,170,active,,
+non_alcoholic_beer,Cerveja sem álcool,beverages,180,active,,
+wine,Vinho,beverages,190,active,,
+sparkling_wine,Espumante,beverages,200,active,,
+cider,Sidra,beverages,210,active,,
+cachaca,Cachaça,beverages,220,active,,
+vodka,Vodca,beverages,230,active,,
+whisky,Uísque,beverages,240,active,,
+gin,Gim,beverages,250,active,,
+cognac,Conhaque,beverages,260,active,,
+liqueur,Licor,beverages,270,active,,
+ice,Gelo,frozen,10,active,,
+ice_cream,Sorvete,frozen,20,active,,
+popsicle,Picolé,frozen,30,active,,
+ice_pop,Geladinho,frozen,40,active,,"Suco congelado no saquinho, com muitos nomes regionais"
+fruit_pulp,Polpa de fruta,frozen,50,active,,
+acai_pulp,Polpa de açaí,frozen,60,active,,A fruta fica no Hortifrúti
+frozen_pizza,Pizza,frozen,70,active,,
+frozen_lasagna,Lasanha,frozen,80,active,,
+frozen_meal,Prato pronto,frozen,90,active,,
+hamburger,Hambúrguer,frozen,100,active,,
+nuggets,Nuggets,frozen,110,active,,
+frozen_fries,Batata frita congelada,frozen,120,active,,
+frozen_cheese_bread,Pão de queijo congelado,frozen,130,active,,O assado fica na Padaria
+frozen_snacks,Salgado congelado,frozen,140,active,,
+frozen_vegetables,Legumes congelados,frozen,150,active,,
+frozen_cassava,Mandioca congelada,frozen,160,active,,
+frozen_fish,Peixe congelado,frozen,170,active,,
+waffle,Waffle,frozen,180,active,,

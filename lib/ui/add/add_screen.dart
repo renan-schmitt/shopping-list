@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lista_de_compras/l10n/app_strings.dart';
-import 'package:lista_de_compras/src/catalog/catalog_model.dart';
 import 'package:lista_de_compras/src/domain/quantity.dart';
 import 'package:lista_de_compras/ui/add/add_models.dart';
 import 'package:lista_de_compras/ui/add/add_view_model.dart';
@@ -25,7 +24,6 @@ import 'package:lista_de_compras/ui/list/quantity_text.dart';
 import 'package:lista_de_compras/ui/theme/comic_theme.dart';
 
 const _plusSize = 36.0;
-const _optionIconSize = 44.0;
 const _addedDividerWidth = 2.0;
 
 /// Tela de adicionar digitando (#53, plano §1.2) ou falando (#60): ocupa a tela toda, por cima da
@@ -485,7 +483,6 @@ class _AddContentState extends State<AddContent> {
       ),
       for (final item in usual)
         _OptionCard(
-          icon: item.icon,
           onTap: () => widget.onAddUsual?.call(item),
           children: [
             Text(
@@ -514,7 +511,6 @@ class _AddContentState extends State<AddContent> {
           name: row.name,
           detail: row.detail,
           quantity: row.quantity,
-          icon: row.icon,
           checked: row.checked,
           onRemove: () => widget.onRemoveItem?.call(row),
         ),
@@ -949,7 +945,7 @@ class _NothingFound extends StatelessWidget {
   }
 }
 
-/// Opção da busca: "+" → nome (com detalhe e quantidade) → ícone do produto, num cartão de no mínimo
+/// Opção da busca: "+" → nome (com detalhe e quantidade), num cartão de no mínimo
 /// 72dp. Nome longo quebra a linha. O produto desconhecido aparece como frase, em caixa normal: "Pôr
 /// “bergamota” na lista".
 class _OptionButton extends StatelessWidget {
@@ -979,7 +975,6 @@ class _OptionButton extends StatelessWidget {
             Localizations.localeOf(context).toLanguageTag(),
           );
     return _OptionCard(
-      icon: option.icon,
       onTap: onTap,
       children: [
         Text(
@@ -993,15 +988,10 @@ class _OptionButton extends StatelessWidget {
   }
 }
 
-/// Cartão de pôr na lista: "+" → [children] (o nome, que quebra a linha) → [icon], com no mínimo 72dp.
+/// Cartão de pôr na lista: "+" → [children] (o nome, que quebra a linha), com no mínimo 72dp.
 class _OptionCard extends StatelessWidget {
-  const _OptionCard({
-    required this.icon,
-    required this.onTap,
-    required this.children,
-  });
+  const _OptionCard({required this.onTap, required this.children});
 
-  final CatalogIcon icon;
   final VoidCallback onTap;
   final List<Widget> children;
 
@@ -1039,7 +1029,6 @@ class _OptionCard extends StatelessWidget {
                     children: children,
                   ),
                 ),
-                CatalogIconImage(icon, size: _optionIconSize),
               ],
             ),
           ),
@@ -1049,16 +1038,15 @@ class _OptionCard extends StatelessWidget {
   }
 }
 
-/// Linha com nome (com [detail] e [quantity]) → ícone → lixeira, de "Adicionados" e da conferência
+/// Linha com nome (com [detail] e [quantity]) → lixeira, de "Adicionados" e da conferência
 /// (#68). Com [checked], o nome aparece riscado, como na lista.
 ///
-/// Com [onClick] (conferência, #136), tocar no nome ou no ícone abre a edição. A lixeira continua à parte.
+/// Com [onClick] (conferência, #136), tocar no nome abre a edição. A lixeira continua à parte.
 class TrashRow extends StatelessWidget {
   const TrashRow({
     required this.name,
     required this.detail,
     required this.quantity,
-    required this.icon,
     required this.onRemove,
     this.checked = false,
     this.onClick,
@@ -1068,7 +1056,6 @@ class TrashRow extends StatelessWidget {
   final String name;
   final String? detail;
   final Quantity? quantity;
-  final CatalogIcon icon;
   final VoidCallback onRemove;
   final bool checked;
   final VoidCallback? onClick;
@@ -1107,7 +1094,6 @@ class TrashRow extends StatelessWidget {
                 ],
               ),
             ),
-            CatalogIconImage(icon, size: _optionIconSize),
           ],
         ),
       ),

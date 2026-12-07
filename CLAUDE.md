@@ -49,7 +49,7 @@ Resumo do [plano §4](docs/plano-implementacao.md#4-tecnologia-decidido).
 - `lib/src/di/providers.dart` — provedores do Riverpod: repositórios vivem o app todo, casos de uso são montados a cada leitura
 - `lib/ui/<tela>` — `XScreen` (pega o estado com `ref`) e `x_view_model.dart` com o estado da tela; `lib/ui/theme` e `lib/ui/components` são o tema e os componentes base
 - `lib/l10n` — textos (`app_pt.arb`) e as classes geradas (`flutter gen-l10n`)
-- `tool/` — catálogo e ícones (validar, gerar, baixar); `catalog/` — planilha mestre e SVG
+- `tool/` — catálogo e ícones das seções (validar, gerar, baixar); `catalog/` — planilha mestre e SVG das seções
 
 Interfaces ficam no pacote de quem usa; a implementação fica em `data` ou `platform`, ligada nos provedores. Os testes trocam os provedores por fakes.
 
@@ -66,8 +66,7 @@ Requer Flutter (Dart 3.13+), JDK 17+ e o Android SDK.
 - Código gerado do banco (Drift): `dart run build_runner build`
 - Textos novos: editar `lib/l10n/app_pt.arb` e rodar `flutter gen-l10n`
 - Catálogo (valida `catalog/` e gera o catálogo embarcado): `dart tool/generate_catalog.dart` — use `dart tool/...`, não `dart run tool/...`
-- Ícones do catálogo (baixa os SVG do Fluent usados na planilha para `catalog/fluent-svg/`): `dart tool/download_fluent_icons.dart` — rodar à mão ao usar um ícone Fluent novo
-- Cobertura de ícones (confere `catalog/own-icons-queue.csv` e regrava `docs/prototipos/icones.html`): `dart tool/generate_icons_page.dart` — rodar à mão depois de mexer em ícones ou na fila
+- Ícones das seções (baixa os SVG do Fluent de `catalog/sections.csv` para `catalog/fluent-svg/`): `dart tool/download_fluent_icons.dart` — rodar à mão ao trocar o ícone de uma seção. Produto não tem imagem (2026-12-06, [plano §4.4](docs/plano-implementacao.md#44-ícones))
 - Ícone do app e tela de abertura: `dart run flutter_launcher_icons` e `dart run flutter_native_splash:create`
 - Build do Android: `flutter build apk --debug` (release: `flutter build appbundle`, IDs do AdMob em [docs/configurar-anuncios.md](docs/configurar-anuncios.md))
 - CI (`.github/workflows/ci.yml`, a cada push e PR, runner macOS): confere o catálogo, `flutter analyze`, `flutter test` e o build — rode o mesmo antes de commitar; em falha, as diferenças de screenshot ficam no artefato `relatorios`

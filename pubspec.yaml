@@ -50,7 +50,6 @@ flutter:
     - assets/icons/
     - assets/images/
     - catalog/fluent-svg/
-    - catalog/own-icons/
 
   fonts:
     - family: Bangers

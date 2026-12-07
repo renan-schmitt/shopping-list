@@ -47,7 +47,6 @@ List<Widget> reviewItems({
       name: option.name,
       detail: option.detail,
       quantity: option.quantity,
-      icon: option.icon,
       onRemove: () => onRemove(option),
       onClick: () => onEdit(option),
     ),

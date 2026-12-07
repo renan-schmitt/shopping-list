@@ -11,11 +11,10 @@ Lista fechada das seções que agrupam a lista de compras. Na interface a palavr
 | `id` | Identificador fixo, em inglês. **Nunca muda nem é reaproveitado.** |
 | `name` | Nome exibido, em caixa normal (a caixa alta vem do estilo) |
 | `order` | Posição na lista, na ordem típica do mercado (1 = primeira) |
-| `fluent_icon` | Nome da pasta do ícone em [`microsoft/fluentui-emoji`](https://github.com/microsoft/fluentui-emoji/tree/main/assets), variação Color |
+| `fluent_icon` | Ícone da seção na edição do produto: nome da pasta em [`microsoft/fluentui-emoji`](https://github.com/microsoft/fluentui-emoji/tree/main/assets), variação Color |
 
 Regras:
 
-- O ícone da seção é o reserva do produto que não tem ícone próprio.
 - `other` ("Outros") é a seção dos produtos que o app não reconhece e fica sempre por último.
 - A ordem pode mudar livremente; o `id` não.
 - A coluna de seção da planilha mestre de produtos (#15) usa os `id` deste arquivo.
@@ -30,8 +29,6 @@ Uma linha por produto do catálogo.
 | `name` | Nome canônico, em caixa normal |
 | `section` | `id` de uma seção de `sections.csv` |
 | `order` | Posição dentro da seção, de 10 em 10, para encaixar produtos no meio sem renumerar |
-| `icon` | `fluent:<pasta>` (pasta em [`microsoft/fluentui-emoji`](https://github.com/microsoft/fluentui-emoji/tree/main/assets), variação Color) ou `own:<id>` (complemento próprio). Vazio = ícone da seção |
-| `icon_fit` | `exact` (o ícone parece o produto) ou `approx` (aproximado, ex.: baguete no lugar do pãozinho). Vazio quando não há ícone |
 | `status` | `active` (no app) ou `retired` (antigo, fora do app) |
 | `replaced_by` | `id` do produto que absorveu este, quando dois produtos foram juntados |
 | `notes` | Observações livres, só para a curadoria |
@@ -41,13 +38,12 @@ Regras:
 - Produto não se apaga: quando sai do catálogo, vira `retired`, e o `id` fica reservado para sempre.
 - Ao juntar dois produtos, o que sai vira `retired` com `replaced_by` apontando para o que fica. O histórico de quem usava o antigo passa para o novo.
 - `replaced_by` só aparece em produto `retired` e aponta para um produto `active`.
-- Os ícones `approx` e os vazios formam a lista do complemento próprio ([plano §4.4](../docs/plano-implementacao.md#44-ícones)).
 
 Exemplo de junção (ilustrativo, fora do arquivo):
 
 ```csv
-id,name,section,order,icon,icon_fit,status,replaced_by,notes
-bread_roll,Pãozinho,bakery,20,,,retired,french_bread,Juntado com pão francês
+id,name,section,order,status,replaced_by,notes
+bread_roll,Pãozinho,bakery,20,retired,french_bread,Juntado com pão francês
 ```
 
 ## `terms.csv` — sinônimos e regionalismos
@@ -93,28 +89,9 @@ A ferramenta em `tool/` transforma estes CSV em código Dart (`embeddedCatalog`,
 
 ### Ícones
 
-- `fluent-svg/`: SVG da variação Color dos ícones do [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licença MIT, em [`docs/licencas/MIT-FluentEmoji.txt`](../docs/licencas/MIT-FluentEmoji.txt)) usados pelas seções e pelos produtos `active`. Ficam no git: o build não depende da internet.
+Só as seções têm ícone; os produtos não têm imagem desde 2026-12-06 ([plano §4.4](../docs/plano-implementacao.md#44-ícones)).
+
+- `fluent-svg/`: SVG da variação Color dos ícones das seções, do [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licença MIT, em [`docs/licencas/MIT-FluentEmoji.txt`](../docs/licencas/MIT-FluentEmoji.txt)). Ficam no git: o build não depende da internet.
 - `fluent-icons.txt`: todas as pastas do Fluent com SVG Color, para conferir nomes sem internet.
-- `own-icons/`: SVG do complemento próprio; `own:<id>` exige o arquivo `own-icons/<id>.svg` (ver [`own-icons/README.md`](own-icons/README.md)).
-- Usou um ícone Fluent novo na planilha? Rode `dart tool/download_fluent_icons.dart`. O comando baixa os SVG que faltam, apaga os que ninguém usa e regrava `fluent-icons.txt`, sempre do mesmo commit do Fluent (`fluentCommit`, em `tool/catalog/fluent_icons.dart`). Ícone com tom de pele usa o tom padrão. Sem isso, a validação falha dizendo qual SVG falta.
-- No app, os SVG de `catalog/fluent-svg/` e `catalog/own-icons/` são assets do Flutter, desenhados pelo `flutter_svg` (`CatalogIconImage`). Os filtros do Fluent (desfoque e sombra) não são desenhados; a diferença no ícone é mínima.
-- No app, `CatalogIndex.icon(productId, sectionId)` devolve o ícone do produto ou, sem ícone próprio, o da seção.
-- Para conferir todos os ícones: página [`docs/prototipos/icones.html`](../docs/prototipos/icones.html).
-
-### `own-icons-queue.csv` — fila do complemento próprio
-
-Os ícones próprios que ainda faltam, por prioridade ([plano §4.4](../docs/plano-implementacao.md#44-ícones)). Uma linha por desenho; um desenho pode cobrir vários produtos.
-
-| Coluna | O que é |
-|---|---|
-| `icon_id` | `id` do futuro `own-icons/<id>.svg`, em minúsculas, números e `_` |
-| `name` | O que desenhar, em poucas palavras |
-| `priority` | `1` compra de toda semana ou todo mês; `2` compra comum; `3` ocasional ou regional |
-| `products` | `id` dos produtos que o desenho vai cobrir, separados por `;` |
-| `notes` | Observações para quem desenha |
-
-Regras:
-
-- Um produto aparece em no máximo um desenho e não pode ter ícone fiel.
-- Desenho pronto sai da fila: ao criar `own-icons/<id>.svg` e ligar os produtos na planilha, apague a linha.
-- `dart tool/generate_icons_page.dart` confere a fila e regrava a página [`docs/prototipos/icones.html`](../docs/prototipos/icones.html) com a cobertura de ícones. Roda à mão, depois de mexer em ícones ou na fila; a página não se edita à mão.
+- Trocou o ícone de uma seção? Rode `dart tool/download_fluent_icons.dart`. O comando baixa os SVG que faltam, apaga os que ninguém usa e regrava `fluent-icons.txt`, sempre do mesmo commit do Fluent (`fluentCommit`, em `tool/catalog/fluent_icons.dart`). Ícone com tom de pele usa o tom padrão. Sem isso, a validação falha dizendo qual SVG falta.
+- No app, os SVG de `catalog/fluent-svg/` são assets do Flutter, desenhados pelo `flutter_svg` (`SectionIconImage`). Os filtros do Fluent (desfoque e sombra) não são desenhados; a diferença no ícone é mínima.

@@ -14,7 +14,6 @@ import 'package:lista_de_compras/ui/list/list_item_row.dart';
 import 'package:lista_de_compras/ui/list/quantity_text.dart';
 import 'package:lista_de_compras/ui/theme/comic_theme.dart';
 
-const _productIconSize = 48.0;
 const _rowMinHeight = 72.0;
 
 /// "O que já comprei" (#66, plano §1.5): abre por cima da lista, como o modo de mudar. Topo verde com
@@ -191,7 +190,7 @@ class _OlderPurchasesNote extends StatelessWidget {
   }
 }
 
-/// Produto comprado: nome (com a quantidade) → ícone → **+** ([onAdd]) ou ✓. Nome
+/// Produto comprado: nome (com a quantidade) → **+** ([onAdd]) ou ✓. Nome
 /// longo quebra a linha; se o botão não cabe ao lado sem partir palavra, desce para baixo do nome.
 class _PurchasedRow extends StatelessWidget {
   const _PurchasedRow({required this.row, required this.onAdd});
@@ -236,7 +235,6 @@ class _PurchasedRow extends StatelessWidget {
                       ),
                     ),
                   ),
-                  CatalogIconImage(row.icon, size: _productIconSize),
                 ],
               ),
               action: _AddAction(onList: row.onList, onAdd: onAdd),

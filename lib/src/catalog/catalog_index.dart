@@ -77,17 +77,6 @@ class CatalogIndex {
 
   CatalogSection? section(String id) => _sectionsById[id];
 
-  /// Ícone de um item da lista (plano §4.4): o do produto ou, sem ícone próprio, o da seção do
-  /// produto. Produto desconhecido ([productId] `null` ou fora do catálogo) usa o ícone da seção do
-  /// item, [sectionId]; em "Outros" é o ícone genérico. Seção que o catálogo não tem vale "Outros".
-  CatalogIcon icon(String? productId, String sectionId) {
-    final product = productId == null ? null : this.product(productId);
-    final section =
-        _sectionsById[product?.sectionId ?? sectionId] ??
-        _sectionsById[CatalogSection.otherId]!;
-    return product?.icon ?? section.icon;
-  }
-
   /// Produtos da seção, na ordem dentro dela.
   List<CatalogProduct> productsIn(String sectionId) =>
       _productsBySection[sectionId] ?? const [];

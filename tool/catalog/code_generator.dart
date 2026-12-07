@@ -81,10 +81,10 @@ void _function(StringBuffer out, String name, String type, List<String> items) {
 }
 
 String _section(Section s) =>
-    'CatalogSection(${_str(s.id)}, ${_str(s.name)}, ${s.order}, FluentIcon(${_str(s.fluentIcon)}))';
+    'CatalogSection(${_str(s.id)}, ${_str(s.name)}, ${s.order}, ${_str(s.fluentIcon)})';
 
 String _product(Product p) =>
-    'CatalogProduct(${_str(p.id)}, ${_str(p.name)}, ${_str(p.sectionId)}, ${p.order}, ${_icon(p.icon)}, ${_iconFit(p.iconFit)})';
+    'CatalogProduct(${_str(p.id)}, ${_str(p.name)}, ${_str(p.sectionId)}, ${p.order})';
 
 String _term(Term t) {
   final regions = t.regions.map(_region).join(', ');
@@ -99,16 +99,6 @@ String _region(String region) =>
       'south' => 'south',
       _ => throw ArgumentError('Região desconhecida: $region'),
     }}';
-
-String _icon(String? icon) {
-  if (icon == null) return 'null';
-  if (icon.startsWith(fluentPrefix)) {
-    return 'FluentIcon(${_str(icon.substring(fluentPrefix.length))})';
-  }
-  return 'OwnIcon(${_str(icon.substring(ownPrefix.length))})';
-}
-
-String _iconFit(String? fit) => fit == null ? 'null' : 'IconFit.$fit';
 
 String _map(Map<String, String> map) {
   if (map.isEmpty) return 'const {}';

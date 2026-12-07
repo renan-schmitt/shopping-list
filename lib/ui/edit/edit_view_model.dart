@@ -23,8 +23,7 @@ class EditLoading extends EditUiState {
   const EditLoading();
 }
 
-/// O rascunho na tela: [name] e [detail] como a pessoa digitou; [quantity] já com o − / +; [icon]
-/// acompanha o nome (trocar "leite" por "pão" troca o ícone).
+/// O rascunho na tela: [name] e [detail] como a pessoa digitou; [quantity] já com o − / +.
 ///
 /// [section]: onde o produto vai ficar na lista, com o **Mudar de seção** (#56); `null` esconde o
 /// bloco (produto da conferência, que ainda não está na lista). Com [choosingSection], a tela
@@ -35,7 +34,6 @@ class EditEditing extends EditUiState {
     required this.detail,
     required this.quantity,
     required this.canDecrease,
-    required this.icon,
     this.section,
     this.sections = const [],
     this.choosingSection = false,
@@ -45,7 +43,6 @@ class EditEditing extends EditUiState {
   final String detail;
   final Quantity? quantity;
   final bool canDecrease;
-  final CatalogIcon icon;
   final EditSectionUi? section;
   final List<EditSectionUi> sections;
   final bool choosingSection;
@@ -55,7 +52,6 @@ class EditEditing extends EditUiState {
     detail: detail,
     quantity: quantity,
     canDecrease: canDecrease,
-    icon: icon,
     section: section,
     sections: sections,
     choosingSection: choosingSection ?? this.choosingSection,
@@ -67,7 +63,6 @@ class EditEditing extends EditUiState {
     detail,
     quantity,
     canDecrease,
-    icon,
     section,
     sections,
     choosingSection,
@@ -90,7 +85,9 @@ class EditSectionUi extends Equatable {
 
   final String id;
   final String name;
-  final CatalogIcon icon;
+
+  /// Pasta do ícone Fluent da seção.
+  final String icon;
 
   @override
   List<Object?> get props => [id, name, icon];
@@ -307,7 +304,6 @@ class EditViewModel extends Notifier<EditUiState> {
       detail: detail,
       quantity: quantity,
       canDecrease: item.canDecreaseQuantity,
-      icon: index.icon(item.productId, item.sectionId),
       section: section == null ? null : _toUi(section),
       sections: _sections,
       choosingSection: current is EditEditing && current.choosingSection,

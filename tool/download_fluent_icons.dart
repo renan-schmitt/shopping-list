@@ -1,4 +1,4 @@
-// Baixa do commit fixo do Fluent Emoji os SVG Color dos ícones usados no catálogo para
+// Baixa do commit fixo do Fluent Emoji os SVG Color dos ícones das seções para
 // `catalog/fluent-svg/`, apaga os que ninguém usa e regrava `catalog/fluent-icons.txt`.
 // Roda à mão, nunca no build: o build usa só o que está no git e funciona sem internet.
 //
@@ -70,24 +70,16 @@ Future<void> main() async {
   }
 }
 
-/// Os ícones Fluent das seções e dos produtos ativos, lidos direto dos CSV.
+/// Os ícones Fluent das seções, lidos direto do CSV.
 Set<String> _usedIcons(CatalogFiles files) {
   final sections = parseCsv(
     'sections.csv',
     File(files.sections).readAsStringSync(),
     sectionColumns,
   ).rows;
-  final products = parseCsv(
-    'products.csv',
-    File(files.products).readAsStringSync(),
-    productColumns,
-  ).rows;
   return {
     for (final row in sections)
       if (row['fluent_icon'].isNotEmpty) row['fluent_icon'],
-    for (final row in products)
-      if (row['status'] == 'active' && row['icon'].startsWith(fluentPrefix))
-        row['icon'].substring(fluentPrefix.length),
   };
 }
 

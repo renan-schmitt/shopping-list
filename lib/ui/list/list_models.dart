@@ -1,6 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:lista_de_compras/src/catalog/catalog_index.dart';
-import 'package:lista_de_compras/src/catalog/catalog_model.dart';
 import 'package:lista_de_compras/src/domain/ids.dart';
 import 'package:lista_de_compras/src/domain/list_item.dart';
 import 'package:lista_de_compras/src/domain/observe_products.dart';
@@ -66,12 +64,11 @@ class SectionUi extends Equatable {
   List<Object?> get props => [id, name, rows, bought];
 }
 
-/// Linha do produto: marca de riscar → nome (com detalhe e quantidade) → ícone.
+/// Linha do produto: marca de riscar → nome (com detalhe e quantidade).
 class ListRowUi extends Equatable {
   const ListRowUi({
     required this.id,
     required this.name,
-    required this.icon,
     this.detail,
     this.quantity,
     this.checked = false,
@@ -82,24 +79,22 @@ class ListRowUi extends Equatable {
   final String? detail;
   final Quantity? quantity;
   final bool checked;
-  final CatalogIcon icon;
 
   @override
-  List<Object?> get props => [id.value, name, detail, quantity, checked, icon];
+  List<Object?> get props => [id.value, name, detail, quantity, checked];
 }
 
-/// "Está faltando?" no topo da folha (#64): "Faz [days] dias que você comprou [name]. Está faltando?",
-/// com o ícone do produto. [product] volta para o ViewModel no **Sim** ou no **Não**.
+/// "Está faltando?" no topo da folha (#64): "Faz [days] dias que você comprou [name]. Está faltando?".
+/// [product] volta para o ViewModel no **Sim** ou no **Não**.
 class SuggestionUi extends Equatable {
-  const SuggestionUi(this.product, this.name, this.days, this.icon);
+  const SuggestionUi(this.product, this.name, this.days);
 
   final OverdueProduct product;
   final String name;
   final int days;
-  final CatalogIcon icon;
 
   @override
-  List<Object?> get props => [product, name, days, icon];
+  List<Object?> get props => [product, name, days];
 }
 
 /// Aviso no meio da tela: com "Desfazer" depois de uma ação, o do fim da primeira semana ou o pedido
@@ -157,16 +152,11 @@ class RatingNotice extends ListNotice {
 
 /// Linha do item, também usada na lista "Adicionados" da tela de adicionar (#122).
 extension ListItemToRow on ListItem {
-  ListRowUi toRow(CatalogIndex index) => ListRowUi(
+  ListRowUi toRow() => ListRowUi(
     id: id,
     name: name,
     detail: detail,
     quantity: quantity,
     checked: checked,
-    icon: index.icon(productId, sectionId),
   );
 }
-
-/// O ícone do item que entraria na lista para um produto sem seção conhecida ("Outros").
-CatalogIcon iconForProduct(CatalogIndex index, String? productId) =>
-    index.icon(productId, CatalogSection.otherId);

@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lista_de_compras/src/catalog/catalog_model.dart';
 import 'package:lista_de_compras/src/core/mutex.dart';
 import 'package:lista_de_compras/src/di/providers.dart';
 import 'package:lista_de_compras/src/domain/observe_products.dart';
@@ -48,23 +47,21 @@ class PurchaseUi extends Equatable {
   List<Object?> get props => [id, daysAgo, rows];
 }
 
-/// Produto comprado: nome, quantidade (se a pessoa informou) e ícone. Com [onList], o produto já está
+/// Produto comprado: nome e quantidade (se a pessoa informou). Com [onList], o produto já está
 /// na lista de agora, e o botão **Adicionar** vira "Na lista".
 class PurchasedRowUi extends Equatable {
   const PurchasedRowUi({
     required this.name,
     required this.quantity,
-    required this.icon,
     this.onList = false,
   });
 
   final String name;
   final Quantity? quantity;
-  final CatalogIcon icon;
   final bool onList;
 
   @override
-  List<Object?> get props => [name, quantity, icon, onList];
+  List<Object?> get props => [name, quantity, onList];
 }
 
 /// "O que já comprei" (#66, plano §1.5): o histórico gravado pelo "Terminei". Na versão grátis, os
@@ -123,13 +120,11 @@ class HistoryViewModel {
     [for (final item in past.purchase.items) _toRow(item, onList)],
   );
 
-  /// A compra não guarda a seção: produto desconhecido fica com o ícone de "Outros".
   PurchasedRowUi _toRow(PurchasedItem item, Set<String> onList) {
     final index = _ref.read(catalogIndexProvider);
     return PurchasedRowUi(
       name: item.name,
       quantity: item.quantity,
-      icon: index.icon(item.productId, CatalogSection.otherId),
       onList: onList.contains(productKey(item.productId, item.name, index)),
     );
   }

@@ -12,7 +12,6 @@ import 'package:lista_de_compras/ui/list/quantity_text.dart';
 import 'package:lista_de_compras/ui/theme/comic_theme.dart';
 
 const _pencilSize = 30.0;
-const _productIconSize = 48.0;
 
 /// Nome da seção; a dos riscados é "Já peguei".
 String sectionTitle(AppStrings strings, SectionUi section) =>
@@ -89,7 +88,7 @@ class ChangeListContent extends StatelessWidget {
   }
 }
 
-/// Produto no modo de mudar: lápis → nome (com detalhe e quantidade) → ícone, numa caixa com
+/// Produto no modo de mudar: lápis → nome (com detalhe e quantidade), numa caixa com
 /// contorno, como as opções da busca. Riscado continua riscado.
 class _ChangeRow extends StatelessWidget {
   const _ChangeRow({required this.row, required this.onTap});
@@ -143,7 +142,6 @@ class _ChangeRow extends StatelessWidget {
                     ],
                   ),
                 ),
-                CatalogIconImage(row.icon, size: _productIconSize),
               ],
             ),
           ),

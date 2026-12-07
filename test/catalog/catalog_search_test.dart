@@ -93,11 +93,11 @@ void main() {
 
   test('regras de ranking num catálogo pequeno', () {
     CatalogProduct product(String id, String name) =>
-        CatalogProduct(id, name, 'produce', 1, null, null);
+        CatalogProduct(id, name, 'produce', 1);
     final small = CatalogIndex(
       Catalog(
         sections: const [
-          CatalogSection('produce', 'Hortifrúti', 1, FluentIcon('Leafy green')),
+          CatalogSection('produce', 'Hortifrúti', 1, 'Leafy green'),
         ],
         products: [
           product('melon', 'Melão'),

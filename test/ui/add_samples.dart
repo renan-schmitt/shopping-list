@@ -1,4 +1,3 @@
-import 'package:lista_de_compras/src/catalog/catalog_model.dart';
 import 'package:lista_de_compras/src/domain/ids.dart';
 import 'package:lista_de_compras/src/domain/quantity.dart';
 import 'package:lista_de_compras/src/normalization/item_text_parser.dart';
@@ -6,37 +5,24 @@ import 'package:lista_de_compras/ui/add/add_models.dart';
 import 'package:lista_de_compras/ui/edit/edit_view_model.dart';
 import 'package:lista_de_compras/ui/list/list_models.dart';
 
-AddOptionUi option(String name, CatalogIcon icon, [Quantity? quantity]) =>
-    AddOptionUi(
-      item: ParsedItem(
-        name: name,
-        match: null,
-        quantity: quantity,
-        detail: null,
-      ),
-      name: name,
-      quantity: quantity,
-      icon: icon,
-    );
-
-const _milkIcon = FluentIcon('Glass of milk');
-const _cart = FluentIcon('Shopping cart');
-const _banana = FluentIcon('Banana');
-const _cracker = FluentIcon('Rice cracker');
+AddOptionUi option(String name, [Quantity? quantity]) => AddOptionUi(
+  item: ParsedItem(name: name, match: null, quantity: quantity, detail: null),
+  name: name,
+  quantity: quantity,
+);
 
 /// "2 litros de lei" com produtos achados (nome longo, quantidade) e o aviso do último que entrou.
 final sampleAddState = AddUiState(
   query: '2 litros de lei',
   found: [
-    option('Leite', _milkIcon, Quantity(2, QuantityUnit.liter)),
-    option('Leite desnatado', _milkIcon, Quantity(2, QuantityUnit.liter)),
+    option('Leite', Quantity(2, QuantityUnit.liter)),
+    option('Leite desnatado', Quantity(2, QuantityUnit.liter)),
     option(
       'Leite condensado de caixinha da marca preferida',
-      _milkIcon,
       Quantity(2, QuantityUnit.liter),
     ),
   ],
-  unknown: option('lei', _cart, Quantity(2, QuantityUnit.liter)),
+  unknown: option('lei', Quantity(2, QuantityUnit.liter)),
   lastAdded: const AddedUi('Banana'),
 );
 
@@ -48,24 +34,21 @@ final sampleAdded = [
     name: 'Leite',
     detail: 'desnatado',
     quantity: Quantity(2, QuantityUnit.liter),
-    icon: _milkIcon,
   ),
   ListRowUi(
     id: const ListItemId('banana'),
     name: 'Banana',
     quantity: Quantity(6),
-    icon: _banana,
   ),
   const ListRowUi(
     id: ListItemId('crackers'),
     name: 'Biscoito de polvilho salgado da padaria da esquina',
-    icon: _cracker,
   ),
 ];
 
 final sampleAddRepeatedState = AddUiState(
   query: 'leite',
-  repeated: RepeatedUi('leite', option('Leite', _milkIcon)),
+  repeated: RepeatedUi('leite', option('Leite')),
 );
 
 const sampleAddVoiceNoticeState = AddUiState(voice: VoiceNotice());
@@ -80,10 +63,10 @@ const sampleAddListeningState = AddUiState(
 final sampleAddReviewState = AddUiState(
   review: ReviewUi(
     items: [
-      option('Leite desnatado', _milkIcon, Quantity(2, QuantityUnit.liter)),
-      option('Banana', _banana, Quantity(6)),
-      option('Biscoito de polvilho salgado da padaria da esquina', _cracker),
-      option('Zabumbinha', _cart),
+      option('Leite desnatado', Quantity(2, QuantityUnit.liter)),
+      option('Banana', Quantity(6)),
+      option('Biscoito de polvilho salgado da padaria da esquina'),
+      option('Zabumbinha'),
     ],
     alreadyOnList: const ['Arroz', 'Feijão'],
   ),
@@ -98,7 +81,6 @@ final sampleAddReviewEditingState = AddUiState(
         detail: '',
         quantity: Quantity(2),
         canDecrease: true,
-        icon: _cart,
       ),
     ),
   ),

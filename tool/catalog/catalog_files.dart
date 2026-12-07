@@ -16,19 +16,15 @@ class CatalogFiles {
   String get terms => p.join(catalogDir, 'terms.csv');
   String get fluentIcons => p.join(catalogDir, 'fluent-icons.txt');
   String get fluentSvgDir => p.join(catalogDir, 'fluent-svg');
-  String get ownIconsDir => p.join(catalogDir, 'own-icons');
-  String get ownIconsQueue => p.join(catalogDir, 'own-icons-queue.csv');
   String get embeddedCatalog =>
       p.join(root, 'lib', 'src', 'catalog', 'embedded_catalog.g.dart');
-  String get iconsPage => p.join(root, 'docs', 'prototipos', 'icones.html');
 
-  /// Lê a planilha mestre e o que existe de ícones.
+  /// Lê a planilha mestre e os ícones Fluent das seções.
   CatalogSource readSource() => CatalogSource(
     sectionsCsv: File(sections).readAsStringSync(),
     productsCsv: File(products).readAsStringSync(),
     termsCsv: File(terms).readAsStringSync(),
     fluentIcons: parseFluentIconsFile(File(fluentIcons).readAsLinesSync()),
-    ownIcons: svgNames(ownIconsDir),
     fluentSvgs: svgNames(fluentSvgDir),
   );
 }

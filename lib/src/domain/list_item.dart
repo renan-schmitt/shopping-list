@@ -6,7 +6,7 @@ import 'package:lista_de_compras/src/domain/quantity.dart';
 /// Produto na lista de compras.
 ///
 /// Mostra sempre o nome que a pessoa usou ([name], ex.: "aipim") e aponta para o produto canônico do
-/// catálogo ([productId], ex.: `cassava`), que dá o ícone e o histórico.
+/// catálogo ([productId], ex.: `cassava`), que dá a seção e o histórico.
 class ListItem extends Equatable {
   ListItem({
     required this.id,

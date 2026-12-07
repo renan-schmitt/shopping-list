@@ -14,7 +14,6 @@ import 'package:lista_de_compras/ui/edit/edit_view_model.dart';
 import 'package:lista_de_compras/ui/list/quantity_text.dart';
 import 'package:lista_de_compras/ui/theme/comic_theme.dart';
 
-const _productIconSize = 64.0;
 const _sectionIconSize = 40.0;
 
 /// Edição do produto [id] (#55, plano §1.1): ocupa a tela toda, por cima da lista, como a de
@@ -99,7 +98,7 @@ class _EditScreenState extends ConsumerState<EditScreen> {
   }
 }
 
-/// Topo verde com "Voltar"; embaixo, no papel: nome com o ícone do produto, quantidade com **Menos** /
+/// Topo verde com "Voltar"; embaixo, no papel: nome, quantidade com **Menos** /
 /// **Mais** em verde, detalhe, a seção com **Mudar de seção** (#56) e, por último, **Tirar da lista** em
 /// destaque, com o cesto de lixo do "Jogar a lista fora" (#124). Não existe "Salvar". O teclado só abre
 /// quando a pessoa toca num campo, para não cobrir os botões.
@@ -199,19 +198,10 @@ class _EditContentState extends State<EditContent> {
                 child: _ScrollingBody(
                   imeInset: ime,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      spacing: 12,
-                      children: [
-                        Expanded(
-                          child: LabeledTextField(
-                            label: strings.editNameLabel,
-                            controller: _name,
-                            onChanged: widget.onNameChange,
-                          ),
-                        ),
-                        CatalogIconImage(state.icon, size: _productIconSize),
-                      ],
+                    LabeledTextField(
+                      label: strings.editNameLabel,
+                      controller: _name,
+                      onChanged: widget.onNameChange,
                     ),
                     _QuantityStepper(
                       quantity: state.quantity,
@@ -302,7 +292,7 @@ class _CurrentSection extends StatelessWidget {
         Row(
           spacing: 12,
           children: [
-            CatalogIconImage(section.icon, size: _sectionIconSize),
+            SectionIconImage(section.icon, size: _sectionIconSize),
             Expanded(
               child: Text(
                 section.name,
@@ -395,7 +385,7 @@ class _SectionOption extends StatelessWidget {
             child: Row(
               spacing: 12,
               children: [
-                CatalogIconImage(section.icon, size: _sectionIconSize),
+                SectionIconImage(section.icon, size: _sectionIconSize),
                 // "Está aqui" fica embaixo do nome: ao lado, a fonte em 200% partiria as palavras.
                 Expanded(
                   child: Column(
